@@ -86,33 +86,52 @@
       var c = d.createElement('canvas'); c.className = 'sl-globe'; c.setAttribute('aria-hidden', 'true');
       host.insertBefore(c, bg.nextSibling);
       var x = c.getContext('2d'), dpr = Math.min(1.5, window.devicePixelRatio || 1), W, H, R, cx, cy;
-      var N = 3600, pts = [], gold = Math.PI * (3 - Math.sqrt(5));
+      var N = (innerWidth < 700 ? 2200 : 3600), pts = [], gold = Math.PI * (3 - Math.sqrt(5));
       for (var i = 0; i < N; i++) { var y = 1 - (i / (N - 1)) * 2, rr = Math.sqrt(1 - y * y), t = gold * i; pts.push([Math.cos(t) * rr, y, Math.sin(t) * rr]); }
       function ll(lat, lon) { lat *= Math.PI / 180; lon *= Math.PI / 180; return [Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon)]; }
       // Chicago, Erie, Kochi (India), Shenzhen, Rotterdam, Dubai, Los Angeles
       var city = [ll(41.9, -87.6), ll(42.1, -80.1), ll(9.9, 76.3), ll(22.5, 114.1), ll(51.9, 4.5), ll(25.2, 55.3), ll(34, -118.2)];
       var arcs = [[0, 1], [2, 5], [5, 4], [4, 1], [3, 6], [6, 0], [2, 3]];
-      function size() { var b = host.getBoundingClientRect(); W = b.width; H = b.height; c.width = W * dpr; c.height = H * dpr; R = Math.min(W * (W < 700 ? .7 : .5), 760); cx = W / 2; var st = host.querySelector('.stage'), top = st ? st.offsetTop - (W < 700 ? 150 : 330) : H * .4; cy = top + R; }
+      function size() { var b = host.getBoundingClientRect(); W = b.width; H = b.height; c.width = W * dpr; c.height = H * dpr; R = Math.min(W * (W < 700 ? .7 : .5), 760); cx = W / 2; var st = host.querySelector('.stage'), top = st ? st.offsetTop - (W < 700 ? 110 : 200) : H * (W < 700 ? .84 : .6); cy = top + R; }
       function rot(p, a, tilt) { var ca = Math.cos(a), sa = Math.sin(a), X = p[0] * ca - p[2] * sa, Z = p[0] * sa + p[2] * ca, ct = Math.cos(tilt), st = Math.sin(tilt), Y = p[1] * ct - Z * st; Z = p[1] * st + Z * ct; return [X, Y, Z]; }
       function slerp(a, b, t) { var dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2], om = Math.acos(Math.max(-1, Math.min(1, dot))), so = Math.sin(om) || 1, k1 = Math.sin((1 - t) * om) / so, k2 = Math.sin(t * om) / so, h = 1 + .18 * Math.sin(Math.PI * t); return [(a[0] * k1 + b[0] * k2) * h, (a[1] * k1 + b[1] * k2) * h, (a[2] * k1 + b[2] * k2) * h]; }
+      // precompute arc samples (lifted great circles)
+      var SEG = 64, arcPts = arcs.map(function (ar) { var o = []; for (var s = 0; s <= SEG; s++) o.push(slerp(city[ar[0]], city[ar[1]], s / SEG)); return o; });
+      function P(q) { return [cx + q[0] * R, cy - q[1] * R]; }
       function draw(ms) {
-        var a = ms * .00004 + 1.2, tilt = .55;
+        var a = ms * .00003 + 1.2, tilt = .55;
         x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
-        var g = x.createRadialGradient(cx, cy - R * .2, R * .2, cx, cy, R * 1.05); g.addColorStop(0, 'rgba(15,107,255,.16)'); g.addColorStop(1, 'rgba(15,107,255,0)');
-        x.fillStyle = g; x.beginPath(); x.arc(cx, cy, R * 1.05, 0, 7); x.fill();
-        for (var i = 0; i < N; i++) { var q = rot(pts[i], a, tilt); if (q[2] < 0) continue; var al = .22 + .6 * Math.sqrt(q[2]); x.fillStyle = 'rgba(160,200,255,' + al.toFixed(2) + ')'; x.fillRect(cx + q[0] * R - .8, cy - q[1] * R - .8, 1.6, 1.6); }
-        arcs.forEach(function (ar, k) {
-          var A = city[ar[0]], B = city[ar[1]], vis2 = rot(A, a, tilt)[2] > -.1 || rot(B, a, tilt)[2] > -.1; if (!vis2) return;
-          x.beginPath(); for (var s = 0; s <= 40; s++) { var q = rot(slerp(A, B, s / 40), a, tilt); var px = cx + q[0] * R, py = cy - q[1] * R; s ? x.lineTo(px, py) : x.moveTo(px, py); }
-          x.strokeStyle = 'rgba(125,180,255,.35)'; x.lineWidth = 1; x.stroke();
-          var tt = ((ms * .00018) + k * .37) % 1, q2 = rot(slerp(A, B, tt), a, tilt);
-          if (q2[2] > 0) { x.fillStyle = '#DCEBFF'; x.shadowColor = '#3D8BFF'; x.shadowBlur = 12; x.beginPath(); x.arc(cx + q2[0] * R, cy - q2[1] * R, 2.4, 0, 7); x.fill(); x.shadowBlur = 0; }
+        // atmosphere: soft inner glow + thin bright rim that fades down the sides
+        var g = x.createRadialGradient(cx, cy - R * .55, R * .1, cx, cy, R * 1.08);
+        g.addColorStop(0, 'rgba(61,139,255,.22)'); g.addColorStop(.7, 'rgba(15,107,255,.06)'); g.addColorStop(1, 'rgba(15,107,255,0)');
+        x.fillStyle = g; x.beginPath(); x.arc(cx, cy, R * 1.08, 0, 7); x.fill();
+        var rim = x.createLinearGradient(0, cy - R, 0, cy - R * .2);
+        rim.addColorStop(0, 'rgba(190,220,255,.75)'); rim.addColorStop(1, 'rgba(125,180,255,0)');
+        x.strokeStyle = rim; x.lineWidth = 1.2; x.beginPath(); x.arc(cx, cy, R, Math.PI * 1.02, Math.PI * 1.98); x.stroke();
+        x.save(); x.shadowColor = 'rgba(61,139,255,.9)'; x.shadowBlur = 24; x.strokeStyle = 'rgba(125,180,255,.25)'; x.lineWidth = 2; x.beginPath(); x.arc(cx, cy, R, Math.PI * 1.15, Math.PI * 1.85); x.stroke(); x.restore();
+        // dots, shaded by facing
+        var ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(tilt), stt = Math.sin(tilt), B = [[], [], [], [], [], []];
+        for (var i = 0; i < N; i++) { var p = pts[i], X = p[0] * ca - p[2] * sa, Z0 = p[0] * sa + p[2] * ca, Z = p[1] * stt + Z0 * ct; if (Z < .02) continue; var Y = p[1] * ct - Z0 * stt, sy = cy - Y * R; if (sy > H) continue; B[Math.min(5, (Z * 6) | 0)].push(cx + X * R - .75, sy - .75); }
+        for (var bI = 0; bI < 6; bI++) { var arr = B[bI]; if (!arr.length) continue; var z = (bI + .5) / 6; x.fillStyle = 'rgba(170,205,255,' + (.12 + .62 * Math.pow(z, 1.5)).toFixed(3) + ')'; x.beginPath(); for (var m = 0; m < arr.length; m += 2) x.rect(arr[m], arr[m + 1], 1.5, 1.5); x.fill(); }
+        // routes: only the side facing us, with a comet trail
+        arcPts.forEach(function (ap, k) {
+          var rp = ap.map(function (p) { return rot(p, a, tilt); });
+          x.lineWidth = 1; x.strokeStyle = 'rgba(125,180,255,.32)'; x.beginPath(); var on = false;
+          for (var s = 0; s <= SEG; s++) { var q = rp[s]; if (q[2] > 0) { var pp = P(q); on ? x.lineTo(pp[0], pp[1]) : x.moveTo(pp[0], pp[1]); on = true; } else on = false; }
+          x.stroke();
+          var head = ((ms * .00016) + k * .37) % 1, hi = Math.floor(head * SEG), L = 12;
+          for (var j = 1; j <= L; j++) { var i1 = hi - j, i2 = hi - j + 1; if (i1 < 0) break; var q1 = rp[i1], q2 = rp[i2]; if (q1[2] <= 0 || q2[2] <= 0) continue; var p1 = P(q1), p2 = P(q2);
+            x.strokeStyle = 'rgba(200,225,255,' + (1 - j / L).toFixed(2) + ')'; x.lineWidth = 2.2 * (1 - j / L) + .4; x.beginPath(); x.moveTo(p1[0], p1[1]); x.lineTo(p2[0], p2[1]); x.stroke(); }
+          var qh = rp[hi]; if (qh && qh[2] > 0) { var ph = P(qh); x.save(); x.shadowColor = '#3D8BFF'; x.shadowBlur = 14; x.fillStyle = '#EAF3FF'; x.beginPath(); x.arc(ph[0], ph[1], 2.2, 0, 7); x.fill(); x.restore(); }
         });
-        city.forEach(function (p) { var q = rot(p, a, tilt); if (q[2] < 0) return; x.fillStyle = '#7DB4FF'; x.beginPath(); x.arc(cx + q[0] * R, cy - q[1] * R, 3, 0, 7); x.fill(); x.strokeStyle = 'rgba(125,180,255,.35)'; x.beginPath(); x.arc(cx + q[0] * R, cy - q[1] * R, 7, 0, 7); x.stroke(); });
+        // city hubs with a slow pulse ring
+        city.forEach(function (p, k) { var q = rot(p, a, tilt); if (q[2] < .05) return; var pp = P(q), ph = ((ms * .0006) + k * .3) % 1;
+          x.fillStyle = 'rgba(125,180,255,' + (.9 * q[2] + .1).toFixed(2) + ')'; x.beginPath(); x.arc(pp[0], pp[1], 2.6, 0, 7); x.fill();
+          x.strokeStyle = 'rgba(125,180,255,' + ((1 - ph) * .5 * q[2]).toFixed(2) + ')'; x.lineWidth = 1; x.beginPath(); x.arc(pp[0], pp[1], 3 + ph * 12, 0, 7); x.stroke(); });
       }
       var last = 0; function loop(ms) { if (vis && ms - last > 33) { draw(ms); last = ms; } requestAnimationFrame(loop); }
-      size(); draw(4000); addEventListener('resize', function () { size(); draw(performance.now()); });
-      if (!reduce) requestAnimationFrame(loop);
+      var start = function () { size(); draw(4000); c.classList.add('on'); addEventListener('resize', function () { size(); draw(performance.now()); }); if (!reduce) requestAnimationFrame(loop); };
+      if (d.readyState === 'complete') setTimeout(start, 400); else addEventListener('load', function () { setTimeout(start, 400); });
     }
   });
 

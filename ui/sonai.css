@@ -220,3 +220,6 @@ html,body{overflow-x:clip}
 .sl-off .sl-ribbon g{animation-play-state:paused}
 .bg-calm .sl-bg .b1{opacity:.8}.bg-calm .sl-bg .b2{opacity:.7}
 @media(prefers-reduced-motion:reduce){.sl-ribbon g{animation:none}}
+.sl-globe{-webkit-mask-image:linear-gradient(transparent 30%,#000 55%);mask-image:linear-gradient(transparent 30%,#000 55%)}
+.bg-globe .sl-bg .b3{display:none}
+.sl-globe{opacity:0;transition:opacity 1.4s ease}.sl-globe.on{opacity:1}
