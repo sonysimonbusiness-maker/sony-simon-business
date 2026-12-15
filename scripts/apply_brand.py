@@ -28,14 +28,14 @@ FOOTER = """<!--sl:footer--><footer class="sl-ftr"><div class="sl-fin"><div clas
 </div><div class="sl-fbot"><span>&copy; 2026 Sonai Logix. All rights reserved.</span><span><a href="/privacy.html">Privacy</a> &middot; <a href="/sitemap.xml">Sitemap</a></span></div></div></footer><!--/sl:footer-->"""
 
 HEAD_TAGS = ('<link rel="preload" href="/fonts/inter-display-700.woff2" as="font" type="font/woff2" crossorigin>'
-             '<link rel="stylesheet" href="/assets/sonai.css">')
-SCRIPT = '<script src="/assets/sonai.js" defer></script>'
+             '<link rel="stylesheet" href="/ui/sonai.css">')
+SCRIPT = '<script src="/ui/sonai.js" defer></script>'
 
 def apply(html, name):
     # fonts + colours
     html = html.replace('"Barlow Condensed"', '"Inter Display"')
     html = re.sub(r'\bBarlow\b', 'Inter', html)
-    html = re.sub(r'<link rel="preload" href="/?fonts/[^"]+" as="font"[^>]*>', '', html)
+    html = re.sub(r'<link rel="preload" href="/?fonts/(?!inter)[^"]+" as="font"[^>]*>', '', html)
     html = re.sub(r'<meta name="theme-color" content="[^"]*">', '<meta name="theme-color" content="#0B1F44">', html)
     # brand name
     html = re.sub(r'(?<![/\w-])sonai(?![\w-])', 'Sonai Logix', html)
