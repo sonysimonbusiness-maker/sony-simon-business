@@ -19,7 +19,7 @@ module.exports = async (req, res) => {
   if (req.method !== 'POST') { res.status(405).json({ ok: false, error: 'method' }); return; }
   if (!HOOK) { res.status(503).json({ ok: false, error: 'off' }); return; }
   const src = String(req.headers.origin || req.headers.referer || '');
-  if (!/^https:\/\/(sony-simon-business\.vercel\.app|localhost(:\d+)?|127\.0\.0\.1(:\d+)?)(\/|$)/.test(src)) { res.status(403).json({ ok: false, error: 'origin' }); return; }
+  if (!/^https:\/\/(sony-simon-business\.vercel\.app|(www\.)?sonailogix\.com|localhost(:\d+)?|127\.0\.0\.1(:\d+)?)(\/|$)/.test(src)) { res.status(403).json({ ok: false, error: 'origin' }); return; }
   if (String(req.headers['content-length'] || 0) > 6000) { res.status(413).json({ ok: false, error: 'size' }); return; }
   let b = req.body;
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }

@@ -2,20 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shift Reporting Software for Gas Stations and C-Stores | sonai</title>
+<title>Shift Reporting Software for Gas Stations and C-Stores | Sonai Logix</title>
 <meta name="description" content="Custom shift reporting for gas stations and convenience stores: shift close-out, cash and lottery counts, and reports for the owner, replacing paper forms.">
-<meta name="theme-color" content="#070E1E">
+<meta name="theme-color" content="#0B1F44">
 <link rel="canonical" href="https://sony-simon-business.vercel.app/gas-station-shift-reporting.html">
-<meta property="og:type" content="website"><meta property="og:site_name" content="sonai"><meta property="og:title" content="Shift Reporting Software for Gas Stations and Convenience Stores"><meta property="og:description" content="Custom shift reporting for gas stations and convenience stores: shift close-out, cash and lottery counts, and reports for the owner, replacing paper forms."><meta property="og:url" content="https://sony-simon-business.vercel.app/gas-station-shift-reporting.html"><meta property="og:image" content="https://sony-simon-business.vercel.app/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sonai Logix"><meta property="og:title" content="Shift Reporting Software for Gas Stations and Convenience Stores"><meta property="og:description" content="Custom shift reporting for gas stations and convenience stores: shift close-out, cash and lottery counts, and reports for the owner, replacing paper forms."><meta property="og:url" content="https://sony-simon-business.vercel.app/gas-station-shift-reporting.html"><meta property="og:image" content="https://sony-simon-business.vercel.app/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Shift reporting software for gas stations", "url": "https://sony-simon-business.vercel.app/gas-station-shift-reporting.html", "description": "Custom shift reporting for gas stations and convenience stores: shift close-out, cash and lottery counts, and reports for the owner, replacing paper forms.", "provider": {"@type": "Person", "name": "Sony Simon", "url": "https://sony-simon-business.vercel.app/"}, "areaServed": "US"}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+
 <link rel="stylesheet" href="/styles.css">
 <style>
 body{overflow-x:hidden}
 .tp{max-width:1080px;margin:0 auto;padding:0 24px}
 .tp-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0}
-.tp-top .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 28px "Barlow Condensed",Barlow,sans-serif}
+.tp-top .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 28px "Inter Display",Inter,sans-serif}
 .tp-top .logo svg{display:block}
 .tp-top a.back{color:var(--muted);text-decoration:none;font-weight:500;font-size:16px}
 .tp-top a.back:hover{color:var(--ink)}
@@ -33,9 +33,9 @@ body{overflow-x:hidden}
 .fld .in{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:0 10px;min-width:0}
 .fld .in:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-l)}
 .fld .in span{color:var(--muted);font-size:15px}
-.fld input{width:100%;min-width:0;border:0;outline:0;background:none;font:500 18px Barlow,sans-serif;color:var(--ink);padding:10px 4px;text-align:right}
+.fld input{width:100%;min-width:0;border:0;outline:0;background:none;font:500 18px Inter,sans-serif;color:var(--ink);padding:10px 4px;text-align:right}
 .res{position:sticky;top:18px}
-.res .big{font:800 clamp(56px,9vw,92px)/1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;margin:6px 0 2px}
+.res .big{font:800 clamp(56px,9vw,92px)/1 "Inter Display",Inter,sans-serif;letter-spacing:-.01em;margin:6px 0 2px}
 .res .big.neg{color:var(--warn)}
 .res .big.pos{color:var(--ok)}
 .res .lbl{color:var(--muted);font-size:15px;text-transform:uppercase;letter-spacing:.12em;font-weight:600}
@@ -57,7 +57,7 @@ body{overflow-x:hidden}
 .tp-dl li{margin:4px 0}
 .dl-form{display:flex;flex-direction:column;gap:12px}
 .dl-form label.t{font-size:15px;color:#C3CEEB}
-.dl-form input[type=email]{width:100%;border:0;border-radius:12px;padding:15px 16px;font:500 18px Barlow,sans-serif;color:#0C1A2B;background:#fff}
+.dl-form input[type=email]{width:100%;border:0;border-radius:12px;padding:15px 16px;font:500 18px Inter,sans-serif;color:#0C1A2B;background:#fff}
 .dl-form input[type=email]:focus-visible,.dl-form .btn:focus-visible{outline:3px solid #BFD0FF;outline-offset:2px}
 .dl-form .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#C3CEEB;line-height:1.4}
 .dl-form .chk input{margin-top:3px;width:18px;height:18px;flex:none}
@@ -95,7 +95,7 @@ body{overflow-x:hidden}
 .res table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
 .res th,.res td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
 .res td.y{color:var(--ok);font-weight:600}.res td.n{color:var(--muted)}
-.res .pick{font:800 clamp(40px,7vw,64px)/1.05 "Barlow Condensed",Barlow,sans-serif;margin:6px 0 4px}
+.res .pick{font:800 clamp(40px,7vw,64px)/1.05 "Inter Display",Inter,sans-serif;margin:6px 0 4px}
 .tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;padding:10px 0 40px}
 .tl a.card{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
 .tl a.card:hover{border-color:var(--blue)}
@@ -134,7 +134,7 @@ body{overflow-x:hidden}
 .ba .bub{margin-top:14px;display:grid;gap:6px}
 .ba .bub span{max-width:88%;padding:8px 12px;border-radius:14px;font-size:15px;line-height:1.3;background:#fff}
 .ba .bub .me{justify-self:end;background:#2347FF;color:#fff}
-.bah{font:800 clamp(30px,4.5vw,44px)/1.05 "Barlow Condensed",Barlow,sans-serif;margin:0 0 6px}
+.bah{font:800 clamp(30px,4.5vw,44px)/1.05 "Inter Display",Inter,sans-serif;margin:0 0 6px}
 .bap{color:var(--muted);font-size:18px;margin:0 0 16px;max-width:640px}
 .bnote{background:var(--blue-l);border-radius:12px;padding:12px 14px;font-size:15px;margin:0 0 30px}
 @media (max-width:860px){.ba{grid-template-columns:1fr}.ba .mid{transform:rotate(90deg);height:40px}}
@@ -152,22 +152,35 @@ body{overflow-x:hidden}
 
 .sv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:14px}
 .sv-grid .tp-card h2,.sv-grid .tp-card h3{font-size:26px;margin-bottom:6px}.sv-grid .tp-card .for{color:var(--muted);font-size:16px;margin-bottom:10px}
-.sv-grid h4{font:700 15px Barlow,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.sv-grid h4{font:700 15px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
 .sv-grid ul{margin:0;padding-left:20px;color:var(--ink);font-size:16px;line-height:1.5}
 .sv-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 </style>
+<link rel="stylesheet" href="/assets/sonai.css">
+<link rel="preload" href="/fonts/inter-display-700.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/sonai.css">
 </head>
 <body>
 <div class="tp">
-  <header class="tp-top">
-    <a class="logo" href="/" aria-label="sonai, home"><svg class="logo-mk" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><g fill="currentColor"><rect x="6" y="6" width="23" height="23" rx="6"/><rect x="35" y="6" width="23" height="23" rx="6"/><rect x="6" y="35" width="23" height="23" rx="6"/></g><circle cx="46.5" cy="46.5" r="11.5" fill="#FF5B1F"/></svg><span>sonai</span></a>
-    <div class="nav2"><a href="/services.html">Services</a><a href="/work.html">Work</a><a href="/">Home</a></div></header>
+  <!--sl:header--><header class="sl-hdr" id="sl-hdr"><div class="sl-in">
+<a class="sl-logo" href="/" aria-label="Sonai Logix, home"><img src="/logo/sonai-logix-horizontal-color.svg" alt="Sonai Logix" width="170" height="34"></a>
+<nav class="sl-nav" aria-label="Main"><a href="/services.html">Services</a><a href="/services.html#industries">Industries</a><a href="/work.html">Work</a><a href="/tools.html">Free tools</a><a href="/about.html">About</a><a class="sl-btn sl-cta in-menu" href="/book.html">Book a free call</a></nav>
+<a class="sl-btn sl-cta top" href="/book.html">Book a free call <span class="ar">&rarr;</span></a>
+<button class="sl-menu" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></header><!--/sl:header-->
   <main>
-<div class="tp-hero"><a class="pill" href="/services.html">&larr; All services</a><br><p class="kick">Gas stations and convenience stores</p><h1>Shift reporting software for gas stations and stores.</h1><p>Replace handwritten shift reports and paper forms with one simple portal the owner can see.</p></div><section class="cs-sec"><h2>The problem</h2><p>An operator with several locations was closing every shift on six paper forms. Cash and lottery counts had to be re-added by hand, and the owner saw the numbers late, if at all.</p></section><section class="cs-sec"><h2>What it covers</h2><div class="cs-two"><div class="tp-card"><h3>At the store</h3><ul style="margin:0;padding-left:20px"><li>Shift close-out in one screen</li><li>Cash and lottery counts</li><li>Notes for the next shift</li></ul></div><div class="tp-card"><h3>For the owner</h3><ul style="margin:0;padding-left:20px"><li>Reports across locations</li><li>One place for every closed shift</li><li>You own the data from day one</li></ul></div></div></section><section class="cs-sec"><h2>Status</h2><p>I am building this now for a multi-location station operator, so it is in build, not a finished product. A version for your stores would be scoped to how you close a shift today.</p><div class="sv-links"><a class="pill" href="/work.html#stores">See the stores work</a><a class="pill" href="/before-and-after.html">Before and after examples</a></div></section><div class="tp-cta"><h2>How do you close a shift today?</h2><p>Tell me what the paper forms look like. I will tell you what can go on one screen.</p><a class="btn" href="/#contact">Discuss your project</a></div>
+<div class="tp-hero"><a class="pill" href="/services.html">&larr; All services</a><br><p class="kick">Gas stations and convenience stores</p><h1>Shift reporting software for gas stations and stores.</h1><p>Replace handwritten shift reports and paper forms with one simple portal the owner can see.</p></div><section class="cs-sec"><h2>The problem</h2><p>An operator with several locations was closing every shift on six paper forms. Cash and lottery counts had to be re-added by hand, and the owner saw the numbers late, if at all.</p></section><section class="cs-sec"><h2>What it covers</h2><div class="cs-two"><div class="tp-card"><h3>At the store</h3><ul style="margin:0;padding-left:20px"><li>Shift close-out in one screen</li><li>Cash and lottery counts</li><li>Notes for the next shift</li></ul></div><div class="tp-card"><h3>For the owner</h3><ul style="margin:0;padding-left:20px"><li>Reports across locations</li><li>One place for every closed shift</li><li>You own the data from day one</li></ul></div></div></section><section class="cs-sec"><h2>Status</h2><p>This portal is live for a multi-location station operator. A version for your stores would be scoped to how you close a shift today.</p><div class="sv-links"><a class="pill" href="/work.html#stores">See the stores work</a><a class="pill" href="/before-and-after.html">Before and after examples</a></div></section><div class="tp-cta"><h2>How do you close a shift today?</h2><p>Tell me what the paper forms look like. I will tell you what can go on one screen.</p><a class="btn" href="/#contact">Discuss your project</a></div>
 </main>
 </div>
-<footer class="ftr"><span>&copy; 2026 sonai</span><a href="/">Home</a><a href="/services.html">Services</a><a href="/work.html">Work</a><a href="/privacy.html">Privacy</a></footer>
+<!--sl:footer--><footer class="sl-ftr"><div class="sl-fin"><div class="sl-fgrid">
+<div><img src="/logo/sonai-logix-horizontal-reverse.svg" alt="Sonai Logix" width="170" height="34"><p class="sl-tag">Build. Source. Automate. Scale.</p>
+<p>Software, logistics tools, sourcing and automation for small and growing businesses.</p>
+<p style="margin-top:14px"><a href="mailto:sonysimon.business@gmail.com">sonysimon.business@gmail.com</a></p></div>
+<div><h4>Services</h4><ul><li><a href="/services.html#technology">Technology</a></li><li><a href="/services.html#logistics">Logistics</a></li><li><a href="/services.html#sourcing">Sourcing</a></li><li><a href="/services.html#commerce">Commerce</a></li><li><a href="/services.html#automation">Automation</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="/about.html">About</a></li><li><a href="/work.html">Work</a></li><li><a href="/dispatch-portal-case-study.html">Case study</a></li><li><a href="/book.html">Book a free call</a></li><li><a href="/ask.html">Ask the assistant</a></li></ul></div>
+<div><h4>Free tools</h4><ul><li><a href="/tools.html">All tools</a></li><li><a href="/audit.html">Website check</a></li><li><a href="/load-profit-calculator.html">Load profit</a></li><li><a href="/automation-roi-calculator.html">Automation ROI</a></li><li><a href="/what-to-automate-first.html">What to automate first</a></li></ul></div>
+</div><div class="sl-fbot"><span>&copy; 2026 Sonai Logix. All rights reserved.</span><span><a href="/privacy.html">Privacy</a> &middot; <a href="/sitemap.xml">Sitemap</a></span></div></div></footer><!--/sl:footer-->
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/chat-widget.js" defer></script>
+<script src="/assets/sonai.js" defer></script>
 </body>
 </html>

@@ -2,20 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Automation ROI Calculator: What Would You Save? | sonai</title>
+<title>Automation ROI Calculator: What Would You Save? | Sonai Logix</title>
 <meta name="description" content="Free calculator that shows how much time and money you could save by automating a repeated task. Enter hours, hourly cost and share automated.">
-<meta name="theme-color" content="#070E1E">
+<meta name="theme-color" content="#0B1F44">
 <link rel="canonical" href="https://sony-simon-business.vercel.app/automation-roi-calculator.html">
-<meta property="og:type" content="website"><meta property="og:site_name" content="sonai"><meta property="og:title" content="Automation ROI Calculator: What Would You Save?"><meta property="og:description" content="Free calculator that shows how much time and money you could save by automating a repeated task. Enter hours, hourly cost and share automated."><meta property="og:url" content="https://sony-simon-business.vercel.app/automation-roi-calculator.html"><meta property="og:image" content="https://sony-simon-business.vercel.app/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sonai Logix"><meta property="og:title" content="Automation ROI Calculator: What Would You Save?"><meta property="og:description" content="Free calculator that shows how much time and money you could save by automating a repeated task. Enter hours, hourly cost and share automated."><meta property="og:url" content="https://sony-simon-business.vercel.app/automation-roi-calculator.html"><meta property="og:image" content="https://sony-simon-business.vercel.app/og-image.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Automation ROI Calculator", "url": "https://sony-simon-business.vercel.app/automation-roi-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free calculator that estimates yearly savings from automating a repeated task.", "creator": {"@type": "Person", "name": "Sony Simon"}}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+
 <link rel="stylesheet" href="/styles.css">
 <style>
 body{overflow-x:hidden}
 .tp{max-width:1080px;margin:0 auto;padding:0 24px}
 .tp-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0}
-.tp-top .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 28px "Barlow Condensed",Barlow,sans-serif}
+.tp-top .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 28px "Inter Display",Inter,sans-serif}
 .tp-top .logo svg{display:block}
 .tp-top a.back{color:var(--muted);text-decoration:none;font-weight:500;font-size:16px}
 .tp-top a.back:hover{color:var(--ink)}
@@ -33,9 +33,9 @@ body{overflow-x:hidden}
 .fld .in{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:0 10px;min-width:0}
 .fld .in:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-l)}
 .fld .in span{color:var(--muted);font-size:15px}
-.fld input{width:100%;min-width:0;border:0;outline:0;background:none;font:500 18px Barlow,sans-serif;color:var(--ink);padding:10px 4px;text-align:right}
+.fld input{width:100%;min-width:0;border:0;outline:0;background:none;font:500 18px Inter,sans-serif;color:var(--ink);padding:10px 4px;text-align:right}
 .res{position:sticky;top:18px}
-.res .big{font:800 clamp(56px,9vw,92px)/1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;margin:6px 0 2px}
+.res .big{font:800 clamp(56px,9vw,92px)/1 "Inter Display",Inter,sans-serif;letter-spacing:-.01em;margin:6px 0 2px}
 .res .big.neg{color:var(--warn)}
 .res .big.pos{color:var(--ok)}
 .res .lbl{color:var(--muted);font-size:15px;text-transform:uppercase;letter-spacing:.12em;font-weight:600}
@@ -57,7 +57,7 @@ body{overflow-x:hidden}
 .tp-dl li{margin:4px 0}
 .dl-form{display:flex;flex-direction:column;gap:12px}
 .dl-form label.t{font-size:15px;color:#C3CEEB}
-.dl-form input[type=email]{width:100%;border:0;border-radius:12px;padding:15px 16px;font:500 18px Barlow,sans-serif;color:#0C1A2B;background:#fff}
+.dl-form input[type=email]{width:100%;border:0;border-radius:12px;padding:15px 16px;font:500 18px Inter,sans-serif;color:#0C1A2B;background:#fff}
 .dl-form input[type=email]:focus-visible,.dl-form .btn:focus-visible{outline:3px solid #BFD0FF;outline-offset:2px}
 .dl-form .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#C3CEEB;line-height:1.4}
 .dl-form .chk input{margin-top:3px;width:18px;height:18px;flex:none}
@@ -95,7 +95,7 @@ body{overflow-x:hidden}
 .res table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
 .res th,.res td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
 .res td.y{color:var(--ok);font-weight:600}.res td.n{color:var(--muted)}
-.res .pick{font:800 clamp(40px,7vw,64px)/1.05 "Barlow Condensed",Barlow,sans-serif;margin:6px 0 4px}
+.res .pick{font:800 clamp(40px,7vw,64px)/1.05 "Inter Display",Inter,sans-serif;margin:6px 0 4px}
 .tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;padding:10px 0 40px}
 .tl a.card{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
 .tl a.card:hover{border-color:var(--blue)}
@@ -118,12 +118,17 @@ body{overflow-x:hidden}
 @media (prefers-reduced-motion:reduce){.tl a.card{transition:none}.tl a.card:hover{transform:none}}
 @media (max-width:420px){.tp-top{margin:0 -16px;padding:12px 16px}.tp-top .nav2 a{padding:7px 11px;font-size:14px}}
 </style>
+<link rel="stylesheet" href="/assets/sonai.css">
+<link rel="preload" href="/fonts/inter-display-700.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/sonai.css">
 </head>
 <body>
 <div class="tp">
-  <header class="tp-top">
-    <a class="logo" href="/" aria-label="sonai, home"><svg class="logo-mk" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><g fill="currentColor"><rect x="6" y="6" width="23" height="23" rx="6"/><rect x="35" y="6" width="23" height="23" rx="6"/><rect x="6" y="35" width="23" height="23" rx="6"/></g><circle cx="46.5" cy="46.5" r="11.5" fill="#FF5B1F"/></svg><span>sonai</span></a>
-    <div class="nav2"><a href="/tools.html">All tools</a><a href="/">Home</a></div></header>
+  <!--sl:header--><header class="sl-hdr" id="sl-hdr"><div class="sl-in">
+<a class="sl-logo" href="/" aria-label="Sonai Logix, home"><img src="/logo/sonai-logix-horizontal-color.svg" alt="Sonai Logix" width="170" height="34"></a>
+<nav class="sl-nav" aria-label="Main"><a href="/services.html">Services</a><a href="/services.html#industries">Industries</a><a href="/work.html">Work</a><a href="/tools.html">Free tools</a><a href="/about.html">About</a><a class="sl-btn sl-cta in-menu" href="/book.html">Book a free call</a></nav>
+<a class="sl-btn sl-cta top" href="/book.html">Book a free call <span class="ar">&rarr;</span></a>
+<button class="sl-menu" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></header><!--/sl:header-->
   <main>
     <div class="tp-hero">
       <a class="pill" href="/tools.html">← All free tools</a><br><span class="ico" style="background:#7A3FF2"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
@@ -159,7 +164,14 @@ body{overflow-x:hidden}
     </div>
   </main>
 </div>
-<footer class="ftr"><span>© 2026 sonai</span><a href="/">Home</a><a href="/tools.html">Free tools</a><a href="/privacy.html">Privacy</a></footer>
+<!--sl:footer--><footer class="sl-ftr"><div class="sl-fin"><div class="sl-fgrid">
+<div><img src="/logo/sonai-logix-horizontal-reverse.svg" alt="Sonai Logix" width="170" height="34"><p class="sl-tag">Build. Source. Automate. Scale.</p>
+<p>Software, logistics tools, sourcing and automation for small and growing businesses.</p>
+<p style="margin-top:14px"><a href="mailto:sonysimon.business@gmail.com">sonysimon.business@gmail.com</a></p></div>
+<div><h4>Services</h4><ul><li><a href="/services.html#technology">Technology</a></li><li><a href="/services.html#logistics">Logistics</a></li><li><a href="/services.html#sourcing">Sourcing</a></li><li><a href="/services.html#commerce">Commerce</a></li><li><a href="/services.html#automation">Automation</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="/about.html">About</a></li><li><a href="/work.html">Work</a></li><li><a href="/dispatch-portal-case-study.html">Case study</a></li><li><a href="/book.html">Book a free call</a></li><li><a href="/ask.html">Ask the assistant</a></li></ul></div>
+<div><h4>Free tools</h4><ul><li><a href="/tools.html">All tools</a></li><li><a href="/audit.html">Website check</a></li><li><a href="/load-profit-calculator.html">Load profit</a></li><li><a href="/automation-roi-calculator.html">Automation ROI</a></li><li><a href="/what-to-automate-first.html">What to automate first</a></li></ul></div>
+</div><div class="sl-fbot"><span>&copy; 2026 Sonai Logix. All rights reserved.</span><span><a href="/privacy.html">Privacy</a> &middot; <a href="/sitemap.xml">Sitemap</a></span></div></div></footer><!--/sl:footer-->
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
@@ -186,5 +198,6 @@ calc();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/chat-widget.js" defer></script>
+<script src="/assets/sonai.js" defer></script>
 </body>
 </html>
