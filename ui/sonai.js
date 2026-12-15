@@ -117,7 +117,7 @@
   // Mobile sticky call bar
   if (!d.querySelector('.nf')) {
     var bar = d.createElement('div'); bar.className = 'sl-mcta';
-    bar.innerHTML = '<span>Free 15-minute call<small>Fixed price in writing</small></span><a class="sl-btn" href="/book.html">Book a call</a>';
+    bar.innerHTML = '<span>Talk to Sony<small>Free 15-minute call</small></span><a class="sl-btn" href="/book.html">Book a call</a>';
     d.body.appendChild(bar);
     var ft = d.querySelector('.sl-ftr'), ct = d.getElementById('contact');
     var upd = function () { var y = scrollY, nearEnd = (ft && ft.getBoundingClientRect().top < innerHeight) || (ct && ct.getBoundingClientRect().top < innerHeight * .8 && ct.getBoundingClientRect().bottom > 0); bar.classList.toggle('show', y > 500 && !nearEnd); };
