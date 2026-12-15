@@ -55,3 +55,89 @@
     cs.forEach(function (c) { co.observe(c); });
   }
 })();
+
+/* ===== v2: aurora background, split words, spotlight, scroll tilt, mobile CTA ===== */
+(function () {
+  var d = document, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Aurora: soft moving blue light, drawn small and blurred by CSS
+  d.querySelectorAll('[data-aurora]').forEach(function (host) {
+    var c = d.createElement('canvas'); c.className = 'sl-aurora'; c.setAttribute('aria-hidden', 'true');
+    host.insertBefore(c, host.firstChild);
+    var x = c.getContext('2d'), W = 0, H = 0, run = true, t0 = performance.now(), last = 0;
+    var blobs = [
+      { c: [15, 107, 255], r: .50, x: .80, y: .08, ax: .10, ay: .05, s: .00013 },
+      { c: [70, 120, 255], r: .38, x: .18, y: .04, ax: .12, ay: .04, s: .00017 },
+      { c: [40, 60, 220], r: .42, x: .50, y: .48, ax: .16, ay: .08, s: .00011 },
+      { c: [0, 170, 255], r: .22, x: .88, y: .55, ax: .08, ay: .10, s: .00019 }
+    ];
+    function size() { var r = host.getBoundingClientRect(); W = c.width = Math.max(64, Math.round(r.width / 6)); H = c.height = Math.max(64, Math.round(r.height / 6)); }
+    function draw(t) {
+      x.clearRect(0, 0, W, H);
+      x.globalCompositeOperation = 'lighter';
+      blobs.forEach(function (b, i) {
+        var px = (b.x + Math.sin(t * b.s + i) * b.ax) * W, py = (b.y + Math.cos(t * b.s * 1.3 + i * 2) * b.ay) * H, rr = b.r * Math.max(W, Math.min(H, W * 1.4));
+        var g = x.createRadialGradient(px, py, 0, px, py, rr);
+        g.addColorStop(0, 'rgba(' + b.c + ',.42)'); g.addColorStop(1, 'rgba(' + b.c + ',0)');
+        x.fillStyle = g; x.fillRect(0, 0, W, H);
+      });
+    }
+    function loop(now) { if (!run) return; if (now - last > 33) { draw(now - t0); last = now; } requestAnimationFrame(loop); }
+    size(); draw(2000); addEventListener('resize', size);
+    if (reduce) return;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { var v = e[0].isIntersecting; if (v && !run) { run = true; requestAnimationFrame(loop); } run = v; }).observe(host);
+    requestAnimationFrame(loop);
+  });
+
+  // Split words for a blur-in headline
+  d.querySelectorAll('[data-split]').forEach(function (el) {
+    var i = 0;
+    (function walk(node) {
+      [].slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = d.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (w) {
+            if (!w) return; if (/^\s+$/.test(w)) { frag.appendChild(d.createTextNode(w)); return; }
+            var s = d.createElement('span'); s.className = 'sw'; s.style.setProperty('--i', i++); s.textContent = w; frag.appendChild(s);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && n.classList.contains('sl-grad')) { n.classList.add('sw'); n.style.setProperty('--i', i++); } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+      });
+    })(el);
+  });
+
+  // Spotlight: glow follows pointer; on touch, light up the card in view
+  var spots = d.querySelectorAll('[data-spot]');
+  spots.forEach(function (el) {
+    el.addEventListener('pointermove', function (e) { var r = el.getBoundingClientRect(); el.style.setProperty('--mx', e.clientX - r.left + 'px'); el.style.setProperty('--my', e.clientY - r.top + 'px'); });
+  });
+  if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+    var so = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('lit', e.isIntersecting); e.target.style.setProperty('--mx', '50%'); e.target.style.setProperty('--my', '0%'); }); }, { rootMargin: '-35% 0px -35% 0px' });
+    spots.forEach(function (el) { so.observe(el); });
+  }
+
+  // Scroll-linked 3D tilt + mouse tilt on desktop
+  var tilts = [].slice.call(d.querySelectorAll('[data-tilt]'));
+  if (tilts.length && !reduce) {
+    var mx = 0, my = 0;
+    addEventListener('pointermove', function (e) { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+    (function tick() {
+      tilts.forEach(function (el) {
+        var r = el.getBoundingClientRect(), vh = innerHeight, p = Math.min(1, Math.max(0, (vh - r.top) / (vh * .9)));
+        var base = parseFloat(el.getAttribute('data-tilt')) || 16;
+        el.style.transform = 'perspective(1400px) rotateX(' + (base * (1 - p) + my * -4).toFixed(2) + 'deg) rotateY(' + (mx * 6).toFixed(2) + 'deg) scale(' + (.94 + .06 * p).toFixed(3) + ')';
+      });
+      requestAnimationFrame(tick);
+    })();
+  }
+
+  // Mobile sticky call bar
+  if (!d.querySelector('.nf')) {
+    var bar = d.createElement('div'); bar.className = 'sl-mcta';
+    bar.innerHTML = '<span>Free 15-minute call<small>Fixed price in writing</small></span><a class="sl-btn" href="/book.html">Book a call</a>';
+    d.body.appendChild(bar);
+    var ft = d.querySelector('.sl-ftr'), ct = d.getElementById('contact');
+    var upd = function () { var y = scrollY, nearEnd = (ft && ft.getBoundingClientRect().top < innerHeight) || (ct && ct.getBoundingClientRect().top < innerHeight * .8 && ct.getBoundingClientRect().bottom > 0); bar.classList.toggle('show', y > 500 && !nearEnd); };
+    addEventListener('scroll', upd, { passive: true }); upd();
+  }
+})();

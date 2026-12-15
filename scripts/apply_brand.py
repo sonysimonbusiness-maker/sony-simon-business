@@ -55,7 +55,7 @@ def apply(html, name):
         if not n:
             html = html.replace('</body>', FOOTER + '\n</body>', 1)
     # stylesheet last in <head>, script before </body>
-    html = html.replace(HEAD_TAGS, '')
+    html = re.sub(r'\n*' + re.escape(HEAD_TAGS) + r'\n*', '\n', html)
     html = html.replace('</head>', HEAD_TAGS + '\n</head>', 1)
     if SCRIPT not in html:
         html = html.replace('</body>', SCRIPT + '\n</body>', 1)

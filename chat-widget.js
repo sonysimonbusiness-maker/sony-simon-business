@@ -23,7 +23,7 @@
   btn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-11.5 7.2L4 20l1-4.5A8 8 0 1121 12z"/></svg><span>Ask me anything</span>';
   btn.setAttribute('aria-label', 'Ask the website assistant');
   var tip = document.createElement('div'); tip.className = 'cw-tip'; tip.hidden = true;
-  tip.textContent = 'Questions about what I build? Ask here.';
+  tip.textContent = 'Questions? Ask us here.';
   var p = document.createElement('div'); p.className = 'cw-p'; p.id = 'cwp'; p.hidden = true; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Website assistant');
   p.innerHTML = '<div class="cw-h"><div><b>Ask the assistant</b><span>An AI. No prices. Real person on a free call.</span></div><button class="cw-x" type="button" aria-label="Close chat">&times;</button></div>' +
     '<div class="cw-l" aria-live="polite"><div class="cw-m cw-a">Hi, I am the website assistant. Ask what sonai builds, how working together goes, or which free tool to try.</div></div>' +

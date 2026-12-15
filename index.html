@@ -58,7 +58,7 @@
 @keyframes bob{50%{transform:translateY(-10px)}}
 
 /* proof strip */
-.proof{margin-top:-34px;position:relative;z-index:2}
+.proof{margin-top:28px;position:relative;z-index:2}
 .proof-in{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
 .proof-in>div{padding:24px 26px;border-left:1px solid var(--line)}.proof-in>div:first-child{border-left:0}
 .proof b{display:block;font:700 30px var(--fh);letter-spacing:-.03em;color:var(--navy)}
@@ -211,11 +211,105 @@
  .ab{gap:36px}.ab-ph{max-width:300px}.sec{padding:76px 0}.dash{transform:none!important}
 }
 @media(max-width:600px){.pgrid5,.tgrid,.steps,.two{grid-template-columns:1fr}.rowx{grid-template-columns:64px 1fr auto}.rowx .bar{display:none}.calc-in,.calc-out,.form{padding:24px}.sat>span>b{font-size:12px;padding:7px 10px}.sat>span>b i{display:none}}
+/* v2 hero */
+.hx{padding:150px 0 0;text-align:center}
+.hx-in{display:flex;flex-direction:column;align-items:center}
+.hx h1{font:800 clamp(44px,7.4vw,96px)/1.0 var(--fh);letter-spacing:-.045em;margin:26px 0 0;max-width:13ch}
+.hx-lede{color:#B9C8E4;font-size:clamp(17px,1.6vw,20px);line-height:1.6;max-width:640px;margin:24px auto 0}
+.hx-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.hx-trust{list-style:none;padding:0;margin:26px 0 0;display:flex;gap:22px;justify-content:center;flex-wrap:wrap;color:#9FB2D3;font-size:14px}
+.hx-trust li{display:flex;align-items:center;gap:8px}
+.hx-trust li::before{content:"";width:16px;height:16px;border-radius:50%;background:rgba(24,178,122,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%2334D399' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.stage{position:relative;margin:64px auto 0;max-width:1060px;perspective:1600px}
+.glowline{position:absolute;left:8%;right:8%;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#7DB4FF,transparent);z-index:2;opacity:.9}
+.stage::before{content:"";position:absolute;left:10%;right:10%;top:-40px;height:200px;background:radial-gradient(closest-side,rgba(15,107,255,.55),transparent);filter:blur(30px);z-index:-1}
+.app{--tilt:0deg;transform:rotateX(var(--tilt));transform-origin:50% 0;background:rgba(255,255,255,.97);border-radius:18px;border:1px solid rgba(255,255,255,.4);box-shadow:0 0 0 6px rgba(255,255,255,.06),0 40px 120px -20px rgba(2,10,30,.8);text-align:left;color:var(--navy);overflow:hidden;will-change:transform}
+.app-bar{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);background:#F7FAFE;font-size:13px}
+.app-bar .dots{display:flex;gap:6px}.app-bar .dots i{width:10px;height:10px;border-radius:50%;background:#DCE5F2}
+.app-url{flex:1;display:flex;align-items:center;gap:8px;justify-content:center;color:var(--muted);font-weight:500}
+.app-live{display:flex;align-items:center;gap:6px;font-weight:600;color:#0E8A5F;font-size:12px}.app-live i{width:7px;height:7px;border-radius:50%;background:#18B27A;animation:ping 2s infinite}
+.app-body{display:grid;grid-template-columns:170px 1fr;min-height:360px}
+.app-side{display:flex;flex-direction:column;gap:2px;padding:16px 10px;border-right:1px solid var(--line);background:#FBFCFE}
+.app-side b{font-weight:500;font-size:13.5px;color:var(--muted);padding:8px 12px;border-radius:8px}
+.app-side b.on{background:var(--ice);color:var(--blue);font-weight:600}
+.app-main{padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpis>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.kpis small{font-size:12px;color:var(--muted)}.kpis b{font:700 24px var(--fh);letter-spacing:-.02em}
+.kpis em{font-style:normal;font-size:12px;color:var(--muted)}.kpis em.up{color:#0E8A5F}
+.chart{border:1px solid var(--line);border-radius:12px;padding:12px 14px 4px}
+.ch-h{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px}
+.ch-k{display:flex;align-items:center;gap:6px;color:var(--muted);font-weight:500}.ch-k i{width:10px;height:3px;border-radius:2px;background:var(--blue)}
+.chart svg{width:100%;height:110px;display:block}
+.chart .line{stroke-dasharray:900;stroke-dashoffset:900;animation:slDraw 2.2s 1.3s var(--ease) forwards}
+.chart .area{opacity:0;animation:slFade 1s 2.4s forwards}
+@keyframes slDraw{to{stroke-dashoffset:0}}@keyframes slFade{to{opacity:1}}
+.tbl{display:flex;flex-direction:column}
+.tr{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:9px 4px;border-top:1px solid var(--line);font-size:13.5px}
+.tr span:first-child{color:var(--muted);font-variant-numeric:tabular-nums}
+.tr.new{animation:slRow .6s var(--ease)}
+@keyframes slRow{from{background:var(--ice);opacity:0;transform:translateY(-6px)}to{background:transparent;opacity:1;transform:none}}
+.fl{position:absolute;display:flex;gap:10px;align-items:center;text-align:left;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);box-shadow:0 20px 50px -12px rgba(6,20,47,.45);font-size:13px;color:var(--navy);animation:slFloat 6s ease-in-out infinite}
+.fl b{display:block;font-weight:600}.fl small{color:var(--muted)}
+.fl .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#fff}.dot.g{background:#18B27A}.dot.b{background:var(--blue)}
+.fl1{left:-48px;top:44%}.fl2{right:-40px;top:16%;animation-delay:-3s}
+@keyframes slFloat{50%{transform:translateY(-10px)}}
+.hx{padding-bottom:30px}.hx.sl-dark .sl-fade{height:34%;background:var(--bg);z-index:-1}.hx .sl-fade::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(125,180,255,.5),transparent)}@media(max-width:600px){.hx.sl-dark .sl-fade{height:24%}}
+.app{-webkit-mask-image:linear-gradient(#000 60%,transparent 98%);mask-image:linear-gradient(#000 60%,transparent 98%)}
+.kpis>div,.tr>span{min-width:0}.tr span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hide-xs{display:inline}@media(max-width:600px){.hide-xs{display:none}}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.bx{display:flex;flex-direction:column;justify-content:space-between;gap:20px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;text-decoration:none;color:var(--navy);overflow:hidden;transition:box-shadow .35s var(--ease),border-color .35s}
+.bx:hover{box-shadow:0 24px 60px -24px rgba(11,31,68,.28);border-color:#C9DAF5}
+.bx .ic{width:44px;height:44px;border-radius:12px;background:var(--ice);display:grid;place-items:center}
+.bx .ic svg{width:22px;height:22px;stroke:var(--blue)}
+.bx h3{font:700 23px var(--fh);letter-spacing:-.02em;margin:18px 0 4px;display:flex;align-items:center;gap:10px}
+.bx .ln{color:var(--blue);font-weight:600;font-size:14px;margin:0 0 10px}
+.bx p{color:var(--muted);line-height:1.6;margin:0}
+.bx .tag{font:600 11px var(--fb);font-style:normal;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:#EEF3FA;padding:4px 9px;border-radius:999px}
+.bx .trial{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:#0E8A5F;background:#E3F6EE;padding:5px 12px;border-radius:999px}
+.b-tech,.b-auto{grid-column:span 2}.b-tech{display:grid;grid-template-columns:1fr 1.1fr;align-items:center}
+.b-log{grid-row:span 2}
+.code{background:#0B1F44;border-radius:14px;padding:14px 18px 18px;color:#DCE7FA;box-shadow:0 20px 40px -20px rgba(11,31,68,.6)}
+.code .win{display:flex;gap:6px;margin-bottom:12px}.code .win i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.2)}
+.code pre{margin:0;font:500 13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap}
+.code .k{color:#7DB4FF}.code .f{color:#5EEAD4}.code .s{color:#FCD38D}
+.code .cur{display:inline-block;width:8px;height:16px;background:#7DB4FF;vertical-align:-3px;margin-left:2px;animation:slBlink 1s steps(1) infinite}
+@keyframes slBlink{50%{opacity:0}}
+.route svg{width:100%;height:auto;display:block}
+.route .rt2{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 2.4s var(--ease)}
+.b-log.in .rt2{stroke-dashoffset:0}
+.route .trk{offset-path:path("M30 190 C80 150 60 100 120 100 S200 140 230 80 S250 30 280 24");offset-distance:0%;animation:slTrk 6s ease-in-out infinite}
+@keyframes slTrk{0%,10%{offset-distance:0%}85%,100%{offset-distance:100%}}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.flow span{font-size:13px;font-weight:600;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#F7FAFE;color:var(--muted);transition:all .35s}
+.flow span.on{background:var(--ice);border-color:#9DC0FF;color:var(--blue)}
+.flow span.ok.on{background:#E3F6EE;border-color:#9BDDBF;color:#0E8A5F}
+.flow i{width:22px;height:2px;background:var(--line);border-radius:2px}
+.b-cta{background:linear-gradient(150deg,#0F2A5C,#06142F);border-color:transparent;color:#fff;justify-content:flex-start}
+.b-cta h3{color:#fff;margin-top:6px}.b-cta p{color:#B9C8E4}.b-cta .sl-btn{align-self:flex-start;margin-top:auto}
+@media(max-width:940px){
+ .hx{padding-top:120px}.app-body{grid-template-columns:1fr}.app-side{display:none}
+ .kpis{grid-template-columns:repeat(3,1fr)}.kpis .hide-s{display:none}
+ .fl1{left:-6px;top:-30px;bottom:auto}.fl2{display:none}
+ .bento{grid-template-columns:1fr 1fr}.b-tech{grid-template-columns:1fr}.b-log{grid-row:auto}
+}
+@media(max-width:600px){
+ .hx h1{font-size:clamp(40px,12vw,56px);letter-spacing:-.04em}
+ .hx-cta{flex-direction:column;align-items:stretch;width:100%}.hx-cta .sl-btn{justify-content:center}
+ .hx-trust{gap:10px 16px;font-size:13px}
+ .stage{margin-top:48px}.app{border-radius:14px}.app-main{padding:14px;gap:12px}
+ .kpis{gap:8px}.kpis>div{padding:10px}.kpis b{font-size:19px}.kpis em{display:none}
+ .tr{grid-template-columns:52px 1fr auto;font-size:12.5px;gap:8px}.tr.hide-s{display:none}
+ .app-url{font-size:12px}.chart svg{height:80px}
+ .fl{padding:9px 12px;font-size:12px}.fl .dot{width:26px;height:26px}.fl2{display:none}
+ .bento{grid-template-columns:1fr;gap:14px}.b-tech,.b-auto{grid-column:auto}.bx{padding:22px}
+}
 </style>
-
 <link rel="preload" href="/fonts/inter-display-700.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/ui/sonai.css">
 </head>
-<body>
+<body class="on-dark">
 <!--sl:header--><header class="sl-hdr" id="sl-hdr"><div class="sl-in">
 <a class="sl-logo" href="/" aria-label="Sonai Logix, home"><img src="/logo/sonai-logix-horizontal-color.svg" alt="Sonai Logix" width="170" height="34"></a>
 <nav class="sl-nav" aria-label="Main"><a href="/services.html">Services</a><a href="/services.html#industries">Industries</a><a href="/work.html">Work</a><a href="/tools.html">Free tools</a><a href="/about.html">About</a><a class="sl-btn sl-cta in-menu" href="/book.html">Book a free call</a></nav>
@@ -225,36 +319,39 @@
 <main id="top">
 
 <!-- HERO -->
-<section class="hero">
-  <div class="glow" aria-hidden="true"></div>
-  <div class="wrap hero-in">
-    <div>
-      <p class="eyebrow">Technology · Logistics · Sourcing · Commerce · Automation</p>
-      <h1><span class="w">Build.</span> <span class="w">Source.</span> <span class="w">Automate.</span> <span class="w b">Scale.</span></h1>
-      <p class="lede">Sonai Logix builds the software, logistics tools and automation that growing businesses run on, and helps them source and sell products. One partner, from the first idea to a system your team uses every day.</p>
-      <div class="cta"><a class="sl-btn" href="/book.html">Book a free 15-minute call <span class="ar">&rarr;</span></a><a class="sl-btn ghost" href="/services.html">Explore services</a></div>
-      <div class="pillchips">
-        <a href="/services.html#technology"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20M10 8l-2 2 2 2M14 8l2 2-2 2"/></svg>Technology</a>
-        <a href="/services.html#logistics"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Logistics</a>
-        <a href="/services.html#sourcing"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Sourcing</a>
-        <a href="/services.html#commerce"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.5 12h11L21 7H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>Commerce</a>
-        <a href="/services.html#automation"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5z"/><path d="M2 12l10 5 10-5M2 16l10 5 10-5"/></svg>Automation</a>
-      </div>
-    </div>
-    <div class="orbit" aria-hidden="true">
-      <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
-      <div class="core"><img src="/logo/sonai-logix-mark-reverse.svg" alt="" width="100" height="100"></div>
-      <div class="sat">
-        <span style="--a:0deg;--rad:min(232px,33vw)"><b><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg></i>Technology</b></span>
-        <span style="--a:72deg;--rad:min(232px,33vw)"><b><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></i>Logistics</b></span>
-        <span style="--a:144deg;--rad:min(232px,33vw)"><b><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/></svg></i>Sourcing</b></span>
-        <span style="--a:216deg;--rad:min(232px,33vw)"><b><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.5 12h11L21 7H6"/></svg></i>Commerce</b></span>
-        <span style="--a:288deg;--rad:min(232px,33vw)"><b><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5z"/><path d="M2 12l10 5 10-5"/></svg></i>Automation</b></span>
-      </div>
-      <div class="toast t1"><span class="dot" style="background:#E3F6EE"><svg viewBox="0 0 24 24" fill="none" stroke="#0E8A5F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span><span><b>Load delivered</b><small>Driver app · POD uploaded</small></span></div>
-      <div class="toast t2"><span class="dot" style="background:var(--blue-l)"><svg viewBox="0 0 24 24" fill="none" stroke="#0F6BFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg></span><span><b>Shift report sent</b><small>Store 3 · closed 11:02 PM</small></span></div>
-    </div>
+<section class="hx sl-dark" data-aurora>
+  <div class="wrap hx-in">
+    <a class="sl-ann sl-in-up" style="--dl:.05s" href="/trucking-dispatch-software.html"><b>New</b>14-day free trial<span class="hide-xs">&nbsp;of our dispatch portal</span> <span class="ar">&rarr;</span></a>
+    <h1 data-split>Build. Source. Automate. <span class="sl-grad">Scale.</span></h1>
+    <p class="hx-lede sl-in-up" style="--dl:.55s">Sonai Logix builds the software, logistics tools and automation that growing businesses run on, and helps them source and sell products. One partner, from the first idea to a system your team uses every day.</p>
+    <div class="hx-cta sl-in-up" style="--dl:.7s"><a class="sl-btn" href="/book.html">Book a free 15-minute call <span class="ar">&rarr;</span></a><a class="sl-btn glass" href="/services.html">Explore services</a></div>
+    <ul class="hx-trust sl-in-up" style="--dl:.82s"><li>Free 15-minute call</li><li>Fixed price in writing</li><li>You own the code and data</li></ul>
   </div>
+  <div class="wrap"><div class="stage sl-in-up" style="--dl:.95s">
+    <div class="glowline" aria-hidden="true"></div>
+    <div class="app" data-tilt="20" aria-label="Example of a Sonai Logix operations dashboard" role="img">
+      <div class="app-bar"><span class="dots"><i></i><i></i><i></i></span><span class="app-url"><img src="/logo/sonai-logix-mark-color.svg" alt="" width="14" height="14">Your operations portal</span><span class="app-live"><i></i>Live</span></div>
+      <div class="app-body">
+        <aside class="app-side"><b class="on">Overview</b><b>Loads</b><b>Drivers</b><b>Shifts</b><b>Orders</b><b>Sourcing</b><b>Reports</b></aside>
+        <div class="app-main">
+          <div class="kpis"><div><small>Active loads</small><b data-count="24">24</b><em class="up">+3 today</em></div><div><small>On-time</small><b data-count="97" data-suffix="%">97%</b><em class="up">+2.1%</em></div><div><small>Open quotes</small><b data-count="7">7</b><em>2 due</em></div><div class="hide-s"><small>Revenue (wk)</small><b data-count="48250" data-prefix="$">$48,250</b><em class="up">+12%</em></div></div>
+          <div class="chart"><div class="ch-h"><span>Loads delivered</span><span class="ch-k"><i></i>This week</span></div>
+            <svg viewBox="0 0 600 140" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F6BFF" stop-opacity=".35"/><stop offset="1" stop-color="#0F6BFF" stop-opacity="0"/></linearGradient></defs>
+            <path class="area" d="M0 110 C40 100 70 70 110 78 S180 40 220 52 S300 90 340 64 S420 20 460 34 S540 50 600 18 L600 140 L0 140Z" fill="url(#cg)"/>
+            <path class="line" d="M0 110 C40 100 70 70 110 78 S180 40 220 52 S300 90 340 64 S420 20 460 34 S540 50 600 18" fill="none" stroke="#0F6BFF" stroke-width="3" stroke-linecap="round"/></svg></div>
+          <div class="tbl" id="livetbl">
+            <div class="tr"><span>#2048</span><span>Chicago, IL &rarr; Erie, PA</span><span class="chipx cb">In transit</span></div>
+            <div class="tr"><span>#2047</span><span>Store 3 shift close-out</span><span class="chipx cg">Done</span></div>
+            <div class="tr"><span>#2046</span><span>Supplier quote: 400 units</span><span class="chipx ca">Waiting</span></div>
+            <div class="tr hide-s"><span>#2045</span><span>New web order synced</span><span class="chipx cg">Done</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fl fl1"><span class="dot g">&#10003;</span><span><b>Load #2047 delivered</b><small>Proof of delivery uploaded</small></span></div>
+    <div class="fl fl2"><span class="dot b">&#9889;</span><span><b>Reply drafted in 12s</b><small>Missed call &rarr; text sent</small></span></div>
+  </div></div>
+  <div class="sl-fade"></div>
 </section>
 
 <div class="wrap proof">
@@ -262,20 +359,40 @@
     <div><b><span class="live"></span>Live</b><span>Dispatch portal in daily use by a freight team since May 2026</span></div>
     <div><b><span class="live"></span>Live</b><span>Gas station shift portal running for a multi-location operator</span></div>
     <div><b>1&ndash;2 wks</b><span>Typical time to a working demo you can click</span></div>
-    <div><b>100%</b><span>Yours: your data, your accounts and the code we write for you</span></div>
+    <div><b>14 days</b><span>Free trial of our dispatch portal</span></div>
   </div>
 </div>
 
-<!-- PILLARS -->
+<!-- PILLARS (bento) -->
 <section class="sec" id="what">
   <div class="wrap">
     <div class="head" data-rv><p class="eyebrow">What we do</p><h2>Five ways we help a business grow.</h2><p class="sub">Start with the one that hurts most today. Everything we build connects, so you can add the next piece when you are ready.</p></div>
-    <div class="pgrid5">
-      <a class="pl" href="/services.html#technology" data-rv><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20M10 8l-2 2 2 2M14 8l2 2-2 2"/></svg></span><h3>Technology</h3><p class="ln">Build. Integrate. Ship.</p><p>Custom portals, mobile apps, dashboards and websites built around how you work.</p><span class="go">Learn more <span>&rarr;</span></span></a>
-      <a class="pl" href="/services.html#logistics" data-rv><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><h3>Logistics</h3><p class="ln">Move. Track. Deliver.</p><p>Dispatch portals, driver apps, load tracking and the numbers behind every mile. <b style="color:var(--blue)">14-day free trial.</b></p><span class="go">Learn more <span>&rarr;</span></span></a>
-      <a class="pl" href="/services.html#sourcing" data-rv><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span><h3>Sourcing</h3><p class="ln">Find. Vet. Procure.</p><p>By request: tell us the product you need and we will tell you if we can help find it.</p><span class="go">Learn more <span>&rarr;</span></span></a>
-      <a class="pl" href="/services.html#commerce" data-rv><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.5 12h11L21 7H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg></span><h3>Commerce</h3><p class="ln">List. Sell. Grow.</p><p>Online stores, ordering, product listings and the systems that keep them running.</p><span class="go">Learn more <span>&rarr;</span></span></a>
-      <a class="pl" href="/services.html#automation" data-rv><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5z"/><path d="M2 12l10 5 10-5M2 16l10 5 10-5"/></svg></span><h3>Automation</h3><p class="ln">Streamline. Connect. Scale.</p><p>AI agents that answer, follow up, report and find new customers for you.</p><span class="go">Learn more <span>&rarr;</span></span></a>
+    <div class="bento">
+      <a class="bx b-tech" href="/services.html#technology" data-spot data-rv>
+        <div class="bx-t"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20M10 8l-2 2 2 2M14 8l2 2-2 2"/></svg></span><h3>Technology</h3><p class="ln">Build. Integrate. Ship.</p><p>Custom portals, mobile apps, dashboards and websites built around how you work.</p></div>
+        <div class="bx-v code" aria-hidden="true"><div class="win"><i></i><i></i><i></i></div><pre><span class="k">const</span> portal = <span class="f">build</span>({
+  users: <span class="s">"your team"</span>,
+  data: <span class="s">"your accounts"</span>,
+  demo: <span class="s">"1–2 weeks"</span>
+});<span class="cur"></span></pre></div>
+      </a>
+      <a class="bx b-log" href="/services.html#logistics" data-spot data-rv>
+        <div class="bx-t"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><h3>Logistics</h3><p class="ln">Move. Track. Deliver.</p><p>Dispatch portals, driver apps, load tracking and the numbers behind every mile.</p><span class="trial">14-day free trial</span></div>
+        <div class="bx-v route" aria-hidden="true"><svg viewBox="0 0 300 220"><path class="rt" d="M30 190 C80 150 60 100 120 100 S200 140 230 80 S250 30 280 24" fill="none" stroke="#C9DAF5" stroke-width="3" stroke-dasharray="6 8"/><path class="rt2" d="M30 190 C80 150 60 100 120 100 S200 140 230 80 S250 30 280 24" fill="none" stroke="#0F6BFF" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="190" r="7" fill="#0B1F44"/><circle cx="280" cy="24" r="9" fill="#fff" stroke="#0F6BFF" stroke-width="4"/><circle class="trk" r="7" fill="#0F6BFF"/></svg></div>
+      </a>
+      <a class="bx" href="/services.html#sourcing" data-spot data-rv>
+        <div class="bx-t"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span><h3>Sourcing <em class="tag">By request</em></h3><p class="ln">Find. Vet. Procure.</p><p>Tell us the product you need and we will tell you if we can help find it.</p></div>
+      </a>
+      <a class="bx" href="/services.html#commerce" data-spot data-rv>
+        <div class="bx-t"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.5 12h11L21 7H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg></span><h3>Commerce</h3><p class="ln">List. Sell. Grow.</p><p>Online stores, ordering, product listings and the systems that keep them running.</p></div>
+      </a>
+      <a class="bx b-auto" href="/services.html#automation" data-spot data-rv>
+        <div class="bx-t"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5z"/><path d="M2 12l10 5 10-5M2 16l10 5 10-5"/></svg></span><h3>Automation</h3><p class="ln">Streamline. Connect. Scale.</p><p>AI agents that answer, follow up, report and find new customers for you.</p></div>
+        <div class="bx-v flow" aria-hidden="true"><span>Missed call</span><i></i><span>AI drafts reply</span><i></i><span>You approve</span><i></i><span class="ok">Customer texted</span></div>
+      </a>
+      <a class="bx b-cta" href="/book.html" data-rv>
+        <p class="eyebrow" style="color:#9DC0FF">Not sure where to start?</p><h3>Book a free 15-minute call.</h3><p>We will tell you which piece pays off first, and quote a fixed price in writing.</p><span class="sl-btn light">Book a call <span class="ar">&rarr;</span></span>
+      </a>
     </div>
   </div>
 </section>
@@ -488,6 +605,12 @@ var calc=function(){var h=+P.value*+H.value*52,c=h*+R.value;
 [P,H,R].forEach(function(i){i.addEventListener('input',calc)});calc();
 $('#calc-cta').addEventListener('click',function(){if(!ta.value.trim())ta.value='My rough estimate: '+P.value+' people, '+H.value+' hours a week each, about '+$('#co-cost').textContent+' a year on manual work. ';});
 })();
+
+/* live dashboard rows + automation flow */
+(function(){var rows=[["#2049","Detroit, MI &rarr; Toledo, OH","cb","In transit"],["#2050","Store 1 shift close-out","cg","Done"],["#2051","Supplier quote: 1,200 units","ca","Waiting"],["#2052","New web order synced","cg","Done"],["#2053","Driver check-in, 6:42 AM","cg","On time"],["#2054","Erie, PA &rarr; Columbus, OH","cb","In transit"]],k=0,tb=document.getElementById('livetbl');
+if(tb&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(function(){var r=rows[k++%rows.length],first=tb.querySelector('.tr'),n=document.createElement('div');n.className='tr flash';n.innerHTML='<span>'+r[0]+'</span><span>'+r[1]+'</span><span class="chipx '+r[2]+'">'+r[3]+'</span>';tb.insertBefore(n,first);var all=tb.querySelectorAll('.tr');var keep=matchMedia('(max-width:760px)').matches?3:4;if(all.length>keep)tb.removeChild(all[all.length-1]);var kb=document.querySelector('.kpis b');if(kb&&r[3]==='Done'){kb.textContent=(+kb.textContent+1)}},2600);
+var fs=document.querySelectorAll('.flow span'),j=0;if(fs.length)setInterval(function(){fs.forEach(function(s,i){s.classList.toggle('on',i<=j)});j=(j+1)%(fs.length+1)},900);
+var bl=document.querySelector('.b-log');if(bl&&'IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){bl.classList.add('in');o.disconnect()}},{threshold:.4}).observe(bl)}})();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/chat-widget.js" defer></script>
