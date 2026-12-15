@@ -57,7 +57,7 @@
 @keyframes bob{50%{transform:translateY(-10px)}}
 
 /* proof strip */
-.proof{margin-top:28px;position:relative;z-index:2}
+.proof{margin-top:64px;position:relative;z-index:2}
 .proof-in{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
 .proof-in>div{padding:24px 26px;border-left:1px solid var(--line)}.proof-in>div:first-child{border-left:0}
 .proof b{display:block;font:700 30px var(--fh);letter-spacing:-.03em;color:var(--navy)}
@@ -222,7 +222,7 @@
 .stage{position:relative;margin:64px auto 0;max-width:1060px;perspective:1600px}
 .glowline{position:absolute;left:8%;right:8%;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#7DB4FF,transparent);z-index:2;opacity:.9}
 .stage::before{content:"";position:absolute;left:10%;right:10%;top:-40px;height:200px;background:radial-gradient(closest-side,rgba(15,107,255,.55),transparent);filter:blur(30px);z-index:-1}
-.app{--tilt:0deg;transform:rotateX(var(--tilt));transform-origin:50% 0;background:rgba(255,255,255,.97);border-radius:18px;border:1px solid rgba(255,255,255,.4);box-shadow:0 0 0 6px rgba(255,255,255,.06),0 40px 120px -20px rgba(2,10,30,.8);text-align:left;color:var(--navy);overflow:hidden;will-change:transform}
+.app{--tilt:0deg;transform:rotateX(var(--tilt));transform-origin:50% 0;background:rgba(255,255,255,.97);border-radius:18px;border:1px solid rgba(255,255,255,.4);box-shadow:0 0 0 6px rgba(255,255,255,.06),0 2px 4px rgba(11,31,68,.06),0 30px 60px -30px rgba(11,31,68,.45);text-align:left;color:var(--navy);overflow:hidden;will-change:transform}
 .app-bar{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);background:#F7FAFE;font-size:13px}
 .app-bar .dots{display:flex;gap:6px}.app-bar .dots i{width:10px;height:10px;border-radius:50%;background:#DCE5F2}
 .app-url{flex:1;display:flex;align-items:center;gap:8px;justify-content:center;color:var(--muted);font-weight:500}
@@ -253,7 +253,7 @@
 .fl .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#fff}.dot.g{background:#18B27A}.dot.b{background:var(--blue)}
 .fl1{left:-48px;top:44%}.fl2{right:-40px;top:16%;animation-delay:-3s}
 @keyframes slFloat{50%{transform:translateY(-10px)}}
-.hx{padding-bottom:30px}.hx.sl-dark .sl-fade{height:150px;background:linear-gradient(180deg,rgba(247,250,254,0) 0%,var(--bg) 100%);z-index:-1}.hx.sl-dark{padding-bottom:190px}@media(max-width:600px){.hx.sl-dark .sl-fade{height:130px}.hx.sl-dark{padding-bottom:130px}}
+.hx.sl-dark .sl-fade{height:38%;background:var(--bg);z-index:-1}.hx.sl-dark .sl-fade::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(125,180,255,.55) 30%,rgba(125,180,255,.55) 70%,transparent)}.hx.sl-dark{padding-bottom:88px}@media(max-width:600px){.hx.sl-dark .sl-fade{height:30%}}
 
 .kpis>div,.tr>span{min-width:0}.tr span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hide-xs{display:inline}@media(max-width:600px){.hide-xs{display:none}}
@@ -302,7 +302,7 @@
  .kpis{gap:8px}.kpis>div{padding:10px}.kpis b{font-size:19px}.kpis em{display:none}
  .tr{grid-template-columns:52px 1fr auto;font-size:12.5px;gap:8px}.tr.hide-s{display:none}
  .app-url{font-size:12px}.chart svg{height:80px}
- .fl{padding:9px 12px;font-size:12px}.fl .dot{width:26px;height:26px}.fl2{display:none}
+ .fl{padding:9px 12px;font-size:12px}.fl .dot{width:26px;height:26px}.fl1,.fl2{display:none}.app-bar .dots{display:none}.app-url{white-space:nowrap;justify-content:flex-start}
  .bento{grid-template-columns:1fr;gap:14px}.b-tech,.b-auto{grid-column:auto}.bx{padding:22px}
 }
 .ship{background:#F7FAFE;border:1px solid var(--line);border-radius:14px;padding:16px 18px}.ship-h{font:600 12px var(--fb);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)!important;margin:0 0 10px!important}.ship ul{list-style:none;margin:0;padding:0}.ship li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-weight:600;font-size:14.5px}.ship li:first-child{border-top:0}.ship em{margin-left:auto;font-style:normal;font-weight:500;font-size:13px;color:var(--muted)}.sd{width:8px;height:8px;border-radius:50%}.sd.g{background:#18B27A}.sd.b{background:var(--blue)}
@@ -330,7 +330,7 @@
   <div class="wrap"><div class="stage sl-in-up" style="--dl:.95s">
     
     <div class="app" data-tilt="20" aria-label="Example of a Sonai Logix operations dashboard" role="img">
-      <div class="app-bar"><span class="dots"><i></i><i></i><i></i></span><span class="app-url"><img src="/logo/sonai-logix-mark-color.svg" alt="" width="14" height="14">Your operations portal</span><span class="app-live">Sample data</span></div>
+      <div class="app-bar"><span class="dots"><i></i><i></i><i></i></span><span class="app-url"><img src="/logo/sonai-logix-mark-color.svg" alt="" width="14" height="14">Operations portal</span><span class="app-live">Sample data</span></div>
       <div class="app-body">
         <aside class="app-side"><b class="on">Overview</b><b>Loads</b><b>Drivers</b><b>Shifts</b><b>Orders</b><b>Sourcing</b><b>Reports</b></aside>
         <div class="app-main">
@@ -426,15 +426,15 @@
     <div class="head" data-rv><h2>Built for real businesses, running today.</h2><p class="sub">Different industries, same idea: replace the mess with one simple tool.</p></div>
     <div class="wgrid">
       <article class="case" data-rv>
-        <figure><img src="/img/concept-dispatch.webp" alt="Concept design of a dispatch dashboard with loads list and route map" loading="lazy" width="1280" height="720"><figcaption>Concept design</figcaption></figure>
+        <figure><img src="/img/concept-dispatch.webp" alt="Concept design of a dispatch dashboard with loads list and route map" loading="lazy" width="1280" height="720"><figcaption>Illustration</figcaption></figure>
         <div class="tx"><p class="st"><span class="live"></span>Logistics · Live since May 2026</p><h3>Know where every load is.</h3><p>Loads were tracked in spreadsheets and texts. Now a dispatch portal with text alerts, driver location and delivery paperwork, plus a driver app and a daily reports dashboard.</p><a class="more" href="/dispatch-portal-case-study.html">Read the case study <span>&rarr;</span></a></div>
       </article>
       <article class="case" data-rv>
-        <figure><img src="/img/concept-fuelhub.webp" alt="Concept design of a store dashboard with sales, fuel and cash" loading="lazy" width="1280" height="720"><figcaption>Concept design</figcaption></figure>
+        <figure><img src="/img/concept-fuelhub.webp" alt="Concept design of a store dashboard with sales, fuel and cash" loading="lazy" width="1280" height="720"><figcaption>Illustration</figcaption></figure>
         <div class="tx"><p class="st"><span class="live"></span>Stores · Live</p><h3>Close the shift without paper.</h3><p>A multi-location station operator did close-outs on six paper forms. One portal now handles close-outs, cash and lottery counts, and owner reports.</p><a class="more" href="/gas-station-shift-reporting.html">See the stores work <span>&rarr;</span></a></div>
       </article>
       <article class="case" data-rv>
-        <figure><img src="/img/concept-crewhub.webp" alt="Concept design of a staff mobile app with schedule and expense scanning" loading="lazy" width="1280" height="853"><figcaption>Concept design</figcaption></figure>
+        <figure><img src="/img/concept-crewhub.webp" alt="Concept design of a staff mobile app with schedule and expense scanning" loading="lazy" width="1280" height="853"><figcaption>Illustration</figcaption></figure>
         <div class="tx"><p class="st"><span class="bld"></span>Teams · In testing</p><h3>Put the whole team in one app.</h3><p>About 100 people with no single place for announcements, time off and receipts. One app for all of it, with receipts scanned by AI and checked by a person.</p><a class="more" href="/work.html#pulse">See the team app <span>&rarr;</span></a></div>
       </article>
     </div>

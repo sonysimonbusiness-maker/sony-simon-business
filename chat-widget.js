@@ -26,7 +26,7 @@
   tip.textContent = 'Questions? Ask us here.';
   var p = document.createElement('div'); p.className = 'cw-p'; p.id = 'cwp'; p.hidden = true; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Website assistant');
   p.innerHTML = '<div class="cw-h"><div><b>Ask the assistant</b><span>An AI. No prices. Real person on a free call.</span></div><button class="cw-x" type="button" aria-label="Close chat">&times;</button></div>' +
-    '<div class="cw-l" aria-live="polite"><div class="cw-m cw-a">Hi, I am the website assistant. Ask what sonai builds, how working together goes, or which free tool to try.</div></div>' +
+    '<div class="cw-l" aria-live="polite"><div class="cw-m cw-a">Hi, I am the website assistant. Ask what Sonai Logix builds, how working together goes, or which free tool to try.</div></div>' +
     '<div class="cw-c"><button type="button">What do you build?</button><button type="button">Trucking</button><button type="button">Gas stations</button><button type="button">How it works</button></div>' +
     '<a class="cw-bk" href="/book.html">Book a free 15-minute call</a>' +
     '<form class="cw-f" novalidate><input class="cw-in" type="text" maxlength="400" placeholder="Type your question" aria-label="Your question"><div class="cw-hp" aria-hidden="true"><label>Company<input type="text" tabindex="-1" autocomplete="off"></label></div><button class="cw-send" type="submit">Send</button></form>' +

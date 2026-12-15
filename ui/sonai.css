@@ -223,3 +223,4 @@ html,body{overflow-x:clip}
 .sl-globe{-webkit-mask-image:linear-gradient(transparent 30%,#000 55%);mask-image:linear-gradient(transparent 30%,#000 55%)}
 .bg-globe .sl-bg .b3{display:none}
 .sl-globe{opacity:0;transition:opacity 1.4s ease}.sl-globe.on{opacity:1}
+@media(max-width:760px){.cw-tip{display:none!important}}
