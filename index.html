@@ -20,7 +20,6 @@
 
 /* HERO */
 .hero{position:relative;overflow:hidden;padding:64px 0 90px;background:linear-gradient(180deg,#fff 0%,var(--bg) 100%)}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(11,31,68,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(11,31,68,.045) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 70% 40%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 70% 70% at 70% 40%,#000 30%,transparent 75%)}
 .hero .glow{position:absolute;width:720px;height:720px;right:-180px;top:-200px;background:radial-gradient(closest-side,rgba(15,107,255,.20),transparent);filter:blur(10px);animation:drift 14s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(-60px,50px) scale(1.08)}}
 .hero-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}

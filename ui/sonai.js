@@ -60,59 +60,16 @@
 (function () {
   var d = document, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Aurora: soft moving blue light, drawn small and blurred by CSS
+  // Premium hero background: slow drifting light fields (CSS transforms only) + glowing horizon
   d.querySelectorAll('[data-aurora]').forEach(function (host) {
-    var c = d.createElement('canvas'); c.className = 'sl-aurora'; c.setAttribute('aria-hidden', 'true');
-    host.insertBefore(c, host.firstChild);
-    var x = c.getContext('2d'), W = 0, H = 0, run = true, t0 = performance.now(), last = 0;
-    var blobs = [
-      { c: [15, 107, 255], r: .50, x: .80, y: .08, ax: .10, ay: .05, s: .00013 },
-      { c: [70, 120, 255], r: .38, x: .18, y: .04, ax: .12, ay: .04, s: .00017 },
-      { c: [40, 60, 220], r: .42, x: .50, y: .48, ax: .16, ay: .08, s: .00011 },
-      { c: [0, 170, 255], r: .22, x: .88, y: .55, ax: .08, ay: .10, s: .00019 }
-    ];
-    function size() { var r = host.getBoundingClientRect(); W = c.width = Math.max(64, Math.round(r.width / 6)); H = c.height = Math.max(64, Math.round(r.height / 6)); }
-    function draw(t) {
-      x.clearRect(0, 0, W, H);
-      x.globalCompositeOperation = 'lighter';
-      blobs.forEach(function (b, i) {
-        var px = (b.x + Math.sin(t * b.s + i) * b.ax) * W, py = (b.y + Math.cos(t * b.s * 1.3 + i * 2) * b.ay) * H, rr = b.r * Math.max(W, Math.min(H, W * 1.4));
-        var g = x.createRadialGradient(px, py, 0, px, py, rr);
-        g.addColorStop(0, 'rgba(' + b.c + ',.42)'); g.addColorStop(1, 'rgba(' + b.c + ',0)');
-        x.fillStyle = g; x.fillRect(0, 0, W, H);
-      });
-    }
-    function loop(now) { if (!run) return; if (now - last > 33) { draw(now - t0); last = now; } requestAnimationFrame(loop); }
-    size(); draw(2000); addEventListener('resize', size);
-    if (reduce) return;
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { var v = e[0].isIntersecting; if (v && !run) { run = true; requestAnimationFrame(loop); } run = v; }).observe(host);
-    requestAnimationFrame(loop);
-  });
-
-  // Flowing light routes (logistics lines with moving pulses) + soft dust
-  d.querySelectorAll('[data-aurora]').forEach(function (host) {
-    var paths = [
-      'M-60 760 C 260 700 380 520 640 540 S 1060 420 1500 180',
-      'M-60 620 C 200 600 360 380 620 420 S 1000 300 1500 60',
-      'M-60 860 C 320 820 520 700 820 690 S 1200 560 1500 420',
-      'M-60 420 C 240 360 420 240 700 260 S 1120 140 1500 -40',
-      'M-60 980 C 380 940 700 860 1000 820 S 1320 700 1500 640'
-    ];
-    var nodes = [[640, 540], [620, 420], [820, 690], [700, 260], [1000, 820], [1180, 330]];
-    var h = '<svg class="sl-routes" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>' +
-      '<linearGradient id="slrg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7DB4FF" stop-opacity="0"/><stop offset=".45" stop-color="#7DB4FF" stop-opacity=".55"/><stop offset="1" stop-color="#7DB4FF" stop-opacity=".05"/></linearGradient>' +
-      '<filter id="slglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
-    paths.forEach(function (p, i) {
-      h += '<path class="rb" d="' + p + '"/>';
-      h += '<path class="rp" pathLength="1000" style="--t:' + (7 + i * 1.7) + 's;--d:-' + (i * 2.3) + 's" d="' + p + '"/>';
-    });
-    nodes.forEach(function (n, i) { h += '<circle class="nd" cx="' + n[0] + '" cy="' + n[1] + '" r="3" style="--d:-' + i * .7 + 's"/>'; });
-    var seed = 7; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
-    for (var i = 0; i < 46; i++) h += '<circle class="ds" cx="' + (rnd() * 1440).toFixed(0) + '" cy="' + (rnd() * 900).toFixed(0) + '" r="' + (rnd() * 1.2 + .4).toFixed(2) + '" style="--d:-' + (rnd() * 5).toFixed(2) + 's"/>';
-    h += '</svg>';
-    var wrap = d.createElement('div'); wrap.innerHTML = h;
-    var c = host.querySelector('canvas.sl-aurora');
-    host.insertBefore(wrap.firstChild, c ? c.nextSibling : host.firstChild);
+    var bg = d.createElement('div'); bg.className = 'sl-bg'; bg.setAttribute('aria-hidden', 'true');
+    bg.innerHTML = '<i class="b1"></i><i class="b2"></i><i class="b3"></i>';
+    host.insertBefore(bg, host.firstChild);
+    var hz = d.createElement('div'); hz.className = 'sl-hz'; hz.setAttribute('aria-hidden', 'true');
+    var st = host.querySelector('.stage');
+    if (st) st.insertBefore(hz, st.firstChild); else host.insertBefore(hz, bg.nextSibling);
+    // pause the drift when the hero is off screen
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { host.classList.toggle('sl-off', !e[0].isIntersecting); }).observe(host);
   });
 
   // Split words for a blur-in headline
