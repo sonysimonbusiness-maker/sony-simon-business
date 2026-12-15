@@ -206,3 +206,17 @@ details{border-color:var(--line)!important}summary{font-size:20px!important}summ
 .fl .dot .si{width:16px;height:16px;color:#fff;--i2:#fff;--i2o:.35;--i3:transparent}
 .sl-note-i .si{width:22px;height:22px;color:#9A6512;--i2:#F2B544;--i2o:.35}
 html,body{overflow-x:clip}
+
+/* hero variants */
+.sl-hz{display:none!important}
+.sl-ribbon,.sl-globe{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.sl-ribbon{top:22%;height:62%;bottom:auto}
+.sl-ribbon svg{opacity:1}
+.sl-ribbon svg{width:100%;height:100%;filter:blur(10px)}
+.sl-ribbon .rb3{filter:none}
+.sl-ribbon g{transform-origin:50% 60%;animation:slRib 18s ease-in-out infinite alternate}
+.sl-ribbon .rb2{animation-duration:24s;animation-delay:-6s}.sl-ribbon .rb3{animation-duration:20s;animation-delay:-3s}
+@keyframes slRib{0%{transform:translate3d(-3%,0,0) scaleY(1)}100%{transform:translate3d(3%,-4%,0) scaleY(1.25)}}
+.sl-off .sl-ribbon g{animation-play-state:paused}
+.bg-calm .sl-bg .b1{opacity:.8}.bg-calm .sl-bg .b2{opacity:.7}
+@media(prefers-reduced-motion:reduce){.sl-ribbon g{animation:none}}
