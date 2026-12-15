@@ -89,6 +89,32 @@
     requestAnimationFrame(loop);
   });
 
+  // Flowing light routes (logistics lines with moving pulses) + soft dust
+  d.querySelectorAll('[data-aurora]').forEach(function (host) {
+    var paths = [
+      'M-60 760 C 260 700 380 520 640 540 S 1060 420 1500 180',
+      'M-60 620 C 200 600 360 380 620 420 S 1000 300 1500 60',
+      'M-60 860 C 320 820 520 700 820 690 S 1200 560 1500 420',
+      'M-60 420 C 240 360 420 240 700 260 S 1120 140 1500 -40',
+      'M-60 980 C 380 940 700 860 1000 820 S 1320 700 1500 640'
+    ];
+    var nodes = [[640, 540], [620, 420], [820, 690], [700, 260], [1000, 820], [1180, 330]];
+    var h = '<svg class="sl-routes" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>' +
+      '<linearGradient id="slrg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7DB4FF" stop-opacity="0"/><stop offset=".45" stop-color="#7DB4FF" stop-opacity=".55"/><stop offset="1" stop-color="#7DB4FF" stop-opacity=".05"/></linearGradient>' +
+      '<filter id="slglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
+    paths.forEach(function (p, i) {
+      h += '<path class="rb" d="' + p + '"/>';
+      h += '<path class="rp" pathLength="1000" style="--t:' + (7 + i * 1.7) + 's;--d:-' + (i * 2.3) + 's" d="' + p + '"/>';
+    });
+    nodes.forEach(function (n, i) { h += '<circle class="nd" cx="' + n[0] + '" cy="' + n[1] + '" r="3" style="--d:-' + i * .7 + 's"/>'; });
+    var seed = 7; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    for (var i = 0; i < 46; i++) h += '<circle class="ds" cx="' + (rnd() * 1440).toFixed(0) + '" cy="' + (rnd() * 900).toFixed(0) + '" r="' + (rnd() * 1.2 + .4).toFixed(2) + '" style="--d:-' + (rnd() * 5).toFixed(2) + 's"/>';
+    h += '</svg>';
+    var wrap = d.createElement('div'); wrap.innerHTML = h;
+    var c = host.querySelector('canvas.sl-aurora');
+    host.insertBefore(wrap.firstChild, c ? c.nextSibling : host.firstChild);
+  });
+
   // Split words for a blur-in headline
   d.querySelectorAll('[data-split]').forEach(function (el) {
     var i = 0;
