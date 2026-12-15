@@ -155,7 +155,7 @@
             var s = d.createElement('span'); s.className = 'sw'; s.style.setProperty('--i', i++); s.textContent = w; frag.appendChild(s);
           });
           n.parentNode.replaceChild(frag, n);
-        } else if (n.nodeType === 1 && n.classList.contains('sl-grad')) { n.classList.add('sw'); n.style.setProperty('--i', i++); } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+        } else if (n.nodeType === 1 && n.classList.contains('sl-grad')) { var wr = d.createElement('span'); wr.className = 'sw'; wr.style.setProperty('--i', i++); n.parentNode.replaceChild(wr, n); wr.appendChild(n); } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
       });
     })(el);
   });
