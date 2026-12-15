@@ -86,18 +86,22 @@
       var c = d.createElement('canvas'); c.className = 'sl-globe'; c.setAttribute('aria-hidden', 'true');
       host.insertBefore(c, bg.nextSibling);
       var x = c.getContext('2d'), dpr = Math.min(1.5, window.devicePixelRatio || 1), W, H, R, cx, cy;
-      var N = (innerWidth < 700 ? 2200 : 3600), pts = [], gold = Math.PI * (3 - Math.sqrt(5));
-      for (var i = 0; i < N; i++) { var y = 1 - (i / (N - 1)) * 2, rr = Math.sqrt(1 - y * y), t = gold * i; pts.push([Math.cos(t) * rr, y, Math.sin(t) * rr]); }
+      var N = (innerWidth < 700 ? 22000 : 42000), pts = [], gold = Math.PI * (3 - Math.sqrt(5));
+      var LB = atob('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAfAP8HAAAAAAAAAAAAAAAAAAAAAADo//z//wcAAAAAAAACAAAAAAAAAAAAhvvw//8PAPABAAAAwAMAAAAAAAAAwADkw////wEABAAAAABgAAAAAAAAAADAUT8A/v8PAAAAAAwA/j8AuAEAAAAAcBHtDcD/fwAAAAAwAPz/fwMAABCAAQD5w/wD8P8FAAAcAIL7//9//xOAAP/ff0668QD/HwAA+A8At///////v3/w/////x8++B8AAOD/1//7////////jP////+/+AE/gAcAn9f//////////w/w/////wEs4AEAAHz+////////////gL////8HeAAcAADg5///////////9ADgAf7/f4AnAAAAAH78////////H0QAAAiA//8f8AcAAIBB4////////38ADwAQAOD//5//AQAAHAT/////////A3AAAAAA/v//+T8AAGDz//////////8DAQAAAMD/////AwAAsP//////////LwAAAAAA6P///2IAAAD+//////////8CAAAAAAD///8/CAAA4P//////////JwAAAAAA8P///wYAAAD+/unz/////z8AAAAAAAD///8HAAAA/pgPPP//////MQAAAAAA8P//PwAAAMBD9v7n/////wcBAAAAAAD///8AAAAAPkD7f/7///8hEAAAAAAA4P//DwAAAIDhAv/n////f8YAAAAAAAD8//8AAAAA+AdE//////8jDwAAAAAAgP//AwAAAMD/APD/////PxgAAAAAAADw/x8AAAAA/n/v//////8HAAAAAAAAAPwDAgAAAOD////7////fwAAAAAAAACgHyAAAACA//9/f/7///8DAAAAAAAAAPQBAAAAAPj//+cv+P//PwAAAAAAAAAAHjAAAADA/////g/+//8EAAAAAAAAAOBhCAAAAP7//99/4D//AAAAAAAAAAAAPAMEAADA////+Qf84BcAAAAAAAAAAAA/AAAAAPz//58fgAf+QAAAAAAAAAAAAA8AAADg////ewA4gA8EAAAAAAAAAADAAAAAAPz//38BgAP4QQAAAAAAAAAAAAgPAADA////zwAwgAwQAAAAAAAAAAAA9Q8AAPj///8HAAVIAAAAAAAAAAAAAID/AQAA////fwBAAAAQAAAAAAAAAAAA+P8AAGDh//8DAAA0GAAAAAAAAAAAAID/HwAAAPj/HwAAgMIBAAAAAAAAAAAA/P8BAACA//8AAAAYXgAAAAAAAAAAAMD/fwAAAPz/BwAAAOOBAQAAAAAAAAAA/P8/AACA/z8AAABgbtQBAAAAAAAAAOD//w8AAPD/AwAAAAQIeAAAAAAAAAAA/P//AQAA/z8AAACAA4APAQAAAAAAAID//w8AAPD/AwAAAAARsEAAAAAAAAAA+P9/AAAA/j8AAAAAAAAAAAAAAAAAAAD//wcAAPD/QwAAAACAIwAAAAAAAAAA8P9/AAAA/z8EAAAAAD8GIAAAAAAAAAD8/wMAAPD/cQAAAAD4ZwAAAAAAAAAAgP8/AAAA/w8HAAAAgP8HAAAAAAAAAAD4/wMAAOD/MAAAAAD//wEBAAAAAAAAgP8PAAAA/g8DAAAA+P8fAAAAAAAAAAD4PwAAAOB/EAAAAID//wMAAAAAAAAAgP8DAAAA/AMAAAAA+P9/AAAAAAAAAAD8HwAAAMA/AAAAAID//wcAAAAAAAAAwP8BAAAA+AEAAAAA8P9/AAAAAAAAAAD8DwAAAIAPAAAAAAAP/gMAAAAAAAAAwB8AAAAAAAAAAAAAEIAfAAEAAAAAAAD+AwAAAAAAAAAAAAAA8AEgAAAAAAAA4AcAAAAAAAAAAAAAAAAAAAYAAAAAAABeAAAAAAAAAAAAAAAAwAAwAAAAAAAAwAMAAAAAAAAAAAAAAAAIgAEAAAAAAAAeAAAAAAAAAAAAAAAAAAAMAAAAAAAA4AEAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAAAAAAABAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAB4AEDwn/8HAAAAAAAAAAAwAAAAAACA/P/h/////w8AAAAAAAAAwAcAAAD4////z///////PwAAAAAAHALwAACA//////////////8HAADw/y///wMAAP7/////////////HwAA+P///38AAID///////////////8AAPL/////BwAO////////////////DwAA8P////8HEPD//////////////z8AAOD/////////////////////////H/AfwP//////////////////////////////////////////////////////////////////////////////////////'), isLand = function (lat, lon) { var X = Math.min(179, Math.max(0, Math.floor((lon + 180) / 2))), Y = Math.min(89, Math.max(0, Math.floor((90 - lat) / 2))), k = Y * 180 + X; return (LB.charCodeAt(k >> 3) >> (k & 7)) & 1; };
+      var land = [], sea = [];
+      for (var i = 0; i < N; i++) { var y = 1 - (i / (N - 1)) * 2, rr = Math.sqrt(1 - y * y), t = gold * i, p = [Math.cos(t) * rr, y, Math.sin(t) * rr];
+        if (isLand(Math.asin(y) * 180 / Math.PI, Math.atan2(p[2], p[0]) * 180 / Math.PI)) land.push(p); else if (((i * 2654435761) >>> 0) % 9 < 1) sea.push(p); }
+      pts = land;
       function ll(lat, lon) { lat *= Math.PI / 180; lon *= Math.PI / 180; return [Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon)]; }
       // Chicago, Erie, Kochi (India), Shenzhen, Rotterdam, Dubai, Los Angeles
       var city = [ll(41.9, -87.6), ll(42.1, -80.1), ll(9.9, 76.3), ll(22.5, 114.1), ll(51.9, 4.5), ll(25.2, 55.3), ll(34, -118.2)];
       var arcs = [[0, 1], [2, 5], [5, 4], [4, 1], [3, 6], [6, 0], [2, 3]];
-      function size() { var b = host.getBoundingClientRect(); W = b.width; H = b.height; c.width = W * dpr; c.height = H * dpr; R = Math.min(W * (W < 700 ? .7 : .5), 760); cx = W / 2; var st = host.querySelector('.stage'), top = st ? st.offsetTop - (W < 700 ? 110 : 200) : H * (W < 700 ? .84 : .6); cy = top + R; }
+      function size() { var b = host.getBoundingClientRect(); W = b.width; H = b.height; c.width = W * dpr; c.height = H * dpr; R = Math.min(W * (W < 700 ? .7 : .5), 760); cx = W / 2; var st = host.querySelector('.stage'), top = st ? st.offsetTop - (W < 700 ? 150 : 260) : H * (W < 700 ? .84 : .6); cy = top + R; }
       function rot(p, a, tilt) { var ca = Math.cos(a), sa = Math.sin(a), X = p[0] * ca - p[2] * sa, Z = p[0] * sa + p[2] * ca, ct = Math.cos(tilt), st = Math.sin(tilt), Y = p[1] * ct - Z * st; Z = p[1] * st + Z * ct; return [X, Y, Z]; }
-      function slerp(a, b, t) { var dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2], om = Math.acos(Math.max(-1, Math.min(1, dot))), so = Math.sin(om) || 1, k1 = Math.sin((1 - t) * om) / so, k2 = Math.sin(t * om) / so, h = 1 + .18 * Math.sin(Math.PI * t); return [(a[0] * k1 + b[0] * k2) * h, (a[1] * k1 + b[1] * k2) * h, (a[2] * k1 + b[2] * k2) * h]; }
+      function slerp(a, b, t) { var dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2], om = Math.acos(Math.max(-1, Math.min(1, dot))), so = Math.sin(om) || 1, k1 = Math.sin((1 - t) * om) / so, k2 = Math.sin(t * om) / so, h = 1 + .07 * Math.sin(Math.PI * t); return [(a[0] * k1 + b[0] * k2) * h, (a[1] * k1 + b[1] * k2) * h, (a[2] * k1 + b[2] * k2) * h]; }
       // precompute arc samples (lifted great circles)
       var SEG = 64, arcPts = arcs.map(function (ar) { var o = []; for (var s = 0; s <= SEG; s++) o.push(slerp(city[ar[0]], city[ar[1]], s / SEG)); return o; });
-      function P(q) { return [cx + q[0] * R, cy - q[1] * R]; }
+      function P(q) { return [cx - q[0] * R, cy - q[1] * R]; }
       function draw(ms) {
         var a = ms * .00003 + 1.2, tilt = .55;
         x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
@@ -110,19 +114,23 @@
         x.strokeStyle = rim; x.lineWidth = 1.2; x.beginPath(); x.arc(cx, cy, R, Math.PI * 1.02, Math.PI * 1.98); x.stroke();
         x.save(); x.shadowColor = 'rgba(61,139,255,.9)'; x.shadowBlur = 24; x.strokeStyle = 'rgba(125,180,255,.25)'; x.lineWidth = 2; x.beginPath(); x.arc(cx, cy, R, Math.PI * 1.15, Math.PI * 1.85); x.stroke(); x.restore();
         // dots, shaded by facing
-        var ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(tilt), stt = Math.sin(tilt), B = [[], [], [], [], [], []];
-        for (var i = 0; i < N; i++) { var p = pts[i], X = p[0] * ca - p[2] * sa, Z0 = p[0] * sa + p[2] * ca, Z = p[1] * stt + Z0 * ct; if (Z < .02) continue; var Y = p[1] * ct - Z0 * stt, sy = cy - Y * R; if (sy > H) continue; B[Math.min(5, (Z * 6) | 0)].push(cx + X * R - .75, sy - .75); }
-        for (var bI = 0; bI < 6; bI++) { var arr = B[bI]; if (!arr.length) continue; var z = (bI + .5) / 6; x.fillStyle = 'rgba(170,205,255,' + (.12 + .62 * Math.pow(z, 1.5)).toFixed(3) + ')'; x.beginPath(); for (var m = 0; m < arr.length; m += 2) x.rect(arr[m], arr[m + 1], 1.5, 1.5); x.fill(); }
+        var ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(tilt), stt = Math.sin(tilt);
+        function dots(list, base, gain, sz) {
+          var B = [[], [], [], [], [], []];
+          for (var i = 0; i < list.length; i++) { var p = list[i], X = p[0] * ca - p[2] * sa, Z0 = p[0] * sa + p[2] * ca, Z = p[1] * stt + Z0 * ct; if (Z < .03) continue; var Y = p[1] * ct - Z0 * stt, sy = cy - Y * R; if (sy > H) continue; B[Math.min(5, (Z * 6) | 0)].push(cx - X * R - sz / 2, sy - sz / 2); }
+          for (var b = 0; b < 6; b++) { var arr = B[b]; if (!arr.length) continue; var z = (b + .5) / 6; x.fillStyle = 'rgba(170,205,255,' + (base + gain * Math.pow(z, 1.2)).toFixed(3) + ')'; x.beginPath(); for (var m = 0; m < arr.length; m += 2) x.rect(arr[m], arr[m + 1], sz, sz); x.fill(); }
+        }
+        dots(sea, .04, .14, 1.2); dots(land, .26, .72, 1.6);
         // routes: only the side facing us, with a comet trail
         arcPts.forEach(function (ap, k) {
           var rp = ap.map(function (p) { return rot(p, a, tilt); });
           x.lineWidth = 1; x.strokeStyle = 'rgba(125,180,255,.32)'; x.beginPath(); var on = false;
-          for (var s = 0; s <= SEG; s++) { var q = rp[s]; if (q[2] > 0) { var pp = P(q); on ? x.lineTo(pp[0], pp[1]) : x.moveTo(pp[0], pp[1]); on = true; } else on = false; }
+          for (var s = 0; s <= SEG; s++) { var q = rp[s]; if (q[2] > .08) { var pp = P(q); on ? x.lineTo(pp[0], pp[1]) : x.moveTo(pp[0], pp[1]); on = true; } else on = false; }
           x.stroke();
           var head = ((ms * .00016) + k * .37) % 1, hi = Math.floor(head * SEG), L = 12;
-          for (var j = 1; j <= L; j++) { var i1 = hi - j, i2 = hi - j + 1; if (i1 < 0) break; var q1 = rp[i1], q2 = rp[i2]; if (q1[2] <= 0 || q2[2] <= 0) continue; var p1 = P(q1), p2 = P(q2);
+          for (var j = 1; j <= L; j++) { var i1 = hi - j, i2 = hi - j + 1; if (i1 < 0) break; var q1 = rp[i1], q2 = rp[i2]; if (q1[2] <= .08 || q2[2] <= .08) continue; var p1 = P(q1), p2 = P(q2);
             x.strokeStyle = 'rgba(200,225,255,' + (1 - j / L).toFixed(2) + ')'; x.lineWidth = 2.2 * (1 - j / L) + .4; x.beginPath(); x.moveTo(p1[0], p1[1]); x.lineTo(p2[0], p2[1]); x.stroke(); }
-          var qh = rp[hi]; if (qh && qh[2] > 0) { var ph = P(qh); x.save(); x.shadowColor = '#3D8BFF'; x.shadowBlur = 14; x.fillStyle = '#EAF3FF'; x.beginPath(); x.arc(ph[0], ph[1], 2.2, 0, 7); x.fill(); x.restore(); }
+          var qh = rp[hi]; if (qh && qh[2] > .08) { var ph = P(qh); x.save(); x.shadowColor = '#3D8BFF'; x.shadowBlur = 14; x.fillStyle = '#EAF3FF'; x.beginPath(); x.arc(ph[0], ph[1], 2.2, 0, 7); x.fill(); x.restore(); }
         });
         // city hubs with a slow pulse ring
         city.forEach(function (p, k) { var q = rot(p, a, tilt); if (q[2] < .05) return; var pp = P(q), ph = ((ms * .0006) + k * .3) % 1;
