@@ -28,7 +28,7 @@ async function grab(startUrl) {
     const u = new URL(url);
     if (!/^https?:$/.test(u.protocol) || (u.port && !['80', '443'].includes(u.port))) throw new Error('blocked');
     if (!(await safeHost(u.hostname))) throw new Error('blocked');
-    const r = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(8000), headers: { 'User-Agent': 'SonySimonSiteCheck/1.0 (+https://sony-simon-business.vercel.app/audit.html)', Accept: 'text/html' } });
+    const r = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(8000), headers: { 'User-Agent': 'SonySimonSiteCheck/1.0 (+https://sonailogix.com/audit.html)', Accept: 'text/html' } });
     if (r.status >= 300 && r.status < 400 && r.headers.get('location')) {
       if (++redirects > 4) throw new Error('redirects');
       url = new URL(r.headers.get('location'), url).toString();

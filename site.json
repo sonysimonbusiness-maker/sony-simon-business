@@ -1,59 +1,196 @@
 {
-  "url": "https://sony-simon-business.vercel.app",
+  "url": "https://sonailogix.com",
   "name": "Sonai Logix",
   "legalName": "",
-  "alternateNames": ["Sonai"],
+  "alternateNames": [
+    "Sonai"
+  ],
   "slogan": "Build. Source. Automate. Scale.",
   "description": "Sonai Logix is a US technology, logistics, sourcing and automation company for small and growing businesses. It builds custom software (dispatch portals, driver apps, shift reporting portals, dashboards and websites), sets up online stores, helps find and compare suppliers on request, and automates routine work with AI agents that a person reviews.",
   "email": "sonysimon.business@gmail.com",
   "logo": "/logo/app-icon-512.png",
   "image": "/og-image.jpg",
   "sameAs": [],
-  "knowsAbout": ["Custom software development", "Trucking dispatch software", "Driver apps", "Logistics technology", "Freight tracking", "Gas station shift reporting", "Small business workflow automation", "AI agents", "Missed-call text-back", "E-commerce setup", "Product sourcing", "Business websites", "Business analytics"],
+  "knowsAbout": [
+    "Custom software development",
+    "Trucking dispatch software",
+    "Driver apps",
+    "Logistics technology",
+    "Freight tracking",
+    "Gas station shift reporting",
+    "Small business workflow automation",
+    "AI agents",
+    "Missed-call text-back",
+    "E-commerce setup",
+    "Product sourcing",
+    "Business websites",
+    "Business analytics"
+  ],
   "founder": {
     "name": "Sony Simon",
     "jobTitle": "Founder",
     "description": "Founder of Sonai Logix. Works in logistics technology at a freight company, where he builds and runs the dispatch portal, driver app and reports the dispatch team uses every day. Holds an MBA in business analytics.",
-    "knowsAbout": ["Logistics technology", "Trucking dispatch", "Business analytics", "Workflow automation", "Custom software"]
+    "knowsAbout": [
+      "Logistics technology",
+      "Trucking dispatch",
+      "Business analytics",
+      "Workflow automation",
+      "Custom software"
+    ]
   },
   "services": [
-    {"id": "technology", "name": "Technology: custom software and websites", "serviceType": "Custom software development", "description": "Custom web portals with logins, mobile apps for drivers and staff, owner dashboards and daily reports, business websites, and integrations with the tools a business already pays for."},
-    {"id": "logistics", "name": "Logistics: dispatch and freight software", "serviceType": "Logistics software", "description": "Dispatch portals with live load status and text alerts, driver apps with location, check-ins and proof of delivery, daily load and on-time reports, and carrier and customer tracking pages. 14-day free trial of the dispatch portal."},
-    {"id": "sourcing", "name": "Sourcing: supplier search on request", "serviceType": "Product sourcing", "description": "Supplier search for products and parts, questions, samples and checks before committing, and side-by-side quotes. Open by request; nothing is ordered or paid for without the customer's written OK."},
-    {"id": "commerce", "name": "Commerce: online stores and ordering", "serviceType": "E-commerce setup", "description": "Online stores and ordering pages, product listings, inventory and order syncing between tools, invoices, estimates and payment links, and simple sales dashboards."},
-    {"id": "automation", "name": "Automation: AI agents and workflows", "serviceType": "Business process automation", "description": "Missed-call text-back and instant first replies, follow-ups, reminders and review requests, researched prospect lists, self-sending reports, and one repeated process automated end to end, with a person reviewing what matters."}
+    {
+      "id": "technology",
+      "name": "Technology: custom software and websites",
+      "serviceType": "Custom software development",
+      "description": "Custom web portals with logins, mobile apps for drivers and staff, owner dashboards and daily reports, business websites, and integrations with the tools a business already pays for."
+    },
+    {
+      "id": "logistics",
+      "name": "Logistics: dispatch and freight software",
+      "serviceType": "Logistics software",
+      "description": "Dispatch portals with live load status and text alerts, driver apps with location, check-ins and proof of delivery, daily load and on-time reports, and carrier and customer tracking pages. 14-day free trial of the dispatch portal."
+    },
+    {
+      "id": "sourcing",
+      "name": "Sourcing: supplier search on request",
+      "serviceType": "Product sourcing",
+      "description": "Supplier search for products and parts, questions, samples and checks before committing, and side-by-side quotes. Open by request; nothing is ordered or paid for without the customer's written OK."
+    },
+    {
+      "id": "commerce",
+      "name": "Commerce: online stores and ordering",
+      "serviceType": "E-commerce setup",
+      "description": "Online stores and ordering pages, product listings, inventory and order syncing between tools, invoices, estimates and payment links, and simple sales dashboards."
+    },
+    {
+      "id": "automation",
+      "name": "Automation: AI agents and workflows",
+      "serviceType": "Business process automation",
+      "description": "Missed-call text-back and instant first replies, follow-ups, reminders and review requests, researched prospect lists, self-sending reports, and one repeated process automated end to end, with a person reviewing what matters."
+    }
   ],
   "parents": {
-    "trucking-dispatch-software.html": ["services.html", "Services"],
-    "gas-station-shift-reporting.html": ["services.html", "Services"],
-    "restaurant-cafe-automation.html": ["services.html", "Services"],
-    "dental-clinic-front-desk-automation.html": ["services.html", "Services"],
-    "property-management-automation.html": ["services.html", "Services"],
-    "small-business-workflow-automation.html": ["services.html", "Services"],
-    "agent-store.html": ["services.html", "Services"],
-    "dispatch-portal-case-study.html": ["work.html", "Work"],
-    "dispatch-demo.html": ["work.html", "Work"],
-    "missed-call-text-back-demo.html": ["work.html", "Work"],
-    "before-and-after.html": ["work.html", "Work"],
-    "trades.html": ["tools.html", "Free tools"],
-    "audit.html": ["tools.html", "Free tools"],
-    "automation-roi-calculator.html": ["tools.html", "Free tools"],
-    "detention-time-calculator.html": ["tools.html", "Free tools"],
-    "freight-class-calculator.html": ["tools.html", "Free tools"],
-    "fuel-cost-per-mile.html": ["tools.html", "Free tools"],
-    "ifta-fuel-tax-helper.html": ["tools.html", "Free tools"],
-    "invoice-generator.html": ["tools.html", "Free tools"],
-    "job-cost-calculator.html": ["tools.html", "Free tools"],
-    "job-estimate-generator.html": ["tools.html", "Free tools"],
-    "load-profit-calculator.html": ["tools.html", "Free tools"],
-    "missed-call-cost-calculator.html": ["tools.html", "Free tools"],
-    "pallet-cube-calculator.html": ["tools.html", "Free tools"],
-    "profit-per-mile-calculator.html": ["tools.html", "Free tools"],
-    "software-quote-comparison.html": ["tools.html", "Free tools"],
-    "trip-log.html": ["tools.html", "Free tools"],
-    "truck-size-picker.html": ["tools.html", "Free tools"],
-    "trucking-compliance-checklist.html": ["tools.html", "Free tools"],
-    "what-to-automate-first.html": ["tools.html", "Free tools"]
+    "trucking-dispatch-software.html": [
+      "services.html",
+      "Services"
+    ],
+    "gas-station-shift-reporting.html": [
+      "services.html",
+      "Services"
+    ],
+    "restaurant-cafe-automation.html": [
+      "services.html",
+      "Services"
+    ],
+    "dental-clinic-front-desk-automation.html": [
+      "services.html",
+      "Services"
+    ],
+    "property-management-automation.html": [
+      "services.html",
+      "Services"
+    ],
+    "small-business-workflow-automation.html": [
+      "services.html",
+      "Services"
+    ],
+    "agent-store.html": [
+      "services.html",
+      "Services"
+    ],
+    "dispatch-portal-case-study.html": [
+      "work.html",
+      "Work"
+    ],
+    "dispatch-demo.html": [
+      "work.html",
+      "Work"
+    ],
+    "missed-call-text-back-demo.html": [
+      "work.html",
+      "Work"
+    ],
+    "before-and-after.html": [
+      "work.html",
+      "Work"
+    ],
+    "trades.html": [
+      "tools.html",
+      "Free tools"
+    ],
+    "audit.html": [
+      "tools.html",
+      "Free tools"
+    ],
+    "automation-roi-calculator.html": [
+      "tools.html",
+      "Free tools"
+    ],
+    "detention-time-calculator.html": [
+      "tools.html",
+      "Free tools"
+    ],
+    "freight-class-calculator.html": [
+      "tools.html",
+      "Free tools"
+    ],
+    "fuel-cost-per-mile.html": [
+      "tools.html",
+      "Free tools"
+    ],
+    "ifta-fuel-tax-helper.html": [
+      "tools.html",
+      "Free tools"
+    ],
+    "invoice-generator.html": [
+      "tools.html",
+      "Free tools"
+    ],
+    "job-cost-calculator.html": [
+      "tools.html",
+      "Free tools"
+    ],
+    "job-estimate-generator.html": [
+      "tools.html",
+      "Free tools"
+    ],
+    "load-profit-calculator.html": [
+      "tools.html",
+      "Free tools"
+    ],
+    "missed-call-cost-calculator.html": [
+      "tools.html",
+      "Free tools"
+    ],
+    "pallet-cube-calculator.html": [
+      "tools.html",
+      "Free tools"
+    ],
+    "profit-per-mile-calculator.html": [
+      "tools.html",
+      "Free tools"
+    ],
+    "software-quote-comparison.html": [
+      "tools.html",
+      "Free tools"
+    ],
+    "trip-log.html": [
+      "tools.html",
+      "Free tools"
+    ],
+    "truck-size-picker.html": [
+      "tools.html",
+      "Free tools"
+    ],
+    "trucking-compliance-checklist.html": [
+      "tools.html",
+      "Free tools"
+    ],
+    "what-to-automate-first.html": [
+      "tools.html",
+      "Free tools"
+    ]
   },
   "llmsSummary": "Sonai Logix is a US technology, logistics, sourcing and automation company for small and growing businesses, founded by Sony Simon. It builds custom software such as trucking dispatch portals, driver apps and gas station shift reporting portals, sets up websites and online stores, helps find suppliers on request, and automates routine work with AI agents that a person reviews.",
   "llmsFacts": [
@@ -68,9 +205,32 @@
     "- Contact: sonysimon.business@gmail.com or the booking page below."
   ],
   "llmsSections": {
-    "Company": ["index.html", "about.html", "services.html", "work.html", "book.html", "ask.html"],
-    "Industries and solutions": ["trucking-dispatch-software.html", "gas-station-shift-reporting.html", "restaurant-cafe-automation.html", "dental-clinic-front-desk-automation.html", "property-management-automation.html", "small-business-workflow-automation.html", "agent-store.html"],
-    "Case studies and demos": ["dispatch-portal-case-study.html", "dispatch-demo.html", "missed-call-text-back-demo.html", "before-and-after.html"],
-    "Free tools": ["tools.html", "trades.html"]
+    "Company": [
+      "index.html",
+      "about.html",
+      "services.html",
+      "work.html",
+      "book.html",
+      "ask.html"
+    ],
+    "Industries and solutions": [
+      "trucking-dispatch-software.html",
+      "gas-station-shift-reporting.html",
+      "restaurant-cafe-automation.html",
+      "dental-clinic-front-desk-automation.html",
+      "property-management-automation.html",
+      "small-business-workflow-automation.html",
+      "agent-store.html"
+    ],
+    "Case studies and demos": [
+      "dispatch-portal-case-study.html",
+      "dispatch-demo.html",
+      "missed-call-text-back-demo.html",
+      "before-and-after.html"
+    ],
+    "Free tools": [
+      "tools.html",
+      "trades.html"
+    ]
   }
 }
