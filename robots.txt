@@ -69,4 +69,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://sony-simon-business.vercel.app/sitemap.xml
+Sitemap: https://sonailogix.com/sitemap.xml
