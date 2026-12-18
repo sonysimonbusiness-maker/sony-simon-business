@@ -6,7 +6,7 @@
     "Sonai"
   ],
   "slogan": "Build. Source. Automate. Scale.",
-  "description": "Sonai Logix is a US technology, logistics, sourcing and automation company for small and growing businesses. It builds custom software (dispatch portals, driver apps, shift reporting portals, dashboards and websites), sets up online stores, helps find and compare suppliers on request, and automates routine work with AI agents that a person reviews.",
+  "description": "Sonai Logix is a US technology, logistics, sourcing and automation company for small and growing businesses. It builds and runs custom software (a trucking dispatch portal and driver app, gas station shift reporting portals, custom business portals and dashboards), connects and automates the tools a business already uses, and helps find and compare suppliers on request.",
   "email": "sonysimon.business@gmail.com",
   "logo": "/logo/app-icon-512.png",
   "image": "/og-image.jpg",
@@ -19,12 +19,10 @@
     "Freight tracking",
     "Gas station shift reporting",
     "Small business workflow automation",
-    "AI agents",
-    "Missed-call text-back",
-    "E-commerce setup",
     "Product sourcing",
     "Business websites",
-    "Business analytics"
+    "Business analytics",
+    "System integrations"
   ],
   "founder": {
     "name": "Sony Simon",
@@ -40,16 +38,16 @@
   },
   "services": [
     {
-      "id": "technology",
-      "name": "Technology: custom software and websites",
-      "serviceType": "Custom software development",
-      "description": "Custom web portals with logins, mobile apps for drivers and staff, owner dashboards and daily reports, business websites, and integrations with the tools a business already pays for."
-    },
-    {
       "id": "logistics",
       "name": "Logistics: dispatch and freight software",
       "serviceType": "Logistics software",
       "description": "Dispatch portals with live load status and text alerts, driver apps with location, check-ins and proof of delivery, daily load and on-time reports, and carrier and customer tracking pages. 14-day free trial of the dispatch portal."
+    },
+    {
+      "id": "technology",
+      "name": "Technology: custom software and websites",
+      "serviceType": "Custom software development",
+      "description": "Custom web portals with logins, mobile apps for drivers and staff, owner dashboards and daily reports, websites wired into a business's booking, quote or order system, and integrations with the tools a business already pays for."
     },
     {
       "id": "sourcing",
@@ -59,15 +57,15 @@
     },
     {
       "id": "commerce",
-      "name": "Commerce: online stores and ordering",
-      "serviceType": "E-commerce setup",
-      "description": "Online stores and ordering pages, product listings, inventory and order syncing between tools, invoices, estimates and payment links, and simple sales dashboards."
+      "name": "Commerce: store systems",
+      "serviceType": "Retail operations software",
+      "description": "Shift close-outs with cash, card and lottery counts, stock tracking and reorder alerts, inventory and order syncing between tools, invoices, estimates and payment links, and daily sales dashboards for gas stations, convenience stores and other shops."
     },
     {
       "id": "automation",
-      "name": "Automation: AI agents and workflows",
+      "name": "Automation: workflows built into your systems",
       "serviceType": "Business process automation",
-      "description": "Missed-call text-back and instant first replies, follow-ups, reminders and review requests, researched prospect lists, self-sending reports, and one repeated process automated end to end, with a person reviewing what matters."
+      "description": "One repeated process automated end to end, monitored connections between a business's tools, paperwork read into its system, follow-ups tied to jobs and quotes, and reports from its own data, with a person reviewing what matters."
     }
   ],
   "parents": {
@@ -92,10 +90,6 @@
       "Services"
     ],
     "small-business-workflow-automation.html": [
-      "services.html",
-      "Services"
-    ],
-    "agent-store.html": [
       "services.html",
       "Services"
     ],
@@ -192,13 +186,13 @@
       "Free tools"
     ]
   },
-  "llmsSummary": "Sonai Logix is a US technology, logistics, sourcing and automation company for small and growing businesses, founded by Sony Simon. It builds custom software such as trucking dispatch portals, driver apps and gas station shift reporting portals, sets up websites and online stores, helps find suppliers on request, and automates routine work with AI agents that a person reviews.",
+  "llmsSummary": "Sonai Logix is a US technology, logistics, sourcing and automation company for small and growing businesses, founded by Sony Simon. It builds and runs custom software such as a trucking dispatch portal and driver app and gas station shift reporting portals, builds custom business portals and connected websites, automates work between the tools a business already uses, and helps find suppliers on request.",
   "llmsFacts": [
     "Key facts:",
     "",
     "- Name: Sonai Logix (also written Sonai). Tagline: Build. Source. Automate. Scale.",
     "- Founder: Sony Simon, who works in logistics technology at a freight company and holds an MBA in business analytics. Clients talk directly to the person who builds the software.",
-    "- Five services: Technology (custom portals, apps, dashboards, websites), Logistics (dispatch portals, driver apps, load tracking), Sourcing (supplier search by request), Commerce (online stores, ordering, invoices) and Automation (AI agents and workflows).",
+    "- Five services: Logistics (dispatch portal, driver app and load tracking), Technology (custom portals, apps, dashboards and connected websites), Sourcing (supplier search by request), Commerce (shift close-outs, stock and sales dashboards for stores) and Automation (workflows built into the tools a business already uses).",
     "- Who it serves: small trucking companies and owner-operators, gas stations and convenience stores, restaurants and cafes, dental and clinic front desks, small property managers, contractors and trades, and other small businesses in the United States.",
     "- Proof: a custom dispatch portal and driver app in daily use at a freight company since May 2026, and a live shift reporting portal for a gas station operator.",
     "- How it works: a free 15-minute call, then a fixed written price before any work starts; a clickable demo usually within one to two weeks. Clients own their data, accounts and the code written for them. The dispatch portal has a 14-day free trial.",
@@ -219,8 +213,7 @@
       "restaurant-cafe-automation.html",
       "dental-clinic-front-desk-automation.html",
       "property-management-automation.html",
-      "small-business-workflow-automation.html",
-      "agent-store.html"
+      "small-business-workflow-automation.html"
     ],
     "Case studies and demos": [
       "dispatch-portal-case-study.html",

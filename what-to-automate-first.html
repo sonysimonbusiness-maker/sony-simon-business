@@ -146,7 +146,7 @@ body{overflow-x:hidden}
 .qz .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
 <link rel="preload" href="/fonts/inter-display-700.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/ui/sonai.css">
-<script type="application/ld+json" id="sl-graph">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sonailogix.com/#org","name":"Sonai Logix","url":"https://sonailogix.com/","logo":{"@type":"ImageObject","url":"https://sonailogix.com/logo/app-icon-512.png"}},{"@type":"Person","@id":"https://sonailogix.com/#founder","name":"Sony Simon","url":"https://sonailogix.com/about.html"},{"@type":"WebSite","@id":"https://sonailogix.com/#website","url":"https://sonailogix.com/","name":"Sonai Logix","description":"Sonai Logix is a US technology, logistics, sourcing and automation company for small and growing businesses. It builds custom software (dispatch portals, driver apps, shift reporting portals, dashboards and websites), sets up online stores, helps find and compare suppliers on request, and automates routine work with AI agents that a person reviews.","publisher":{"@id":"https://sonailogix.com/#org"},"inLanguage":"en-US"},{"@type":"WebPage","@id":"https://sonailogix.com/what-to-automate-first.html#webpage","url":"https://sonailogix.com/what-to-automate-first.html","name":"What Should You Automate First? Free Quiz | Sonai Logix","description":"Answer five quick questions and get a short list of the two or three automations that would save your small business the most time.","isPartOf":{"@id":"https://sonailogix.com/#website"},"publisher":{"@id":"https://sonailogix.com/#org"},"inLanguage":"en-US","dateModified":"2026-12-16","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sonailogix.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://sonailogix.com/tools.html"},{"@type":"ListItem","position":3,"name":"What Should You Automate First? Free Quiz","item":"https://sonailogix.com/what-to-automate-first.html"}]}}]}</script>
+<script type="application/ld+json" id="sl-graph">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sonailogix.com/#org","name":"Sonai Logix","url":"https://sonailogix.com/","logo":{"@type":"ImageObject","url":"https://sonailogix.com/logo/app-icon-512.png"}},{"@type":"Person","@id":"https://sonailogix.com/#founder","name":"Sony Simon","url":"https://sonailogix.com/about.html"},{"@type":"WebSite","@id":"https://sonailogix.com/#website","url":"https://sonailogix.com/","name":"Sonai Logix","description":"Sonai Logix is a US technology, logistics, sourcing and automation company for small and growing businesses. It builds and runs custom software (a trucking dispatch portal and driver app, gas station shift reporting portals, custom business portals and dashboards), connects and automates the tools a business already uses, and helps find and compare suppliers on request.","publisher":{"@id":"https://sonailogix.com/#org"},"inLanguage":"en-US"},{"@type":"WebPage","@id":"https://sonailogix.com/what-to-automate-first.html#webpage","url":"https://sonailogix.com/what-to-automate-first.html","name":"What Should You Automate First? Free Quiz | Sonai Logix","description":"Answer five quick questions and get a short list of the two or three automations that would save your small business the most time.","isPartOf":{"@id":"https://sonailogix.com/#website"},"publisher":{"@id":"https://sonailogix.com/#org"},"inLanguage":"en-US","dateModified":"2026-12-17","breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sonailogix.com/"},{"@type":"ListItem","position":2,"name":"Free tools","item":"https://sonailogix.com/tools.html"},{"@type":"ListItem","position":3,"name":"What Should You Automate First? Free Quiz","item":"https://sonailogix.com/what-to-automate-first.html"}]}}]}</script>
 </head>
 <body>
 <div class="tp">
@@ -167,7 +167,7 @@ body{overflow-x:hidden}
       <div class="tp-card" id="q-card">
         <div class="bar"><i id="q-bar"></i></div>
         <p class="step" id="q-step"></p>
-        <h2 id="q-title"></h2>
+        <h2 id="q-title">Question</h2>
         <p class="sub" id="q-sub"></p>
         <div class="opts" id="q-opts" role="group"></div>
         <div class="nav"><button class="back2" type="button" id="q-back">Back</button><button class="btn" type="button" id="q-next" disabled>Next</button></div>
@@ -175,7 +175,7 @@ body{overflow-x:hidden}
       <div id="q-result" hidden>
         <div class="tp-card">
           <p class="lbl" style="color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-weight:600;font-size:15px">Your short list</p>
-          <h2 id="r-head" style="font-size:clamp(30px,5vw,44px);margin:6px 0 8px"></h2>
+          <h2 id="r-head" style="font-size:clamp(30px,5vw,44px);margin:6px 0 8px">Your result</h2>
           <p id="r-hours" style="color:var(--muted);font-size:17px;margin-bottom:8px"></p>
           <div id="r-list"></div>
           <p class="fine" style="color:var(--muted);font-size:14px;margin-top:12px">A starting point based on your answers, not a quote. Try the <a href="/automation-roi-calculator.html">automation ROI calculator</a> to put a dollar figure on it.</p>
@@ -186,7 +186,7 @@ body{overflow-x:hidden}
           <p>Leave your email and we will follow up personally about your result. No spam, and you can say stop at any time.</p>
           <form id="g-form" novalidate>
             <input id="g-email" type="email" autocomplete="email" placeholder="you@yourbusiness.com" aria-label="Your email" required>
-            <label class="chk" for="g-ok"><input id="g-ok" type="checkbox"><span id="g-consent">Yes, Sonai Logix can email me about my quiz result and the occasional short tip about simple tools for small businesses. I can unsubscribe at any time.</span></label>
+            <label class="chk"><input id="g-ok" type="checkbox"><span id="g-consent">Yes, Sonai Logix can email me about my quiz result and the occasional short tip about simple tools for small businesses. I can unsubscribe at any time.</span></label>
             <div class="hp" aria-hidden="true"><label>Leave this empty<input id="g-web" type="text" tabindex="-1" autocomplete="off"></label></div>
             <button class="btn" type="submit" id="g-go" style="width:100%">Yes, follow up with me</button>
             <p class="msg" id="g-msg" role="status"></p>

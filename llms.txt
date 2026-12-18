@@ -1,12 +1,12 @@
 # Sonai Logix
 
-> Sonai Logix is a US technology, logistics, sourcing and automation company for small and growing businesses, founded by Sony Simon. It builds custom software such as trucking dispatch portals, driver apps and gas station shift reporting portals, sets up websites and online stores, helps find suppliers on request, and automates routine work with AI agents that a person reviews.
+> Sonai Logix is a US technology, logistics, sourcing and automation company for small and growing businesses, founded by Sony Simon. It builds and runs custom software such as a trucking dispatch portal and driver app and gas station shift reporting portals, builds custom business portals and connected websites, automates work between the tools a business already uses, and helps find suppliers on request.
 
 Key facts:
 
 - Name: Sonai Logix (also written Sonai). Tagline: Build. Source. Automate. Scale.
 - Founder: Sony Simon, who works in logistics technology at a freight company and holds an MBA in business analytics. Clients talk directly to the person who builds the software.
-- Five services: Technology (custom portals, apps, dashboards, websites), Logistics (dispatch portals, driver apps, load tracking), Sourcing (supplier search by request), Commerce (online stores, ordering, invoices) and Automation (AI agents and workflows).
+- Five services: Logistics (dispatch portal, driver app and load tracking), Technology (custom portals, apps, dashboards and connected websites), Sourcing (supplier search by request), Commerce (shift close-outs, stock and sales dashboards for stores) and Automation (workflows built into the tools a business already uses).
 - Who it serves: small trucking companies and owner-operators, gas stations and convenience stores, restaurants and cafes, dental and clinic front desks, small property managers, contractors and trades, and other small businesses in the United States.
 - Proof: a custom dispatch portal and driver app in daily use at a freight company since May 2026, and a live shift reporting portal for a gas station operator.
 - How it works: a free 15-minute call, then a fixed written price before any work starts; a clickable demo usually within one to two weeks. Clients own their data, accounts and the code written for them. The dispatch portal has a 14-day free trial.
@@ -16,7 +16,7 @@ Key facts:
 
 - [Sonai Logix home page](https://sonailogix.com/): Sonai Logix builds custom software, logistics tools, sourcing and automation for small and growing businesses. Dispatch portals, shift reporting, websites and AI automation.
 - [About Sonai Logix](https://sonailogix.com/about.html): Sonai Logix is a technology, logistics, sourcing and automation company founded by Sony Simon. Plain language, honest timelines and software you own.
-- [Services: Technology, Logistics, Sourcing, Commerce and Automation](https://sonailogix.com/services.html): What Sonai Logix does: custom software and websites, logistics and dispatch tools, product sourcing, e-commerce and AI automation for small and growing businesses.
+- [Services: Technology, Logistics, Sourcing, Commerce and Automation](https://sonailogix.com/services.html): What Sonai Logix does: custom software and websites, logistics and dispatch tools, product sourcing, store systems and workflow automation for small and growing businesses.
 - [Work](https://sonailogix.com/work.html): Software I built and use at a freight company, plus concept projects for small businesses.
 - [Book a Free 15-Minute Call](https://sonailogix.com/book.html): Request a free 15-minute call to talk through what is slowing your business down and what could be automated. We reply by email to arrange a time.
 - [Ask the Website Assistant](https://sonailogix.com/ask.html): Ask the website assistant what Sonai Logix builds for trucking companies, gas stations and small businesses, and how working together goes. AI answers, no prices.
@@ -29,7 +29,6 @@ Key facts:
 - [Front Desk Automation for Dental and Clinic Offices](https://sonailogix.com/dental-clinic-front-desk-automation.html): Simple front desk automation for small dental and clinic offices: missed-call text-back, appointment reminders and review requests, without handling medical records.
 - [Workflow Automation for Small Property Managers](https://sonailogix.com/property-management-automation.html): Workflow automation for small property managers: tenant repair requests, rent reminders, move-in checklists and owner updates in one place.
 - [Workflow Automation for Small Businesses](https://sonailogix.com/small-business-workflow-automation.html): Workflow automation for small businesses: missed-call follow-up, quote reminders, live tracking boards and weekly reports, built and checked by one person.
-- [Agent Store: AI Agents for Small Businesses (Coming Soon)](https://sonailogix.com/agent-store.html): Ten small AI agents for small businesses, such as missed-call text-back, quote follow-up and invoice reminders. Coming soon: pick the ones you want first.
 
 ## Case studies and demos
 
