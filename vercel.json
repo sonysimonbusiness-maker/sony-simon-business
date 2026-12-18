@@ -43,5 +43,17 @@
     "api/chat.js": {
       "maxDuration": 30
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/agent-store.html",
+      "destination": "/services.html#automation",
+      "permanent": true
+    },
+    {
+      "source": "/agent-store",
+      "destination": "/services.html#automation",
+      "permanent": true
+    }
+  ]
 }
