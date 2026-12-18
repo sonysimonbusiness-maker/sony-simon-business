@@ -33,14 +33,15 @@ const sizes = { desktop: { width: 1366, height: 900 }, phone: { width: 390, heig
 
 for (const page of pages) {
   for (const [device, viewport] of Object.entries(sizes)) {
-    test(`${page} works on ${device}`, async () => {
+    test(`${page} works on ${device}`, { timeout: 60000 }, async () => {
       const ctx = await browser.newContext({ viewport: { width: viewport.width, height: viewport.height }, isMobile: viewport.isMobile, hasTouch: viewport.hasTouch });
       const tab = await ctx.newPage();
       const problems = [];
       tab.on('pageerror', (e) => problems.push('Script error: ' + e.message));
       tab.on('console', (m) => { if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) problems.push('Console error: ' + m.text()); });
-      // Missing files are caught here (the browser's own favicon.ico request is ignored: the site has no favicon yet).
-      tab.on('response', (r) => { if (r.url().startsWith(base) && r.status() >= 400 && !r.url().endsWith('/favicon.ico')) problems.push(`Missing file (${r.status()}): ${r.url().slice(base.length)}`); });
+      // Missing files are caught here (the browser's own favicon.ico request is ignored: the site has no favicon yet;
+      // /_vercel/ scripts such as Web Analytics only exist on Vercel, not on this test server).
+      tab.on('response', (r) => { if (r.url().startsWith(base) && r.status() >= 400 && !r.url().endsWith('/favicon.ico') && !r.url().includes('/_vercel/')) problems.push(`Missing file (${r.status()}): ${r.url().slice(base.length)}`); });
 
       await tab.goto(`${base}/${page}`, { waitUntil: 'load' });
       assert.ok((await tab.title()).trim(), 'page has no title');
@@ -48,6 +49,8 @@ for (const page of pages) {
       assert.equal(await tab.locator('h1').count(), 1, 'page should have exactly one main heading');
 
       // Every image actually shows up.
+      // Lazy images below the fold never start loading in a headless check, so load them all now.
+      await tab.evaluate(() => document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; }));
       await tab.evaluate(() => Promise.all([...document.images].map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))));
       const broken = await tab.$$eval('img', (imgs) => imgs.filter((i) => !i.naturalWidth).map((i) => i.getAttribute('src')));
       assert.deepEqual(broken, [], 'images that do not load');
