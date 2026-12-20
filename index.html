@@ -2,357 +2,299 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sonai Logix | Build. Source. Automate. Scale.</title>
-<meta name="description" content="Sonai Logix builds custom software, logistics tools, sourcing and automation for small and growing businesses. Dispatch portals, shift reporting, websites and AI automation.">
+<title>Sonai Logix | Dispatch, tracking and driver apps for small carriers</title>
+<meta name="description" content="Sonai Logix builds dispatch boards, live load tracking and driver apps for small carriers and freight brokers, plus websites, store portals and automation. Fixed price, a working demo in 1–2 weeks, and you own the code.">
 <meta name="theme-color" content="#0B1F44">
 <link rel="canonical" href="https://sonailogix.com/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Sonai Logix"><meta property="og:title" content="Sonai Logix | Build. Source. Automate. Scale."><meta property="og:description" content="Software, logistics tools, sourcing and automation for small and growing businesses."><meta property="og:url" content="https://sonailogix.com/"><meta property="og:image" content="https://sonailogix.com/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://sonailogix.com/og-image.jpg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Sonai Logix"><meta property="og:title" content="Sonai Logix | Dispatch, tracking and driver apps for small carriers"><meta property="og:description" content="Dispatch board, live tracking and a driver app for small carriers and brokers. Fixed price, demo in 1–2 weeks, you own the code."><meta property="og:url" content="https://sonailogix.com/"><meta property="og:image" content="https://sonailogix.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://sonailogix.com/og-image.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-.sec{padding:104px 0;position:relative}
-.head{max-width:720px;margin-bottom:48px}.head.c{text-align:center;margin-left:auto;margin-right:auto}
-.head h2{margin:10px 0 14px}.head p.sub{color:var(--muted);font-size:19px}
-.eyebrow{font:600 13px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);display:inline-flex;align-items:center;gap:10px}
-.eyebrow::before{content:"";width:22px;height:2px;background:var(--blue);border-radius:2px}
-.head.c .eyebrow::before{display:none}
+/* Sonai Logix homepage. Builds on /ui/sonai.css (navy #0B1F44, blue #0F6BFF, Inter). */
+:root{--night:#050c1b;--deep:#081430;--panel:#0c1a36;--panel2:#10224a;--edge:rgba(150,180,240,.16);--edge2:rgba(150,180,240,.28);
+  --txt:#EAF1FC;--dim:#A3B3D3;--blue-l:#5C9BFF;--sig:#FFB020;--good:#2BC48A;--bad:#FF6262;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.sec{padding:120px 0;position:relative}
+.dark{background:var(--night);color:var(--txt)}
+.dark p{color:var(--dim)}
+.light{background:var(--bg,#F7FAFE);color:var(--ink,#0B1F44)}
+.kick{display:inline-flex;align-items:center;gap:10px}
+.dark .kick,.hero .kick,.contact .kick{color:#6FA8FF!important}
+.num{font:600 12px/1 var(--mono);letter-spacing:.08em;color:var(--blue-l);border:1px solid var(--edge2);border-radius:999px;padding:6px 10px}
+.light .num{color:var(--blue,#0F6BFF);border-color:var(--line,#DCE5F2)}
+h2.big{font-size:clamp(36px,4.6vw,62px)!important;letter-spacing:-.035em;line-height:1.02;margin:18px 0 18px;max-width:16ch}
+.lead{font-size:19px;line-height:1.6;max-width:52ch}
+.ticks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.5}
+.ticks li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:radial-gradient(circle at center,var(--blue) 0 4px,transparent 5px),rgba(15,107,255,.16)}
+.dark .ticks li{color:var(--txt)}
+.row2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.row2.flip{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.row2.flip>:first-child{order:2}
+@media(max-width:980px){.row2,.row2.flip{grid-template-columns:minmax(0,1fr);gap:44px}.row2.flip>:first-child{order:0}.sec{padding:88px 0}}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.lnk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid var(--edge2);color:var(--txt);text-decoration:none;font:500 15px var(--fb);transition:background .2s,border-color .2s}
+.lnk:hover{background:rgba(92,155,255,.12);border-color:var(--blue-l)}
+.light .lnk{border-color:var(--line,#DCE5F2);color:var(--ink,#0B1F44);background:#fff}
+.light .lnk:hover{border-color:var(--blue,#0F6BFF)}
+.badge{display:inline-flex;align-items:center;gap:7px;font:600 12px/1 var(--mono);letter-spacing:.04em;padding:6px 10px;border-radius:999px;background:rgba(43,196,138,.12);color:#5FE0AD}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge.pilot{background:rgba(255,176,32,.12);color:#FFC65C}
+.badge.open{background:rgba(92,155,255,.14);color:var(--blue-l)}
+.light .badge{background:#DDF5EA;color:#0B7D57}.light .badge.open{background:#E6EFFA;color:#0A4FC2}
+.note{font:500 12px var(--mono);color:var(--dim);margin-top:14px;letter-spacing:.02em}
+.light .note{color:#6B7A96}
 
-/* HERO */
-.hero{position:relative;overflow:hidden;padding:64px 0 90px;background:linear-gradient(180deg,#fff 0%,var(--bg) 100%)}
-.hero .glow{position:absolute;width:720px;height:720px;right:-180px;top:-200px;background:radial-gradient(closest-side,rgba(15,107,255,.20),transparent);filter:blur(10px);animation:drift 14s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate(-60px,50px) scale(1.08)}}
-.hero-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(44px,6.2vw,80px)!important;line-height:1.02;margin:18px 0 22px;letter-spacing:-.035em}
-.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.4em);animation:wordIn .8s var(--ease) forwards}
-.hero h1 .w:nth-child(2){animation-delay:.12s}.hero h1 .w:nth-child(3){animation-delay:.24s}.hero h1 .w:nth-child(4){animation-delay:.36s}
-.hero h1 .w.b{color:var(--blue);background:linear-gradient(90deg,var(--blue),#4D94FF);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-@keyframes wordIn{to{opacity:1;transform:none}}
-.lede{font-size:20px;color:var(--muted);max-width:560px;margin-bottom:30px;opacity:0;animation:wordIn .8s .5s var(--ease) forwards}
-.cta{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:wordIn .8s .62s var(--ease) forwards}
-.pillchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px;opacity:0;animation:wordIn .8s .75s var(--ease) forwards}
-.pillchips a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:500 14px var(--fb);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 10px;transition:border-color .2s,transform .2s var(--ease)}
-.pillchips a:hover{border-color:var(--blue);transform:translateY(-2px)}
-.pillchips svg{width:16px;height:16px;stroke:var(--blue)}
+/* ---------- product chrome ---------- */
+.win{background:linear-gradient(180deg,#0f1f40,#0a1630);border:1px solid var(--edge2);border-radius:16px;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 40px 80px -20px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.3);overflow:hidden;color:var(--txt)}
+.win-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--edge);font:500 12px var(--mono);color:var(--dim)}
+.win-bar i{width:10px;height:10px;border-radius:50%;background:#26385f}
+.win-bar b{margin-left:8px;color:var(--txt);font-weight:600}
+.win-bar .sp{margin-left:auto;display:flex;align-items:center;gap:6px}
+.live{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 rgba(43,196,138,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(43,196,138,0)}100%{box-shadow:0 0 0 0 rgba(43,196,138,0)}}
+.tbl{width:100%;border-collapse:collapse;font:500 13px/1.3 var(--mono)}
+.tbl th{text-align:left;font-weight:500;color:#7F91B6;padding:10px 16px;border-bottom:1px solid var(--edge);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.tbl td{padding:12px 16px;border-bottom:1px solid rgba(150,180,240,.08);white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.ln{color:var(--txt)}
+.tbl td.mut{color:var(--dim)}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:12px;padding:4px 8px;border-radius:6px;transition:background .4s,color .4s}
+.st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.s-tr{color:#7DB1FF;background:rgba(92,155,255,.12)}
+.s-dk{color:#FFC65C;background:rgba(255,176,32,.12)}
+.s-ld{color:#C9A7FF;background:rgba(170,130,255,.12)}
+.s-ok{color:#5FE0AD;background:rgba(43,196,138,.12)}
+.s-ds{color:#9FD8FF;background:rgba(120,200,255,.10)}
+.hide-s{}
+@media(max-width:640px){.hide-s{display:none}}
 
-/* hero visual: orbit */
-.orbit{position:relative;aspect-ratio:1;max-width:540px;margin-left:auto;width:100%}
-.ring{position:absolute;border-radius:50%;border:1.5px dashed rgba(15,107,255,.28)}
-.r1{inset:6%;animation:spin 60s linear infinite}.r2{inset:22%;border-style:solid;border-color:rgba(11,31,68,.08);animation:spin 40s linear infinite reverse}
-.r3{inset:36%;background:radial-gradient(circle,#fff 55%,rgba(255,255,255,0) 72%)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.core{position:absolute;inset:38%;display:grid;place-items:center;border-radius:28px;background:var(--navy);box-shadow:0 30px 60px rgba(11,31,68,.35),0 0 0 10px rgba(15,107,255,.08);animation:float 6s ease-in-out infinite}
-.core img{width:62%;height:auto}
-@keyframes float{50%{transform:translateY(-8px)}}
-.sat{position:absolute;left:50%;top:50%;width:0;height:0;animation:spin 48s linear infinite}
-.sat>span{position:absolute;transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(-1 * var(--rad))) rotate(calc(-1 * var(--a)))}
-.sat>span>b{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 13px;font:600 14px var(--fb);color:var(--ink);box-shadow:0 10px 26px rgba(11,31,68,.10);animation:spin 48s linear infinite reverse}
-.sat>span>b i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--blue-l)}
-.sat>span>b svg{width:15px;height:15px;stroke:var(--blue)}
-.toast{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 18px 40px rgba(11,31,68,.14);font-size:13px;display:flex;gap:10px;align-items:center;animation:bob 5s ease-in-out infinite}
-.toast b{display:block;font-size:14px}.toast small{color:var(--muted)}
-.toast .dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
-.toast .dot svg{width:17px;height:17px}
-.t1{left:-4%;bottom:12%}.t2{right:-2%;top:6%;animation-delay:-2.5s}
-@keyframes bob{50%{transform:translateY(-10px)}}
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:radial-gradient(1200px 600px at 78% -10%,rgba(15,107,255,.35),transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(15,107,255,.14),transparent 60%),linear-gradient(180deg,#0B1F44 0%,var(--night) 70%);color:var(--txt);padding:148px 0 96px}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(150,180,240,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(150,180,240,.06) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 70% 30%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000 20%,transparent 75%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:56px;align-items:center}
+@media(max-width:1060px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{padding:124px 0 80px}}
+.hero h1{font-size:clamp(42px,5.1vw,74px)!important;font-weight:800!important;letter-spacing:-.045em!important;line-height:.98!important;margin:22px 0 24px;color:#fff}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#6FA8FF,#0F6BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{color:#B9C7E3;font-size:20px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;align-items:center}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:14px 20px;border-radius:12px;color:#fff;text-decoration:none;font:600 16px var(--fb);border:1px solid var(--edge2);transition:background .2s,border-color .2s}
+.btn-ghost:hover{background:rgba(255,255,255,.06);border-color:#fff}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;font:500 13px var(--mono);color:#93A6CC}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue-l)}
+.stage{position:relative;padding:0 0 84px}
+.stage .win.board{position:relative;z-index:1}
+.stage .phone{position:absolute;right:-18px;bottom:-24px;z-index:3;width:222px}
+.toast{position:absolute;left:-30px;bottom:40px;z-index:2;display:flex;gap:12px;align-items:center;background:#fff;color:#0B1F44;border-radius:14px;padding:12px 16px;box-shadow:0 24px 50px -12px rgba(0,0,0,.5);font-size:14px;line-height:1.35;max-width:300px}
+.toast b{display:block;font-weight:700}
+.toast .ic{flex:none;width:34px;height:34px;border-radius:10px;background:#DDF5EA;display:grid;place-items:center;color:#0B7D57;font-weight:800}
+@media(max-width:1060px){.stage{padding:0;margin-top:8px}.stage .phone{display:none}.toast{position:relative;left:auto;bottom:auto;max-width:none;width:fit-content;margin:14px 0 0}}
 
-/* proof strip */
-.proof{margin-top:64px;position:relative;z-index:2}
-.proof-in{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
-.proof-in>div{padding:24px 26px;border-left:1px solid var(--line)}.proof-in>div:first-child{border-left:0}
-.proof b{display:block;font:700 30px var(--fh);letter-spacing:-.03em;color:var(--navy)}
-.proof span{color:var(--muted);font-size:15px;line-height:1.4;display:block}
-.live{display:inline-block;width:9px;height:9px;border-radius:50%;background:#18B27A;margin-right:8px;box-shadow:0 0 0 0 rgba(24,178,122,.5);animation:ping 2s infinite;vertical-align:middle}
-@keyframes ping{70%{box-shadow:0 0 0 10px rgba(24,178,122,0)}100%{box-shadow:0 0 0 0 rgba(24,178,122,0)}}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:14px 16px;border-bottom:1px solid var(--edge)}
+.pipe div{font:600 11px var(--mono);letter-spacing:.04em;color:#7F91B6;text-align:center}
+.pipe div::before{content:"";display:block;height:4px;border-radius:4px;background:#1c2f57;margin-bottom:8px}
+.pipe div.on{color:var(--txt)}.pipe div.on::before{background:linear-gradient(90deg,var(--blue),var(--blue-l))}
+.board-scroll{overflow-x:auto}
 
-/* pillars */
-.pgrid5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
-.pl{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 22px 22px;text-decoration:none;color:var(--ink);overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
-.pl::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,var(--blue),#4D94FF);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
-.pl:hover{transform:translateY(-6px);box-shadow:var(--shadow-h);border-color:#C5D7F2}.pl:hover::after{transform:none}
-.pl .ic{width:48px;height:48px;border-radius:14px;background:var(--blue-l);display:grid;place-items:center;margin-bottom:22px;transition:background .3s,transform .3s var(--ease)}
-.pl:hover .ic{background:var(--blue);transform:rotate(-6deg)}
-.pl .ic svg{width:24px;height:24px;stroke:var(--blue);transition:stroke .3s}.pl:hover .ic svg{stroke:#fff}
-.pl h3{font-size:21px;margin-bottom:4px}.pl .ln{font-size:13px;font-weight:600;color:var(--blue);margin-bottom:12px;letter-spacing:.01em}
-.pl p{color:var(--muted);font-size:15px;line-height:1.5;flex:1}
-.pl .go{margin-top:18px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px}.pl .go span{transition:transform .2s}.pl:hover .go span{transform:translateX(4px)}
+/* phone */
+.phone{background:#060d1c;border:1px solid #2a3d66;border-radius:40px;padding:12px;box-shadow:0 40px 80px -20px rgba(0,0,0,.7),inset 0 0 0 2px #0d1a33}
+.screen{background:linear-gradient(180deg,#0f1f40,#0a1630);border-radius:30px;padding:18px 16px 18px;color:var(--txt);position:relative;overflow:hidden}
+.screen .notch{width:84px;height:22px;border-radius:12px;background:#060d1c;margin:-8px auto 12px}
+.screen .lbl{font:600 10px var(--mono);letter-spacing:.08em;color:#7F91B6;text-transform:uppercase}
+.screen .dest{font:800 26px/1 var(--fh);letter-spacing:-.03em;margin:6px 0 4px;color:#fff}
+.screen .sub{font-size:12px;color:var(--dim)}
+.prog{height:6px;border-radius:6px;background:#1c2f57;margin:14px 0;overflow:hidden}
+.prog i{display:block;height:100%;width:72%;background:linear-gradient(90deg,var(--blue),var(--blue-l));border-radius:6px;transition:width .8s}
+.doc{display:flex;justify-content:space-between;font:500 12px var(--mono);padding:9px 0;border-bottom:1px dashed rgba(150,180,240,.14)}
+.doc:last-of-type{border-bottom:0}
+.doc .ok{color:#5FE0AD}.doc .wait{color:#FFC65C}
+.pod{width:100%;margin-top:14px;min-height:48px;border:0;border-radius:14px;background:var(--blue);color:#fff;font:700 15px var(--fb);cursor:pointer;transition:background .2s,transform .1s}
+.pod:hover{background:var(--blue-d,#0A4FC2)}.pod:active{transform:scale(.98)}
+.done .pod{background:#0B7D57}
+.stamp{position:absolute;right:14px;top:58px;transform:rotate(-12deg) scale(1.8);opacity:0;border:2px solid #5FE0AD;color:#5FE0AD;font:800 18px var(--fh);letter-spacing:.06em;padding:4px 10px;border-radius:6px;transition:.35s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
+.done .stamp{opacity:1;transform:rotate(-12deg) scale(1)}
 
-/* mess -> one screen */
-.dark{background:var(--navy);color:#fff;overflow:hidden}
-.dark .eyebrow{color:#6FA6FF}.dark .eyebrow::before{background:#6FA6FF}
-.dark .head p.sub{color:#AFC0E0}
-.dark::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 400px at 85% 20%,rgba(15,107,255,.25),transparent),radial-gradient(500px 300px at 0% 100%,rgba(15,107,255,.12),transparent)}
-.fixg{position:relative;display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
-.mess{display:flex;flex-direction:column;gap:12px}
-.mess li{list-style:none;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:14px 16px;font-weight:500;color:#DDE6F7;position:relative;transition:opacity .6s,transform .6s var(--ease),background .6s}
-.mess li i{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.08);display:grid;place-items:center;flex:none}
-.mess li i svg{width:17px;height:17px;stroke:#9DB6E3}
-.mess li::after{content:"";position:absolute;left:62px;right:18px;top:50%;height:2px;background:#FF7A7A;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
-.fixg.in .mess li::after{transform:scaleX(1)}
-.fixg.in .mess li{opacity:.45;transform:translateX(-6px)}
-.fixg.in .mess li:nth-child(1)::after{transition-delay:.2s}.fixg.in .mess li:nth-child(2)::after{transition-delay:.35s}.fixg.in .mess li:nth-child(3)::after{transition-delay:.5s}.fixg.in .mess li:nth-child(4)::after{transition-delay:.65s}.fixg.in .mess li:nth-child(5)::after{transition-delay:.8s}
-.dash{background:#fff;color:var(--ink);border-radius:20px;padding:18px;box-shadow:0 40px 80px rgba(0,0,0,.4);transform:perspective(1200px) rotateY(-8deg) rotateX(4deg) scale(.96);opacity:.0;transition:transform 1s .5s var(--ease),opacity 1s .5s}
-.fixg.in .dash{transform:perspective(1200px) rotateY(-3deg) rotateX(2deg);opacity:1}
-.dash-top{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px;font-weight:600;font-size:15px}
-.dash-top img{height:22px}.dash-top .tag{margin-left:auto;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--bg);padding:4px 9px;border-radius:999px}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
-.tile{background:var(--bg);border-radius:12px;padding:12px 14px}.tile small{display:block;color:var(--muted);font-size:12.5px}.tile b{font:700 28px var(--fh);letter-spacing:-.03em}
-.tile.ok{background:#E3F6EE}.tile.ok b{color:#0E8A5F}
-.rowx{display:grid;grid-template-columns:74px 1fr 120px auto;gap:12px;align-items:center;padding:11px 6px;border-top:1px solid var(--line);font-size:14px}
-.rowx span:first-child{font-weight:600}
-.chipx{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px}.cb{background:var(--blue-l);color:var(--blue)}.cg{background:#E3F6EE;color:#0E8A5F}.ca{background:#FBF0D9;color:#9A6512}
-.bar{height:6px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:4px;transform:scaleX(0);transform-origin:left;transition:transform 1.2s 1s var(--ease)}
-.fixg.in .bar i{transform:scaleX(var(--p))}
-.fixcap{margin-top:18px;color:#AFC0E0;font-size:15px}
+/* map */
+.mapwin svg{display:block;width:100%;height:auto}
+.hud{display:flex;flex-wrap:wrap;gap:8px 22px;padding:12px 16px;border-top:1px solid var(--edge);font:500 12px var(--mono);color:var(--dim)}
+.hud b{color:var(--sig);font-size:14px}
+@keyframes dashmove{to{stroke-dashoffset:-26}}
+.route-flow{animation:dashmove 1.1s linear infinite}
+.feed{margin-top:18px}
+.feed .tbl td{padding:10px 16px}
 
-/* work */
-.wgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px}
-.case{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s var(--ease),box-shadow .3s}
-.case:hover{transform:translateY(-6px);box-shadow:var(--shadow-h)}
-.case figure{position:relative;margin:0;aspect-ratio:16/10;overflow:hidden;background:var(--navy)}
-.case img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s var(--ease)}.case:hover img{transform:scale(1.04)}
-.case figcaption{position:absolute;left:12px;bottom:12px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;background:rgba(11,31,68,.8);color:#fff;padding:4px 10px;border-radius:999px;backdrop-filter:blur(4px)}
-.case .tx{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
-.case .st{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:10px;display:flex;align-items:center}
-.case .st .bld{display:inline-block;width:9px;height:9px;border-radius:50%;background:#E0A23A;margin-right:8px}
-.case h3{font-size:22px;margin-bottom:8px}.case p{color:var(--muted);font-size:15.5px;flex:1}
-.more{margin-top:16px;font-weight:600;color:var(--blue);text-decoration:none;font-size:15px}.more span{display:inline-block;transition:transform .2s}.more:hover span{transform:translateX(4px)}
+/* phone section */
+.phone-wrap{display:flex;justify-content:center;position:relative}
+.phone-wrap .phone{width:min(320px,86vw)}
+.phone-wrap::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(15,107,255,.35),transparent);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.steps3 div{border:1px solid var(--edge);border-radius:14px;padding:16px}
+.steps3 b{display:block;font:800 28px var(--fh);color:#fff;letter-spacing:-.03em}
+.steps3 span{font-size:14px;color:var(--dim)}
 
-/* industries marquee */
-.mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.mq-t{display:flex;gap:14px;width:max-content;animation:mq 40s linear infinite}
-.mq:hover .mq-t{animation-play-state:paused}
-@keyframes mq{to{transform:translateX(-50%)}}
-.mq a{display:flex;align-items:center;gap:12px;white-space:nowrap;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 22px;font:600 17px var(--fb);transition:border-color .2s,color .2s}
-.mq a:hover{border-color:var(--blue);color:var(--blue)}
-.mq a i{font-style:normal;font-size:22px}
+/* ---------- also build ---------- */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px}
+@media(max-width:980px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border:1px solid var(--line,#DCE5F2);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .3s var(--ease),box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-h)}
+.card .viz{height:230px;background:linear-gradient(180deg,#0B1F44,#081430);padding:20px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;position:relative}
+.card .body{padding:24px 24px 26px}
+.card h3{font-size:24px!important;margin:12px 0 10px}
+.card p{color:var(--muted,#51617E);font-size:16px;line-height:1.6}
+.card .top{display:flex;justify-content:space-between;align-items:center}
+/* mini site mock */
+.mini-site{width:88%;background:#fff;border-radius:10px 10px 0 0;box-shadow:0 20px 40px rgba(0,0,0,.4);overflow:hidden;transform:translateY(20px)}
+.mini-site .bar{display:flex;gap:5px;padding:8px 10px;background:#EEF3FB}
+.mini-site .bar i{width:7px;height:7px;border-radius:50%;background:#C9D5EA}
+.mini-site .hd{padding:16px 16px 6px;font:800 22px/1 var(--fh);color:#0B1F44;letter-spacing:-.03em}
+.mini-site .hd em{font-style:normal;color:var(--blue,#0F6BFF)}
+.mini-site .ln{height:7px;border-radius:4px;background:#E3EAF5;margin:8px 16px}
+.mini-site .ln.s{width:52%}
+.mini-site .bt{display:inline-block;margin:10px 16px 18px;background:var(--blue,#0F6BFF);color:#fff;font:600 11px var(--fb);padding:7px 12px;border-radius:7px}
+.mini-panel{width:92%;align-self:center;background:#0f1f40;border:1px solid var(--edge2);border-radius:12px;color:var(--txt);font:500 12px var(--mono)}
+.mini-panel .r{display:flex;justify-content:space-between;padding:9px 12px;border-bottom:1px solid rgba(150,180,240,.1)}
+.mini-panel .r:last-child{border-bottom:0}
+.mini-panel .h{color:#7F91B6;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.mini-panel .g{color:#5FE0AD}.mini-panel .a{color:#FFC65C}
+.bubbles{width:100%;align-self:center;margin:auto 0;display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.4}
+.bubbles p{max-width:84%;padding:9px 12px;border-radius:14px;margin:0}
+.bubbles .in{background:#1B3770;color:#E3EBFA;border-bottom-left-radius:4px}
+.bubbles .out{background:var(--blue,#0F6BFF);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.bubbles .sys{align-self:center;font:500 11px var(--mono);color:#FFC65C;background:rgba(255,176,32,.12);border-radius:999px;padding:5px 10px}
+.more{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;margin-top:56px;padding:32px;border:1px solid var(--line,#DCE5F2);border-radius:20px;background:#fff}
+@media(max-width:860px){.more{grid-template-columns:minmax(0,1fr);padding:24px}}
+.more h3{font-size:20px!important;margin-bottom:14px}
+.more p{color:var(--muted,#51617E);font-size:16px;margin-bottom:6px}
+.more .links{margin-top:14px}
+.more .lnk{font-size:14px;min-height:40px;padding:8px 14px}
 
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;list-style:none;padding:0;position:relative;counter-reset:s}
-.steps::before{content:"";position:absolute;top:27px;left:6%;right:6%;height:2px;background:var(--line)}
-.steps::after{content:"";position:absolute;top:27px;left:6%;right:6%;height:2px;background:linear-gradient(90deg,var(--blue),#4D94FF);transform:scaleX(0);transform-origin:left;transition:transform 1.6s .2s var(--ease)}
-.steps.in::after{transform:scaleX(1)}
-.steps li{position:relative;counter-increment:s}
-.steps li b{position:relative;z-index:1;display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:#fff;border:2px solid var(--line);font:700 20px var(--fh);color:var(--navy);margin-bottom:18px;transition:background .4s,color .4s,border-color .4s}
-.steps.in li b{background:var(--navy);color:#fff;border-color:var(--navy)}
-.steps.in li:nth-child(2) b{transition-delay:.4s}.steps.in li:nth-child(3) b{transition-delay:.8s}.steps.in li:nth-child(4) b{transition-delay:1.2s}
-.steps h3{font-size:19px;margin-bottom:6px}.steps p{color:var(--muted);font-size:15.5px}
-.steps small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:600;margin-bottom:6px}
-.ainote{margin-top:40px;display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;color:var(--muted)}
-.ainote span{background:var(--navy);color:#fff;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:700;letter-spacing:.08em;flex:none}
+/* ---------- proof ---------- */
+.proof{background:linear-gradient(135deg,#0F6BFF,#0A4FC2);color:#fff;padding:96px 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stats b{display:block;font:800 clamp(44px,5.4vw,72px)/1 var(--fh);letter-spacing:-.04em}
+.stats b small{font-size:.42em;letter-spacing:-.01em;margin-left:4px}
+.stats span{display:block;margin-top:12px;font-size:15px;line-height:1.5;color:#D6E4FF;max-width:24ch}
+.quote{margin:64px 0 0;padding:28px 30px;border:2px dashed rgba(255,255,255,.55);border-radius:18px;max-width:880px}
+.quote blockquote{margin:12px 0 0;font:700 clamp(22px,2.6vw,30px)/1.3 var(--fh);letter-spacing:-.02em}
+.quote cite{display:block;margin-top:14px;font:500 14px var(--fb);font-style:normal;color:#D6E4FF}
+.ph{display:inline-block;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:#FFB020;color:#3A2600;padding:4px 8px;border-radius:6px}
 
-/* calculator */
-.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
-.calc-in{padding:40px}.calc-in h2{margin:10px 0 10px}.calc-in>p{color:var(--muted);margin-bottom:28px}
-.sl{margin-bottom:24px}.sl label{display:flex;justify-content:space-between;font-weight:500;font-size:15px;margin-bottom:10px}.sl .out{font:700 18px var(--fh);color:var(--blue)}
-.sl input{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:4px;background:linear-gradient(90deg,var(--blue) var(--p,50%),var(--line) var(--p,50%));outline:0}
-.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--blue);box-shadow:0 2px 8px rgba(11,31,68,.2);cursor:pointer}
-.sl input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--blue);cursor:pointer}
-.calc-out{background:linear-gradient(150deg,var(--navy),#143580);color:#fff;padding:40px;display:flex;flex-direction:column;justify-content:center}
-.calc-out small{color:#AFC0E0;font-weight:500}.calc-out strong{font:700 clamp(48px,6vw,72px)/1 var(--fh);letter-spacing:-.04em;margin:6px 0 4px;display:block}
-.calc-out .hrs{color:#AFC0E0;margin-bottom:22px}.calc-out .half{background:rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;font-size:15px;color:#DDE6F7;margin-bottom:22px}.calc-out .half b{color:#fff}
-.calc-out .fine{font-size:13px;color:#8EA3CC;margin-top:14px}
+/* ---------- calculator ---------- */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;margin-top:48px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.calc-in,.calc-out{background:#fff;border:1px solid var(--line,#DCE5F2);border-radius:20px;padding:28px}
+.calc-in{display:grid;gap:22px}
+.calc-in .ctl{display:grid;gap:10px}.calc-in label{font:600 15px var(--fb);color:var(--ink,#0B1F44)}
+.field{display:flex;align-items:center;gap:12px}
+.field input[type=range]{flex:1;accent-color:var(--blue,#0F6BFF);min-height:32px}
+.field input[type=number]{width:96px;font:600 18px var(--fb);color:var(--ink,#0B1F44);border:1px solid var(--line,#DCE5F2);border-radius:10px;padding:10px 12px;min-height:46px;background:#F7FAFE}
+.calc-out{background:#0B1F44;color:#fff;border-color:#0B1F44;position:relative;overflow:hidden}
+.calc-out::after{content:"";position:absolute;right:-120px;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(closest-side,rgba(15,107,255,.5),transparent)}
+.calc-out .lbl{font:600 13px var(--fb);letter-spacing:.12em;text-transform:uppercase;color:#8FA6D1}
+.calc-out .big{font:800 clamp(52px,7vw,88px)/1 var(--fh);letter-spacing:-.045em;margin:10px 0 6px;position:relative}
+.calc-out p{color:#C8D5EE;font-size:16px;margin-top:10px;position:relative}
+.calc-out b{color:#fff}
+.calc-out .half{margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14)}
+.calc-out .fine{font-size:13px;color:#8FA6D1}
+.calc-out .sl-btn{margin-top:22px;position:relative}
 
-/* about */
-.ab{display:grid;grid-template-columns:340px 1fr;gap:64px;align-items:center}
-.ab-ph{position:relative}.ab-ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px;display:block;box-shadow:var(--shadow-h)}
-.ab-ph::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border-radius:28px;background:var(--blue-l);z-index:-1}
-.ab-ph .badge2{position:absolute;right:-18px;bottom:22px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);font-size:13px;display:flex;align-items:center;gap:10px}
-.ab-ph .badge2 img{width:28px;height:28px;border-radius:8px;box-shadow:none;aspect-ratio:auto}
-.ab-tx h2{margin:10px 0 18px}.ab-tx p{color:var(--muted);font-size:18px;margin-bottom:14px;max-width:620px}
+/* ---------- process ---------- */
+.proc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:56px;counter-reset:s}
+@media(max-width:980px){.proc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.proc{grid-template-columns:minmax(0,1fr)}}
+.proc div{border:1px solid var(--edge);border-radius:18px;padding:24px;background:linear-gradient(180deg,rgba(16,34,74,.6),rgba(12,26,54,.2))}
+.proc .when{font:600 12px var(--mono);letter-spacing:.06em;color:var(--blue-l);text-transform:uppercase}
+.proc h3{font-size:22px!important;color:#fff;margin:12px 0 10px}
+.proc p{font-size:15px;line-height:1.6}
 
-/* tools */
-.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.tc{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
-.tc:hover{transform:translateY(-4px);box-shadow:var(--shadow-h);border-color:#C5D7F2}
-.tc b{display:block;font:700 18px var(--fh);letter-spacing:-.02em;margin-bottom:6px}.tc span{color:var(--muted);font-size:14.5px;line-height:1.45;display:block}
-.tc em{display:inline-block;margin-top:14px;font-style:normal;font-size:12px;font-weight:600;color:var(--blue);background:var(--blue-l);padding:3px 9px;border-radius:999px}
+/* ---------- founder ---------- */
+.founder{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:64px;align-items:center}
+@media(max-width:860px){.founder{grid-template-columns:minmax(0,1fr);gap:32px}}
+.portrait{position:relative}
+.portrait img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:24px;display:block;box-shadow:var(--shadow-h)}
+.portrait::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border-radius:28px;background:linear-gradient(135deg,#0F6BFF,#5C9BFF);z-index:-1;opacity:.9}
+.founder blockquote{margin:16px 0 22px;font:700 clamp(28px,3.4vw,44px)/1.12 var(--fh);letter-spacing:-.03em;color:var(--ink,#0B1F44)}
+.founder p{font-size:18px;color:var(--muted,#51617E);max-width:58ch;margin-bottom:14px}
+.sig{margin-top:22px;font:600 15px var(--fb)}.sig span{display:block;font-weight:400;color:var(--muted,#51617E)}
 
-/* faq */
-.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
-.faq details{border-top:1px solid var(--line);padding:20px 0}.faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-size:19px!important}
+/* ---------- tools ---------- */
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+@media(max-width:980px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tools{grid-template-columns:minmax(0,1fr)}}
+.tool{display:flex;flex-direction:column;gap:10px;min-height:150px;padding:22px;border-radius:18px;border:1px solid var(--edge);background:rgba(16,34,74,.5);text-decoration:none;color:var(--txt);transition:border-color .2s,transform .25s var(--ease),background .2s}
+.tool:hover{border-color:var(--blue-l);transform:translateY(-3px);background:rgba(16,34,74,.85)}
+.tool .k{font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--blue-l)}
+.tool .n{font:700 22px/1.2 var(--fh);letter-spacing:-.02em;color:#fff}
+.tool .go{margin-top:auto;font:600 14px var(--fb);color:var(--dim)}
+.tool.all{background:var(--blue);border-color:var(--blue)}.tool.all .k,.tool.all .go{color:#D6E4FF}
+
+/* ---------- faq ---------- */
+.faq{max-width:860px;margin-top:40px}
+.faq details{border-top:1px solid var(--line,#DCE5F2)}
+.faq details:last-child{border-bottom:1px solid var(--line,#DCE5F2)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 2px;min-height:64px;font-size:20px!important}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font:400 26px/1 var(--fb);color:var(--blue);transition:transform .3s var(--ease)}
+.faq summary::after{content:"+";font:400 28px var(--fb);color:var(--blue,#0F6BFF);transition:transform .25s}
 .faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{color:var(--muted);margin-top:10px;font-size:16px}
+.faq details p{padding:0 2px 24px;font-size:17px;color:var(--muted,#51617E);max-width:66ch}
+.faq-more{margin-top:26px;font-size:16px}.faq-more a{color:var(--blue,#0F6BFF);font-weight:600}
 
-/* contact */
-.contact{background:var(--navy);color:#fff;overflow:hidden}
-.contact::before{content:"";position:absolute;right:-120px;top:-80px;width:520px;height:520px;background:url(/logo/sonai-logix-mark-white.svg) no-repeat center/contain;opacity:.04;transform:rotate(-10deg)}
-.ct{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
-.ct h2{margin:10px 0 16px}.ct .eyebrow{color:#6FA6FF}.ct .eyebrow::before{background:#6FA6FF}
-.ct-l p{color:#AFC0E0;font-size:18px;margin-bottom:24px}
-.ct-l ul{list-style:none;padding:0;margin:0 0 28px}.ct-l li{display:flex;gap:12px;align-items:center;color:#DDE6F7;padding:8px 0}
-.ct-l li svg{width:20px;height:20px;stroke:#6FA6FF;flex:none}
-.ct-l a{color:#fff}
-.form{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:30px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}
-.chips button{border:1px solid rgba(255,255,255,.18);background:transparent;color:#DDE6F7;border-radius:999px;padding:8px 14px;font:500 14px var(--fb);cursor:pointer;transition:background .2s,border-color .2s}
-.chips button:hover{border-color:#6FA6FF}.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-.form .lbl{font-size:14px;color:#AFC0E0}
-.form label{display:block;font-size:14px;font-weight:500;color:#AFC0E0;margin-bottom:16px}
-.form input,.form textarea{display:block;width:100%;margin-top:7px;padding:14px 15px;border-radius:12px;border:1.5px solid rgba(255,255,255,.14);background:rgba(11,31,68,.6);color:#fff;font:500 16px var(--fb);transition:border-color .2s,box-shadow .2s}
-.form input:focus,.form textarea:focus{outline:0;border-color:#6FA6FF;box-shadow:0 0 0 4px rgba(15,107,255,.25)}
+/* ---------- contact ---------- */
+.contact{background:radial-gradient(900px 500px at 90% 0%,rgba(15,107,255,.35),transparent 60%),linear-gradient(180deg,#0B1F44,var(--night));color:var(--txt)}
+.contact .row2{align-items:start}
+.contact h2.big{color:#fff}
+.promise{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:12px}
+.promise li{display:flex;gap:12px;font-size:17px;color:#D8E3F6}
+.promise li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(43,196,138,.16);color:#5FE0AD;font-size:13px;font-weight:700}
+.price{margin-top:20px;font-size:15px;color:#B9C7E3;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mail{margin-top:14px;font-size:15px;color:#B9C7E3}.mail a{color:#fff}
+.form{background:#fff;color:var(--ink,#0B1F44);border-radius:22px;padding:30px;box-shadow:0 40px 80px -24px rgba(0,0,0,.6);display:grid;gap:18px}
+.form .lbl{font:600 15px var(--fb);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:42px;padding:8px 14px;border-radius:999px;border:1px solid var(--line,#DCE5F2);background:#F7FAFE;color:var(--ink,#0B1F44);font:500 14px var(--fb);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chips button:hover{border-color:var(--blue,#0F6BFF)}
+.chips button[aria-pressed=true]{background:#0B1F44;border-color:#0B1F44;color:#fff}
+.form .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:600px){.form .two{grid-template-columns:minmax(0,1fr)}.form{padding:22px}}
+.form label{display:grid;gap:8px;font:600 14px var(--fb)}
+.form input,.form textarea{font:400 16px var(--fb);color:var(--ink,#0B1F44);border:1px solid var(--line,#DCE5F2);border-radius:12px;padding:12px 14px;min-height:48px;background:#F7FAFE;width:100%}
 .form textarea{min-height:120px;resize:vertical}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
-.f-act{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-#status{font-size:15px;color:#AFC0E0;min-height:22px}
-.fine2{margin-top:14px;font-size:13px;color:#8EA3CC}.fine2 a{color:#AFC0E0}
+.form input:focus,.form textarea:focus{outline:none;border-color:var(--blue,#0F6BFF);box-shadow:0 0 0 4px rgba(15,107,255,.15);background:#fff}
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.f-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+#status{margin:0;font-size:15px;color:var(--muted,#51617E)}
+.fine2{font-size:13px;color:var(--muted,#51617E);margin:0}.fine2 a{color:inherit}
 
-@media(max-width:1100px){.pgrid5{grid-template-columns:repeat(3,1fr)}.tgrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:940px){
- .hero-in,.fixg,.calc,.ab,.faq,.ct{grid-template-columns:1fr}
- .orbit{max-width:420px;margin:10px auto 0}.toast{display:none}
- .proof-in{grid-template-columns:1fr 1fr}.proof-in>div:nth-child(3){border-left:0}.proof-in>div:nth-child(n+3){border-top:1px solid var(--line)}
- .wgrid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.steps::before,.steps::after{display:none}
- .ab{gap:36px}.ab-ph{max-width:300px}.sec{padding:76px 0}.dash{transform:none!important}
-}
-@media(max-width:600px){.pgrid5,.tgrid,.steps,.two{grid-template-columns:1fr}.rowx{grid-template-columns:64px 1fr auto}.rowx .bar{display:none}.calc-in,.calc-out,.form{padding:24px}.sat>span>b{font-size:12px;padding:7px 10px}.sat>span>b i{display:none}}
-/* v2 hero */
-.hx{padding:150px 0 0;text-align:center}
-.hx-in{display:flex;flex-direction:column;align-items:center}
-.hx h1{font:800 clamp(44px,7.4vw,96px)/1.0 var(--fh);letter-spacing:-.045em;margin:26px 0 0;max-width:13ch}
-.hx-lede{color:#B9C8E4;font-size:clamp(17px,1.6vw,20px);line-height:1.6;max-width:640px;margin:24px auto 0}
-.hx-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-.hx-trust{list-style:none;padding:0;margin:26px 0 0;display:flex;gap:22px;justify-content:center;flex-wrap:wrap;color:#9FB2D3;font-size:14px}
-.hx-trust li{display:flex;align-items:center;gap:8px}
-.hx-trust li::before{content:"";width:16px;height:16px;border-radius:50%;background:rgba(24,178,122,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%2334D399' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
-.stage{position:relative;margin:64px auto 0;max-width:1060px;perspective:1600px}
-.glowline{position:absolute;left:8%;right:8%;top:-1px;height:1px;background:linear-gradient(90deg,transparent,#7DB4FF,transparent);z-index:2;opacity:.9}
-.stage::before{content:"";position:absolute;left:10%;right:10%;top:-40px;height:200px;background:radial-gradient(closest-side,rgba(15,107,255,.55),transparent);filter:blur(30px);z-index:-1}
-.app{--tilt:0deg;transform:rotateX(var(--tilt));transform-origin:50% 0;background:rgba(255,255,255,.97);border-radius:18px;border:1px solid rgba(255,255,255,.4);box-shadow:0 0 0 6px rgba(255,255,255,.06),0 2px 4px rgba(11,31,68,.06),0 30px 60px -30px rgba(11,31,68,.45);text-align:left;color:var(--navy);overflow:hidden;will-change:transform}
-.app-bar{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);background:#F7FAFE;font-size:13px}
-.app-bar .dots{display:flex;gap:6px}.app-bar .dots i{width:10px;height:10px;border-radius:50%;background:#DCE5F2}
-.app-url{flex:1;display:flex;align-items:center;gap:8px;justify-content:center;color:var(--muted);font-weight:500}
-.app-live{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--muted);font-size:11px;letter-spacing:.04em;text-transform:uppercase;background:#EEF3FA;padding:4px 8px;border-radius:6px}.app-live i{width:7px;height:7px;border-radius:50%;background:#18B27A;animation:ping 2s infinite}
-.app-body{display:grid;grid-template-columns:170px 1fr;min-height:360px}
-.app-side{display:flex;flex-direction:column;gap:2px;padding:16px 10px;border-right:1px solid var(--line);background:#FBFCFE}
-.app-side b{font-weight:500;font-size:13.5px;color:var(--muted);padding:8px 12px;border-radius:8px}
-.app-side b.on{background:var(--ice);color:var(--blue);font-weight:600}
-.app-main{padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.kpis>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
-.kpis small{font-size:12px;color:var(--muted)}.kpis b{font:700 24px var(--fh);letter-spacing:-.02em}
-.kpis em{font-style:normal;font-size:12px;color:var(--muted)}.kpis em.up{color:#0E8A5F}
-.chart{border:1px solid var(--line);border-radius:12px;padding:12px 14px 4px}
-.ch-h{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px}
-.ch-k{display:flex;align-items:center;gap:6px;color:var(--muted);font-weight:500}.ch-k i{width:10px;height:3px;border-radius:2px;background:var(--blue)}
-.chart svg{width:100%;height:110px;display:block}
-.chart .line{stroke-dasharray:900;stroke-dashoffset:900;animation:slDraw 2.2s 1.3s var(--ease) forwards}
-.chart .area{opacity:0;animation:slFade 1s 2.4s forwards}
-@keyframes slDraw{to{stroke-dashoffset:0}}@keyframes slFade{to{opacity:1}}
-.tbl{display:flex;flex-direction:column}
-.tr{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:9px 4px;border-top:1px solid var(--line);font-size:13.5px}
-.tr span:first-child{color:var(--muted);font-variant-numeric:tabular-nums}
-.tr.new{animation:slRow .6s var(--ease)}
-@keyframes slRow{from{background:var(--ice);opacity:0;transform:translateY(-6px)}to{background:transparent;opacity:1;transform:none}}
-.fl{position:absolute;display:flex;gap:10px;align-items:center;text-align:left;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);box-shadow:0 20px 50px -12px rgba(6,20,47,.45);font-size:13px;color:var(--navy);animation:slFloat 6s ease-in-out infinite}
-.fl b{display:block;font-weight:600}.fl small{color:var(--muted)}
-.fl .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#fff}.dot.g{background:#18B27A}.dot.b{background:var(--blue)}
-.fl1{left:-48px;top:44%}.fl2{right:-28px;top:auto;bottom:-26px;animation-delay:-3s}
-@keyframes slFloat{50%{transform:translateY(-10px)}}
-.hx.sl-dark .sl-fade{height:38%;background:var(--bg);z-index:-1}.hx.sl-dark .sl-fade::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(125,180,255,.55) 30%,rgba(125,180,255,.55) 70%,transparent)}.hx.sl-dark{padding-bottom:88px}@media(max-width:600px){.hx.sl-dark .sl-fade{height:30%}}
+@media(prefers-reduced-motion:reduce){.live,.route-flow{animation:none}.card,.tool,.pod,.prog i,.stamp{transition:none}}
 
-.kpis>div,.tr>span{min-width:0}.tr span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hide-xs{display:inline}@media(max-width:600px){.hide-xs{display:none}}
-/* bento */
-.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
-.bx{display:flex;flex-direction:column;justify-content:space-between;gap:20px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;text-decoration:none;color:var(--navy);overflow:hidden;transition:box-shadow .35s var(--ease),border-color .35s}
-.bx:hover{box-shadow:0 24px 60px -24px rgba(11,31,68,.28);border-color:#C9DAF5}
-.bx .ic{width:44px;height:44px;border-radius:12px;background:var(--ice);display:grid;place-items:center}
-.bx .ic svg{width:22px;height:22px;stroke:var(--blue)}
-.bx h3{font:700 23px var(--fh);letter-spacing:-.02em;margin:18px 0 4px;display:flex;align-items:center;gap:10px}
-.bx .ln{color:var(--blue);font-weight:600;font-size:14px;margin:0 0 10px}
-.bx p{color:var(--muted);line-height:1.6;margin:0}
-.bx .tag{font:600 11px var(--fb);font-style:normal;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:#EEF3FA;padding:4px 9px;border-radius:999px}
-.bx .trial{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:#0E8A5F;background:#E3F6EE;padding:5px 12px;border-radius:999px}
-.b-tech,.b-auto{grid-column:span 2}.b-tech{display:grid;grid-template-columns:1fr 1.1fr;align-items:center}
-.b-log{grid-row:span 2}
-.code{background:#0B1F44;border-radius:14px;padding:14px 18px 18px;color:#DCE7FA;box-shadow:0 20px 40px -20px rgba(11,31,68,.6)}
-.code .win{display:flex;gap:6px;margin-bottom:12px}.code .win i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.2)}
-.code pre{margin:0;font:500 13.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap}
-.code .k{color:#7DB4FF}.code .f{color:#5EEAD4}.code .s{color:#FCD38D}
-.code .cur{display:inline-block;width:8px;height:16px;background:#7DB4FF;vertical-align:-3px;margin-left:2px;animation:slBlink 1s steps(1) infinite}
-@keyframes slBlink{50%{opacity:0}}
-.route svg{width:100%;height:auto;display:block}
-.route .rt2{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 2.4s var(--ease)}
-.b-log.in .rt2{stroke-dashoffset:0}
-.route .trk{offset-path:path("M30 190 C80 150 60 100 120 100 S200 140 230 80 S250 30 280 24");offset-distance:0%;animation:slTrk 6s ease-in-out infinite}
-@keyframes slTrk{0%,10%{offset-distance:0%}85%,100%{offset-distance:100%}}
-.flow{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-.flow span{font-size:13px;font-weight:600;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#F7FAFE;color:var(--muted);transition:all .35s}
-.flow span.on{background:var(--ice);border-color:#9DC0FF;color:var(--blue)}
-.flow span.ok.on{background:#E3F6EE;border-color:#9BDDBF;color:#0E8A5F}
-.flow i{width:22px;height:2px;background:var(--line);border-radius:2px}
-.b-cta{background:linear-gradient(150deg,#0F2A5C,#06142F);border-color:transparent;color:#fff;justify-content:flex-start}
-.b-cta h3{color:#fff;margin-top:6px}.b-cta p{color:#B9C8E4}.b-cta .sl-btn{align-self:flex-start;margin-top:auto}
-@media(max-width:940px){
- .hx{padding-top:120px}.app-body{grid-template-columns:1fr}.app-side{display:none}
- .kpis{grid-template-columns:repeat(3,1fr)}.kpis .hide-s{display:none}
- .fl1{left:-6px;top:-30px;bottom:auto}.fl2{display:none}
- .bento{grid-template-columns:1fr 1fr}.b-tech{grid-template-columns:1fr}.b-log{grid-row:auto}
-}
-@media(max-width:600px){
- .hx h1{font-size:clamp(40px,12vw,56px);letter-spacing:-.04em}
- .hx-cta{flex-direction:column;align-items:stretch;width:100%}.hx-cta .sl-btn{justify-content:center}
- .hx-trust{gap:10px 16px;font-size:13px}
- .stage{margin-top:48px}.app{border-radius:14px}.app-main{padding:14px;gap:12px}
- .kpis{gap:8px}.kpis>div{padding:10px}.kpis b{font-size:19px}.kpis em{display:none}
- .tr{grid-template-columns:52px 1fr auto;font-size:12.5px;gap:8px}.tr.hide-s{display:none}
- .app-url{font-size:12px}.chart svg{height:80px}
- .fl{padding:9px 12px;font-size:12px}.fl .dot{width:26px;height:26px}.fl1,.fl2{display:none}.app-bar .dots{display:none}.app-url{white-space:nowrap;justify-content:flex-start}
- .bento{grid-template-columns:1fr;gap:14px}.b-tech,.b-auto{grid-column:auto}.bx{padding:22px}
-}
-.ship{background:#F7FAFE;border:1px solid var(--line);border-radius:14px;padding:16px 18px}.ship-h{font:600 12px var(--fb);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)!important;margin:0 0 10px!important}.ship ul{list-style:none;margin:0;padding:0}.ship li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-weight:600;font-size:14.5px}.ship li:first-child{border-top:0}.ship em{margin-left:auto;font-style:normal;font-weight:500;font-size:13px;color:var(--muted)}.sd{width:8px;height:8px;border-radius:50%}.sd.g{background:#18B27A}.sd.b{background:var(--blue)}
+/* header stays dark glass on this page once you scroll */
+.on-dark .sl-hdr.scrolled:not(.open){background:rgba(5,12,27,.78);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:none;border-bottom-color:rgba(150,180,240,.14)}
+.on-dark .sl-hdr.scrolled:not(.open) .sl-logo img{filter:brightness(0) invert(1)}
+.on-dark .sl-hdr.scrolled:not(.open) .sl-nav a:not(.sl-btn){color:#C9D6EE}
+.on-dark .sl-hdr.scrolled:not(.open) .sl-nav a:not(.sl-btn):hover{color:#fff;background:rgba(255,255,255,.08)}
+.on-dark .sl-hdr.scrolled:not(.open) .sl-menu{background:rgba(255,255,255,.1)}
+.on-dark .sl-hdr.scrolled:not(.open) .sl-menu span{background:#fff}
+@media(max-width:940px){.on-dark .sl-hdr.scrolled:not(.open) .sl-nav a:not(.sl-btn){color:var(--muted)}}
 
-/* real-looking visuals */
-.lmap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:334/206;background:#D3E2F6}
-.lmap svg{position:absolute;inset:0;width:100%;height:100%}
-.rdone{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 2.2s var(--ease)}
-.b-log.in .rdone,.mp .rdone{stroke-dashoffset:0}.mp .rdone{animation:slDraw 2s 1.4s var(--ease) backwards}
-.pls{transform-box:fill-box;transform-origin:center;animation:slPls 2.2s ease-out infinite}
-@keyframes slPls{0%{transform:scale(.6);opacity:.45}100%{transform:scale(1.6);opacity:0}}
-.lm-top{position:absolute;left:12px;top:12px;display:flex;gap:8px;align-items:center}
-.lm-id{background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;box-shadow:0 2px 8px rgba(11,31,68,.12)}
-.lm-top .chipx{display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(11,31,68,.1)}
-.lvd{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;animation:slBlink 1.6s infinite}
-.ch-k .lvd{background:#18B27A;width:7px;height:7px}
-.lm-card{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.96);border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px -8px rgba(11,31,68,.25)}
-.lm-r{display:flex;align-items:center;gap:8px;font-size:14px}.lm-r b{font-weight:600}.lm-ar{color:var(--muted)}
-.lm-bar{height:5px;border-radius:5px;background:#E6EDF7;margin:9px 0 7px;overflow:hidden}.lm-bar i{display:block;height:100%;width:60%;border-radius:5px;background:linear-gradient(90deg,#0B1F44,#0F6BFF)}
-.lm-m{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}.lm-m span:last-child{color:var(--navy);font-weight:600}
-.sq,.oq{border:1px solid var(--line);border-radius:14px;background:#FBFCFE;padding:14px 16px;font-size:13px}
-.sq-h{display:flex;flex-direction:column;gap:2px;padding-bottom:10px}.sq-h b{font-size:13.5px}.sq-h span{color:var(--muted);font-size:12.5px}
-.sq ul,.oq ul{list-style:none;margin:0;padding:0}
-.sq li,.oq li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
-.sq-n{flex:1;font-weight:600;display:flex;flex-direction:column;line-height:1.25}.sq-n small,.oq li small{font-weight:400;color:var(--muted);font-size:11.5px}
-.sq em{font-style:normal;color:var(--muted);font-size:12px;width:52px;text-align:right}
-.oq-h{display:flex;align-items:center;gap:10px;padding-bottom:10px}.oq-h span{color:var(--muted);font-size:12.5px}.oq-h b{font:700 20px var(--fh)}.oq-h svg{width:70px;height:22px;margin-left:auto}
-.oq li>span:nth-child(2){flex:1;font-weight:600;display:flex;flex-direction:column;line-height:1.25}
-.oq-t{width:30px;height:30px;border-radius:8px;flex:none}.oq-t.t1{background:linear-gradient(135deg,#CFE0FA,#9DC0FF)}.oq-t.t2{background:linear-gradient(135deg,#FBE9C7,#F2C879)}.oq-t.t3{background:linear-gradient(135deg,#D6F1E4,#93D9B8)}
-.th{display:flex;flex-direction:column;gap:10px;max-width:420px;width:100%;justify-self:end}
-.th-ev{display:flex;gap:10px;align-items:center;font-size:13px}.th-ev b{display:block;font-weight:600}.th-ev small{color:var(--muted)}
-.th-ic{width:32px;height:32px;border-radius:50%;background:#FDECEC;color:#D04545;display:grid;place-items:center;flex:none}.th-ic svg{width:15px;height:15px}
-.th-ai{background:var(--ice);border-radius:14px 14px 14px 4px;padding:11px 14px;font-size:13.5px;line-height:1.45;color:var(--navy)}
-.th-ai small{display:block;color:var(--blue);font-weight:600;font-size:11.5px;margin-bottom:3px}
-.th-act{display:flex;gap:8px;justify-content:flex-end}.th-b{font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--muted)}.th-b.pri{background:var(--blue);border-color:var(--blue);color:#fff}
-.th-ok{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#0E8A5F;font-weight:600}.dot-ok{width:8px;height:8px;border-radius:50%;background:#18B27A}
-.th>*{opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
-.th.in>*{opacity:1;transform:none}.th.in>:nth-child(2){transition-delay:.5s}.th.in>:nth-child(3){transition-delay:1s}.th.in>:nth-child(4){transition-delay:1.8s}
-.b-auto,.b-log{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;grid-column:span 2!important;grid-row:auto!important}.b-log{grid-template-columns:1fr 1.35fr}.bento{grid-auto-flow:dense}
-.mid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}
-.mpanel{border:1px solid var(--line);border-radius:12px;padding:12px 14px 14px}
-.mp{border-radius:9px;overflow:hidden;aspect-ratio:33/13;background:#D3E2F6}.mp svg{width:100%;height:100%;display:block}
-.tg text{font:600 7.5px var(--fb);fill:#fff}.tg text.dk{fill:#0B1F44}
-.mid .chart{display:flex;flex-direction:column}.mid .chart svg{flex:1;min-height:90px}
-@media(prefers-reduced-motion:reduce){.th>*{opacity:1;transform:none}.pls{animation:none}}
-@media(max-width:1000px){.b-auto,.b-log{grid-template-columns:1fr}.th{justify-self:stretch;max-width:none}}
-.b-log>*,.b-auto>*{min-width:0}
-@media(max-width:760px){.b-auto,.b-log{grid-column:auto!important}.lmap{aspect-ratio:auto;display:flex;flex-direction:column}.lmap svg{position:relative;height:auto;aspect-ratio:334/206}.lm-card{position:static;border-radius:0;box-shadow:none;border-top:1px solid var(--line)}.mid{grid-template-columns:1fr}.mid .chart{display:none}.lmap{min-height:220px}}
+/* phones: tables fit without sideways scrolling */
+@media(max-width:640px){
+  .tbl th,.tbl td{padding:10px 10px;font-size:12px}
+  .tbl td.mut{white-space:normal}
+  .st{font-size:11px;padding:3px 6px;white-space:nowrap}
+  .win-bar .clk{display:none}
+  .win-bar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pipe{gap:4px;padding:12px 10px}.pipe div{font-size:9.5px;letter-spacing:0}
+  .steps3 b{font-size:24px}.steps3 div{padding:12px}
+  h2.big{font-size:34px!important}
+  .cta-row .sl-btn,.cta-row .btn-ghost{width:100%;justify-content:center}
+}
 </style>
-<link rel="preload" href="/fonts/inter-display-700.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/ui/sonai.css">
 <script type="application/ld+json" id="sl-graph">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sonailogix.com/#org","name":"Sonai Logix","url":"https://sonailogix.com/","logo":{"@type":"ImageObject","url":"https://sonailogix.com/logo/app-icon-512.png"},"alternateName":["Sonai"],"slogan":"Build. Source. Automate. Scale.","description":"Sonai Logix is a US technology, logistics, sourcing and automation company for small and growing businesses. It builds and runs custom software (a trucking dispatch portal and driver app, gas station shift reporting portals, custom business portals and dashboards), connects and automates the tools a business already uses, and helps find and compare suppliers on request.","email":"sonysimon.business@gmail.com","image":"https://sonailogix.com/og-image.jpg","founder":{"@id":"https://sonailogix.com/#founder"},"areaServed":{"@type":"Country","name":"United States"},"knowsAbout":["Custom software development","Trucking dispatch software","Driver apps","Logistics technology","Freight tracking","Gas station shift reporting","Small business workflow automation","Product sourcing","Business websites","Business analytics","System integrations"],"contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"sonysimon.business@gmail.com","url":"https://sonailogix.com/book.html","availableLanguage":["English"]},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Sonai Logix services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://sonailogix.com/services.html#logistics","name":"Logistics: dispatch and freight software","serviceType":"Logistics software","description":"Dispatch portals with live load status and text alerts, driver apps with location, check-ins and proof of delivery, daily load and on-time reports, and carrier and customer tracking pages. 14-day free trial of the dispatch portal.","url":"https://sonailogix.com/services.html#logistics","provider":{"@id":"https://sonailogix.com/#org"},"areaServed":"US"}},{"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://sonailogix.com/services.html#technology","name":"Technology: custom software and websites","serviceType":"Custom software development","description":"Custom web portals with logins, mobile apps for drivers and staff, owner dashboards and daily reports, websites wired into a business's booking, quote or order system, and integrations with the tools a business already pays for.","url":"https://sonailogix.com/services.html#technology","provider":{"@id":"https://sonailogix.com/#org"},"areaServed":"US"}},{"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://sonailogix.com/services.html#sourcing","name":"Sourcing: supplier search on request","serviceType":"Product sourcing","description":"Supplier search for products and parts, questions, samples and checks before committing, and side-by-side quotes. Open by request; nothing is ordered or paid for without the customer's written OK.","url":"https://sonailogix.com/services.html#sourcing","provider":{"@id":"https://sonailogix.com/#org"},"areaServed":"US"}},{"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://sonailogix.com/services.html#commerce","name":"Commerce: store systems","serviceType":"Retail operations software","description":"Shift close-outs with cash, card and lottery counts, stock tracking and reorder alerts, inventory and order syncing between tools, invoices, estimates and payment links, and daily sales dashboards for gas stations, convenience stores and other shops.","url":"https://sonailogix.com/services.html#commerce","provider":{"@id":"https://sonailogix.com/#org"},"areaServed":"US"}},{"@type":"Offer","itemOffered":{"@type":"Service","@id":"https://sonailogix.com/services.html#automation","name":"Automation: workflows built into your systems","serviceType":"Business process automation","description":"One repeated process automated end to end, monitored connections between a business's tools, paperwork read into its system, follow-ups tied to jobs and quotes, and reports from its own data, with a person reviewing what matters.","url":"https://sonailogix.com/services.html#automation","provider":{"@id":"https://sonailogix.com/#org"},"areaServed":"US"}}]}},{"@type":"Person","@id":"https://sonailogix.com/#founder","name":"Sony Simon","url":"https://sonailogix.com/about.html","jobTitle":"Founder","description":"Founder of Sonai Logix. Works in logistics technology at a freight company, where he builds and runs the dispatch portal, driver app and reports the dispatch team uses every day. Holds an MBA in business analytics.","worksFor":{"@id":"https://sonailogix.com/#org"},"knowsAbout":["Logistics technology","Trucking dispatch","Business analytics","Workflow automation","Custom software"]},{"@type":"WebSite","@id":"https://sonailogix.com/#website","url":"https://sonailogix.com/","name":"Sonai Logix","description":"Sonai Logix is a US technology, logistics, sourcing and automation company for small and growing businesses. It builds and runs custom software (a trucking dispatch portal and driver app, gas station shift reporting portals, custom business portals and dashboards), connects and automates the tools a business already uses, and helps find and compare suppliers on request.","publisher":{"@id":"https://sonailogix.com/#org"},"inLanguage":"en-US"},{"@type":"WebPage","@id":"https://sonailogix.com/#webpage","url":"https://sonailogix.com/","name":"Sonai Logix | Build. Source. Automate. Scale.","description":"Sonai Logix builds custom software, logistics tools, sourcing and automation for small and growing businesses. Dispatch portals, shift reporting, websites and AI automation.","isPartOf":{"@id":"https://sonailogix.com/#website"},"publisher":{"@id":"https://sonailogix.com/#org"},"inLanguage":"en-US","dateModified":"2026-12-17","about":{"@id":"https://sonailogix.com/#org"}},{"@type":"FAQPage","@id":"https://sonailogix.com/#faq","url":"https://sonailogix.com/","isPartOf":{"@id":"https://sonailogix.com/#webpage"},"mainEntity":[{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"We quote a fixed price after we talk, before any work starts."}},{"@type":"Question","name":"How long does it take?","acceptedAnswer":{"@type":"Answer","text":"You usually see a working demo in one to two weeks."}},{"@type":"Question","name":"Do I own what you build?","acceptedAnswer":{"@type":"Answer","text":"You own your data and the finished work, including the code we write for you. Hosting, domain and other accounts are opened in your name, so you are never locked in. Third-party tools stay under their own licenses. The details go in a short written agreement before work starts."}},{"@type":"Question","name":"How does sourcing work?","acceptedAnswer":{"@type":"Answer","text":"Sourcing is open by request while we build it out. Tell us what you need, how many and by when, and we will tell you honestly if we can help. Nothing is ordered or paid for without your written OK."}},{"@type":"Question","name":"What happens after launch?","acceptedAnswer":{"@type":"Answer","text":"Software needs bug fixes and updates over time. Support after launch is optional and agreed in writing before work starts, so you know what is covered and what it costs."}},{"@type":"Question","name":"Is my data safe?","acceptedAnswer":{"@type":"Answer","text":"Your data stays in your own accounts. We never ask you to send passwords in chat or email."}},{"@type":"Question","name":"What does the AI actually do?","acceptedAnswer":{"@type":"Answer","text":"It handles routine work, like drafting a first reply. A person reads every message and reviews everything we build before you see it."}}]}]}</script>
+<link rel="preload" href="/fonts/inter-display-700.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/ui/sonai.css">
 </head>
 <body class="on-dark">
 <!--sl:header--><header class="sl-hdr" id="sl-hdr"><div class="sl-in">
@@ -363,231 +305,495 @@
 </div></header><!--/sl:header-->
 <main id="top">
 
-<!-- HERO -->
-<section class="hx sl-dark" data-aurora data-bg="globe">
-  <div class="wrap hx-in">
-    <a class="sl-ann sl-in-up" style="--dl:.05s" href="/trucking-dispatch-software.html"><b>New</b><span>14-day free trial<span class="hide-xs"> of our dispatch portal</span></span> <span class="ar">&rarr;</span></a>
-    <h1 data-split>Build. Source. Automate. <span class="sl-grad">Scale.</span></h1>
-    <p class="hx-lede sl-in-up" style="--dl:.55s">Sonai Logix builds the software, logistics tools and automation that growing businesses run on, and helps them source and sell products. One partner, from the first idea to a system your team uses every day.</p>
-    <div class="hx-cta sl-in-up" style="--dl:.7s"><a class="sl-btn" href="/book.html">Book a free 15-minute call <span class="ar">&rarr;</span></a><a class="sl-btn glass" href="/services.html">Explore services</a></div>
-    <ul class="hx-trust sl-in-up" style="--dl:.82s"><li>Fixed price in writing</li><li>You own the code and data</li></ul>
-  </div>
-  <div class="wrap"><div class="stage sl-in-up" style="--dl:.95s">
-    
-    <div class="app" data-tilt="20" aria-label="Example of a Sonai Logix operations dashboard" role="img">
-      <div class="app-bar"><span class="dots"><i></i><i></i><i></i></span><span class="app-url"><img src="/logo/sonai-logix-mark-color.svg" alt="" width="14" height="14">Operations portal</span><span class="app-live">Sample data</span></div>
-      <div class="app-body">
-        <aside class="app-side"><b class="on">Overview</b><b>Loads</b><b>Drivers</b><b>Shifts</b><b>Orders</b><b>Sourcing</b><b>Reports</b></aside>
-        <div class="app-main">
-          <div class="kpis"><div><small>Active loads</small><b data-count="24">24</b><em class="up">+3 today</em></div><div><small>On-time</small><b data-count="97" data-suffix="%">97%</b><em class="up">+2.1%</em></div><div><small>Open quotes</small><b data-count="7">7</b><em>2 due</em></div><div class="hide-s"><small>Revenue (wk)</small><b data-count="48250" data-prefix="$">$48,250</b><em class="up">+12%</em></div></div>
-          <div class="mid"><div class="mpanel"><div class="ch-h"><span>Live tracking</span><span class="ch-k"><i class="lvd"></i>3 trucks moving</span></div><div class="mp"><svg viewBox="150 150 330 130" aria-hidden="true"><image href="/ui/map-glakes.svg" width="600" height="380"/><path d="M334.3 184.7 L330 196 L322 208 L316.6 217.7" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M334.3 184.7 L330 196 L322 208 L316.6 217.7" fill="none" stroke="#18B27A" stroke-width="3" stroke-linecap="round"/><g transform="translate(326 202)"><circle r="6" fill="#18B27A" stroke="#fff" stroke-width="2"/></g><path d="M169.1 206.5 L171.6 214.3 L179.2 220.1 L195.4 219.1 L218.8 216.2 L228.9 216.2 L263.9 214.3 L296.4 216.2 L316.6 217.7 L343.3 228.7 L368.5 231.1 L383.3 224.9 L401.0 216.2 L415.4 207.0 L424.5 204.1 L441.4 194.4" fill="none" stroke="#fff" stroke-width="5.95" stroke-linejoin="round" stroke-linecap="round"/><path d="M169.1 206.5 L171.6 214.3 L179.2 220.1 L195.4 219.1 L218.8 216.2 L228.9 216.2 L263.9 214.3 L296.4 216.2 L316.6 217.7 L343.3 228.7 L368.5 231.1 L383.3 224.9 L401.0 216.2 L415.4 207.0 L424.5 204.1 L441.4 194.4" fill="none" stroke="#7FAEFF" stroke-width="2.55" stroke-dasharray="0.09 5.1" stroke-linecap="round"/><path class="rdone" d="M169.1 206.5 L171.6 214.3 L179.2 220.1 L195.4 219.1 L218.8 216.2 L228.9 216.2 L263.9 214.3 L296.4 216.2 L316.6 217.7 L338 226.5" fill="none" stroke="#0F6BFF" stroke-width="2.98" stroke-linejoin="round" stroke-linecap="round"/><circle cx="169.1" cy="206.5" r="4.25" fill="#0B1F44" stroke="#fff" stroke-width="1.7"/><circle cx="316.6" cy="217.7" r="3.4" fill="#fff" stroke="#0F6BFF" stroke-width="1.7"/><g transform="translate(441.4 194.4) scale(0.85)"><path d="M0 0c-5-6-8-9.5-8-13a8 8 0 0 1 16 0c0 3.5-3 7-8 13z" fill="#0B1F44"/><circle cy="-13" r="3" fill="#fff"/></g><g transform="translate(338 226.5) scale(0.85)"><circle class="pls" r="14" fill="#0F6BFF" opacity=".18"/><circle r="8.5" fill="#0F6BFF" stroke="#fff" stroke-width="2.5"/><path d="M-3.2 2.8 0-4l3.2 6.8L0 1z" fill="#fff"/></g><g class="tg" transform="translate(338 226.5)"><rect x="-31" y="11" width="62" height="16" rx="8" fill="#0B1F44"/><text x="0" y="22" text-anchor="middle">#2048 &middot; 61 mph</text></g><g class="tg" transform="translate(326 202)"><rect x="-74" y="-8" width="64" height="16" rx="8" fill="#fff" stroke="#DCE4EF"/><text class="dk" x="-42" y="3" text-anchor="middle">#2049 &middot; 12 min</text></g><g transform="translate(222 307)"></g></svg></div></div><div class="chart"><div class="ch-h"><span>Loads delivered</span><span class="ch-k"><i></i>This week</span></div>
-            <svg viewBox="0 0 600 140" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F6BFF" stop-opacity=".35"/><stop offset="1" stop-color="#0F6BFF" stop-opacity="0"/></linearGradient></defs>
-            <path class="area" d="M0 110 C40 100 70 70 110 78 S180 40 220 52 S300 90 340 64 S420 20 460 34 S540 50 600 18 L600 140 L0 140Z" fill="url(#cg)"/>
-            <path class="line" d="M0 110 C40 100 70 70 110 78 S180 40 220 52 S300 90 340 64 S420 20 460 34 S540 50 600 18" fill="none" stroke="#0F6BFF" stroke-width="3" stroke-linecap="round"/></svg></div></div>
-          <div class="tbl" id="livetbl">
-            <div class="tr"><span>#2048</span><span>Chicago, IL &rarr; Erie, PA</span><span class="chipx cb">In transit</span></div>
-            <div class="tr"><span>#2047</span><span>Store 3 shift close-out</span><span class="chipx cg">Done</span></div>
-            <div class="tr"><span>#2046</span><span>Supplier quote: 400 units</span><span class="chipx ca">Waiting</span></div>
-            <div class="tr hide-s"><span>#2045</span><span>New web order synced</span><span class="chipx cg">Done</span></div>
-          </div>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kick">Freight software · Built in Erie, PA</span>
+      <h1>Run your freight desk from <em>one screen.</em></h1>
+      <p class="lead">A dispatch board, live tracking and a driver app, built for small carriers and brokers. Fixed price, a working demo in 1–2 weeks, and you own the code.</p>
+      <div class="cta-row">
+        <a class="sl-btn" href="/book.html">Book a free 15-minute call <span class="ar">&rarr;</span></a>
+        <a class="btn-ghost" href="#dispatch">See it working</a>
+      </div>
+      <div class="trust"><span>In daily use by a freight team since May 2026</span><span>14-day free trial</span></div>
+    </div>
+    <div class="stage" role="group" aria-label="Sample screens: dispatch board, delivery alert and driver app">
+      <div class="win board">
+        <div class="win-bar"><i></i><i></i><i></i><b>Clearway · Dispatch board</b><span class="sp"><span class="live"></span><span class="clk" id="clockHero">Live</span></span></div>
+        <div class="board-scroll">
+        <table class="tbl" id="heroBoard">
+          <thead><tr><th>Load</th><th>Lane</th><th class="hide-s">ETA</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="ln">LD-8841</td><td class="mut">Chicago → Erie</td><td class="mut hide-s">21:40</td><td><span class="st s-tr">In transit</span></td></tr>
+            <tr><td class="ln">LD-8842</td><td class="mut">Buffalo → Cleveland</td><td class="mut hide-s">Docked</td><td><span class="st s-dk">At dock</span></td></tr>
+            <tr><td class="ln">LD-8843</td><td class="mut">Erie → Toledo</td><td class="mut hide-s">14:20</td><td><span class="st s-ld">Loading</span></td></tr>
+            <tr><td class="ln">LD-8839</td><td class="mut">Erie → Pittsburgh</td><td class="mut hide-s">Delivered</td><td><span class="st s-ok">POD signed</span></td></tr>
+            <tr><td class="ln">LD-8844</td><td class="mut">Toledo → Erie</td><td class="mut hide-s">16:05</td><td><span class="st s-tr">In transit</span></td></tr>
+          </tbody>
+        </table>
         </div>
       </div>
-    </div>
-    <div class="fl fl1"><span class="dot g"><svg class="si" aria-hidden="true"><use href="/ui/icons.svg#check"/></svg></span><span><b>Load #2047 delivered</b><small>Proof of delivery uploaded</small></span></div>
-    <div class="fl fl2"><span class="dot b"><svg class="si" aria-hidden="true"><use href="/ui/icons.svg#bolt"/></svg></span><span><b>Reply drafted in 12s</b><small>Missed call &rarr; text sent</small></span></div>
-  </div></div>
-  <div class="sl-fade"></div>
-</section>
-
-<div class="wrap proof">
-  <div class="proof-in" data-rv>
-    <div><b><span class="live"></span>Live</b><span>Dispatch portal in daily use by a freight team since May 2026</span></div>
-    <div><b><span class="live"></span>Live</b><span>Gas station shift portal running for a multi-location operator</span></div>
-    <div><b>1&ndash;2 wks</b><span>Typical time to a working demo you can click</span></div>
-    <div><b>14 days</b><span>Free trial of our dispatch portal</span></div>
-  </div>
-</div>
-
-<!-- PILLARS (bento) -->
-<section class="sec" id="what">
-  <div class="wrap">
-    <div class="head" data-rv><h2>Five services that work together.</h2><p class="sub">Start with the one that hurts most today. Everything we build connects, so you can add the next piece when you are ready.</p></div>
-    <div class="bento">
-      <a class="bx b-tech" href="/services.html#technology" data-spot data-rv>
-        <div class="bx-t"><span class="ic"><svg class="si" aria-hidden="true"><use href="/ui/icons.svg#code"/></svg></span><h3>Technology</h3><p class="ln">Build. Integrate. Ship.</p><p>Custom portals, mobile apps, dashboards and websites built around how you work.</p></div>
-        <div class="bx-v ship"><p class="ship-h">What we have shipped</p><ul><li><span class="sd g"></span>Dispatch portal<em>Live</em></li><li><span class="sd g"></span>Gas station shift portal<em>Live</em></li><li><span class="sd b"></span>Team app<em>In testing</em></li></ul></div>
-      </a>
-      <a class="bx" href="/services.html#sourcing" data-spot data-rv>
-        <div class="bx-t"><span class="ic"><svg class="si" aria-hidden="true"><use href="/ui/icons.svg#box"/></svg></span><h3>Sourcing <em class="tag">By request</em></h3><p class="ln">Find. Vet. Procure.</p><p>Tell us the product you need and we will tell you if we can help find it.</p></div>
-        <div class="bx-v sq" aria-hidden="true"><div class="sq-h"><b>Request #S-112</b><span>Steel water bottles &middot; 1,200 units</span></div><ul><li><span class="sq-n">Supplier A<small>Shenzhen</small></span><span class="chipx cg">Verified</span><em>25 days</em></li><li><span class="sq-n">Supplier B<small>Ningbo</small></span><span class="chipx cb">Sample sent</span><em>30 days</em></li><li><span class="sq-n">Supplier C<small>Kochi</small></span><span class="chipx ca">Reviewing</span><em>&ndash;</em></li></ul></div>
-      </a>
-      <a class="bx b-log" href="/services.html#logistics" data-spot data-rv>
-        <div class="bx-t"><span class="ic"><svg class="si" aria-hidden="true"><use href="/ui/icons.svg#truck"/></svg></span><h3>Logistics</h3><p class="ln">Move. Track. Deliver.</p><p>Dispatch portals, driver apps, load tracking and the numbers behind every mile.</p><span class="trial">14-day free trial</span></div>
-        <div class="bx-v lmap" aria-hidden="true"><svg viewBox="142 128 334 206" preserveAspectRatio="xMidYMid slice"><image href="/ui/map-glakes.svg" width="600" height="380"/><path d="M169.1 206.5 L171.6 214.3 L179.2 220.1 L195.4 219.1 L218.8 216.2 L228.9 216.2 L263.9 214.3 L296.4 216.2 L316.6 217.7 L343.3 228.7 L368.5 231.1 L383.3 224.9 L401.0 216.2 L415.4 207.0 L424.5 204.1 L441.4 194.4" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M169.1 206.5 L171.6 214.3 L179.2 220.1 L195.4 219.1 L218.8 216.2 L228.9 216.2 L263.9 214.3 L296.4 216.2 L316.6 217.7 L343.3 228.7 L368.5 231.1 L383.3 224.9 L401.0 216.2 L415.4 207.0 L424.5 204.1 L441.4 194.4" fill="none" stroke="#7FAEFF" stroke-width="3" stroke-dasharray="0.1 6" stroke-linecap="round"/><path class="rdone" d="M169.1 206.5 L171.6 214.3 L179.2 220.1 L195.4 219.1 L218.8 216.2 L228.9 216.2 L263.9 214.3 L296.4 216.2 L316.6 217.7 L338 226.5" fill="none" stroke="#0F6BFF" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="169.1" cy="206.5" r="5" fill="#0B1F44" stroke="#fff" stroke-width="2"/><circle cx="316.6" cy="217.7" r="4" fill="#fff" stroke="#0F6BFF" stroke-width="2"/><g transform="translate(441.4 194.4) scale(1)"><path d="M0 0c-5-6-8-9.5-8-13a8 8 0 0 1 16 0c0 3.5-3 7-8 13z" fill="#0B1F44"/><circle cy="-13" r="3" fill="#fff"/></g><g transform="translate(338 226.5) scale(1)"><circle class="pls" r="14" fill="#0F6BFF" opacity=".18"/><circle r="8.5" fill="#0F6BFF" stroke="#fff" stroke-width="2.5"/><path d="M-3.2 2.8 0-4l3.2 6.8L0 1z" fill="#fff"/></g></svg><div class="lm-top"><span class="lm-id">Load #2048</span><span class="chipx cb"><i class="lvd"></i>In transit</span></div><div class="lm-card"><div class="lm-r"><b>Chicago, IL</b><span class="lm-ar">&rarr;</span><b>Erie, PA</b></div><div class="lm-bar"><i></i></div><div class="lm-m"><span>270 of 450 mi</span><span>ETA 4:40 PM</span></div></div></div>
-      </a>
-      <a class="bx" href="/services.html#commerce" data-spot data-rv>
-        <div class="bx-t"><span class="ic"><svg class="si" aria-hidden="true"><use href="/ui/icons.svg#bag"/></svg></span><h3>Commerce</h3><p class="ln">Count. Stock. Grow.</p><p>Shift close-outs, stock, invoices and daily sales dashboards for stores and gas stations.</p></div>
-        <div class="bx-v oq" aria-hidden="true"><div class="oq-h"><span>Orders today</span><b>18</b><svg viewBox="0 0 70 22"><path d="M0 18 L10 15 L20 16 L30 10 L40 12 L50 6 L60 8 L70 2" fill="none" stroke="#0F6BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><ul><li><span class="oq-t t1"></span><span>#1043<small>Web store &middot; 2 items</small></span><span class="chipx cb">Paid</span></li><li><span class="oq-t t2"></span><span>#1042<small>Marketplace &middot; 1 item</small></span><span class="chipx ca">Packing</span></li><li><span class="oq-t t3"></span><span>#1041<small>Phone order &middot; 4 items</small></span><span class="chipx cg">Shipped</span></li></ul></div>
-      </a>
-      <a class="bx b-auto" href="/services.html#automation" data-spot data-rv>
-        <div class="bx-t"><span class="ic"><svg class="si" aria-hidden="true"><use href="/ui/icons.svg#flow"/></svg></span><h3>Automation</h3><p class="ln">Streamline. Connect. Scale.</p><p>AI agents that answer, follow up, report and find new customers for you.</p></div>
-        <div class="bx-v th" aria-hidden="true"><div class="th-ev"><span class="th-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span><b>Missed call</b><small>(814) 555-0142 &middot; 2:14 PM</small></span></div><div class="th-ai"><small>Draft reply &middot; ready in 12s</small>Hi, sorry we missed your call. Are you looking for a quote on the Thursday pickup? I can send one today.</div><div class="th-act"><span class="th-b">Edit</span><span class="th-b pri">Approve and send</span></div><div class="th-ok"><span class="dot-ok"></span>Text sent to customer &middot; 2:15 PM</div></div>
-      </a>
-      <a class="bx b-cta" href="/book.html" data-rv>
-        <h3>Not sure which piece comes first?</h3><p>Tell us what is slowing you down. We will point to the fix that pays off first, even if it is not something we build.</p><span class="sl-btn light">Talk it through <span class="ar">&rarr;</span></span>
-      </a>
+      <div class="toast" aria-hidden="true"><span class="ic">✓</span><span><b>LD-8839 delivered</b>Customer emailed the signed POD</span></div>
+      <div class="phone" aria-hidden="true"><div class="screen"><div class="notch"></div>
+        <div class="lbl">Load LD-8841</div><div class="dest">Erie, PA</div><div class="sub">Dock 7 · ETA 21:40</div>
+        <div class="prog"><i></i></div>
+        <div class="doc"><span>Rate con</span><span class="ok">Signed</span></div>
+        <div class="doc"><span>BOL photo</span><span class="ok">Uploaded</span></div>
+        <div class="doc"><span>POD</span><span class="wait">Waiting</span></div>
+      </div></div>
     </div>
   </div>
 </section>
 
-<!-- MESS TO ONE SCREEN -->
-<section class="sec dark">
-  <div class="wrap">
-    <div class="head" data-rv><h2>From five tools and a group chat to one clear screen.</h2><p class="sub">Most businesses we meet run on texts, spreadsheets and memory. We replace the mess with one simple system your whole team can use.</p></div>
-    <div class="fixg" id="fixg">
-      <ul class="mess">
-        <li><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></i>Group texts with drivers and staff</li>
-        <li><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></i>Spreadsheets nobody trusts</li>
-        <li><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></i>Paper forms and shift sheets</li>
-        <li><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i>Missed calls and slow replies</li>
-        <li><i><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg></i>Endless email threads</li>
+<!-- ============ 01 DISPATCH ============ -->
+<section class="sec dark" id="dispatch">
+  <div class="wrap row2">
+    <div data-rv>
+      <span class="num">01 · Dispatch</span> <span class="badge">Live</span>
+      <h2 class="big">Quote to proof of delivery, on one board.</h2>
+      <p class="lead">Clearway is the dispatch board a freight team uses every day. Every truck, load and driver in one place, so nobody plays phone-tag to find out where things stand.</p>
+      <ul class="ticks">
+        <li>Every load, truck and driver on one screen</li>
+        <li>Statuses move from quote to signed POD as the work happens</li>
+        <li>Rate cons, BOL photos and PODs stay with the load</li>
       </ul>
-      <div>
-        <div class="dash">
-          <div class="dash-top"><img src="/logo/sonai-logix-mark-color.svg" alt="" width="22" height="22">Operations today<span class="tag">Example</span></div>
-          <div class="tiles"><div class="tile"><small>Active loads</small><b data-count="24">24</b></div><div class="tile ok"><small>Delivered</small><b data-count="18">18</b></div><div class="tile"><small>Open quotes</small><b data-count="7">7</b></div></div>
-          <div class="rowx"><span>#2048</span><span>Chicago, IL &rarr; Erie, PA</span><span class="bar"><i style="--p:.82"></i></span><span class="chipx cb">In transit</span></div>
-          <div class="rowx"><span>#2047</span><span>Store 3 shift close-out</span><span class="bar"><i style="--p:1"></i></span><span class="chipx cg">Done</span></div>
-          <div class="rowx"><span>#2046</span><span>Supplier quote: 400 units</span><span class="bar"><i style="--p:.45"></i></span><span class="chipx ca">Waiting</span></div>
-          <div class="rowx"><span>#2045</span><span>New web order synced</span><span class="bar"><i style="--p:1"></i></span><span class="chipx cg">Done</span></div>
+      <div class="links">
+        <a class="lnk" href="/trucking-dispatch-software.html">Start the 14-day free trial &rarr;</a>
+        <a class="lnk" href="/dispatch-portal-case-study.html">Read the case study &rarr;</a>
+      </div>
+    </div>
+    <div data-rv>
+      <div class="win">
+        <div class="win-bar"><i></i><i></i><i></i><b>Board · Today</b><span class="sp clk" id="boardClock">ET</span></div>
+        <div class="pipe"><div class="on">Quote</div><div class="on">Booked</div><div class="on">Dispatched</div><div class="on">In transit</div><div>POD</div></div>
+        <div class="board-scroll">
+        <table class="tbl" id="board">
+          <thead><tr><th>Load</th><th>Lane</th><th class="hide-s">Pickup</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="ln">LD-8841</td><td class="mut">Chicago → Erie</td><td class="mut hide-s">06:30</td><td><span class="st s-tr">In transit</span></td></tr>
+            <tr><td class="ln">LD-8842</td><td class="mut">Buffalo → Cleveland</td><td class="mut hide-s">08:00</td><td><span class="st s-dk">At dock</span></td></tr>
+            <tr><td class="ln">LD-8843</td><td class="mut">Erie → Toledo</td><td class="mut hide-s">10:15</td><td><span class="st s-ld">Loading</span></td></tr>
+            <tr><td class="ln">LD-8845</td><td class="mut">Erie → Columbus</td><td class="mut hide-s">13:00</td><td><span class="st s-ds">Dispatched</span></td></tr>
+            <tr><td class="ln">LD-8839</td><td class="mut">Erie → Pittsburgh</td><td class="mut hide-s">Yesterday</td><td><span class="st s-ok">POD signed</span></td></tr>
+            <tr><td class="ln">LD-8844</td><td class="mut">Toledo → Erie</td><td class="mut hide-s">07:45</td><td><span class="st s-tr">In transit</span></td></tr>
+          </tbody>
+        </table>
         </div>
-        <p class="fixcap">An example dashboard. Every system we build is shaped around your own work.</p>
+      </div>
+      <p class="note">Sample loads and drivers. Real boards show your own data.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 TRACKING ============ -->
+<section class="sec dark" id="tracking" style="background:linear-gradient(180deg,var(--night),#081430)">
+  <div class="wrap row2 flip">
+    <div data-rv>
+      <span class="num">02 · Live tracking</span> <span class="badge">Live since May 2026</span>
+      <h2 class="big">Customers stop calling to ask where it is.</h2>
+      <p class="lead">Every load on one live map. Customers can see it for themselves, and alerts go out when a truck reaches a stop, so your team isn’t answering “where is it?” all day.</p>
+      <ul class="ticks">
+        <li>Live position and ETA for every load</li>
+        <li>Arrival alerts sent without anyone picking up the phone</li>
+        <li>One link the customer can check any time</li>
+      </ul>
+    </div>
+    <div data-rv>
+      <div class="win mapwin">
+        <div class="win-bar"><i></i><i></i><i></i><b>Tracking · LD-2048</b><span class="sp"><span class="live"></span>Live</span></div>
+        <svg id="routeSvg" role="img" aria-labelledby="mapT" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet" >
+<title id="mapT">Map of the I-90 corridor from Chicago through Toledo and Cleveland to Erie, Pennsylvania, with a sample load in transit</title>
+          <defs>
+            <radialGradient id="landGlow" cx="52%" cy="58%" r="75%">
+              <stop offset="0%" stop-color="#0F2148"/><stop offset="55%" stop-color="#0A1834"/><stop offset="100%" stop-color="#081430"/>
+            </radialGradient>
+            <linearGradient id="water" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1B3F7E"/><stop offset="55%" stop-color="#14326A"/><stop offset="100%" stop-color="#0E2752"/>
+            </linearGradient>
+            <radialGradient id="cityGlow"><stop offset="0%" stop-color="#ffb000" stop-opacity=".55"/><stop offset="100%" stop-color="#ffb000" stop-opacity="0"/></radialGradient>
+            <radialGradient id="truckGlow"><stop offset="0%" stop-color="#ffb000" stop-opacity=".8"/><stop offset="100%" stop-color="#ffb000" stop-opacity="0"/></radialGradient>
+            <filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+            <filter id="routeGlow" x="-20%" y="-60%" width="140%" height="220%">
+              <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <pattern id="grain" width="26" height="26" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="5" r="1" fill="#6F86B3" opacity=".14"/><circle cx="17" cy="18" r=".8" fill="#6F86B3" opacity=".1"/>
+            </pattern>
+          </defs>
+
+          <rect width="1000" height="620" fill="url(#landGlow)"/>
+          <rect width="1000" height="620" fill="url(#grain)"/>
+          <!-- graticule -->
+          <g stroke="#6F86B3" stroke-opacity=".09">
+            <path d="M125 0V620M250 0V620M375 0V620M500 0V620M625 0V620M750 0V620M875 0V620"/>
+            <path d="M0 103H1000M0 207H1000M0 310H1000M0 414H1000M0 517H1000"/>
+          </g>
+          <g fill="#6F86B3" opacity=".55" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" letter-spacing="2">
+            <text x="16" y="26">45°N</text><text x="16" y="612">39°N</text>
+            <text x="906" y="26">79°W</text><text x="16" y="330" transform="rotate(-90 16 330)"></text>
+          </g>
+          <!-- terrain contours -->
+          <g fill="none" stroke="#6F86B3" stroke-opacity=".13">
+            <path d="M-20 470 C180 420 320 500 520 460 C720 420 860 480 1020 440"/>
+            <path d="M-20 520 C200 470 360 550 560 510 C760 470 880 530 1020 495"/>
+            <path d="M-20 420 C160 375 300 450 500 412 C700 375 850 430 1020 392"/>
+            <path d="M60 180 C140 150 180 210 150 300 C130 360 160 430 120 500"/>
+            <path d="M880 380 C920 440 900 520 940 600"/>
+          </g>
+          <!-- state lines -->
+          <g fill="none" stroke="#EAF1FC" stroke-opacity=".16" stroke-dasharray="3 7">
+            <path d="M168 120 L176 330 L300 338 L306 560"/>
+            <path d="M306 360 L470 368 L478 560"/>
+            <path d="M478 400 L700 398 L706 560"/>
+            <path d="M760 360 L762 560"/>
+            <path d="M306 338 L330 250 L360 180"/>
+          </g>
+          <g fill="#EAF1FC" opacity=".4" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" letter-spacing="4">
+            <text x="86" y="452">ILLINOIS</text><text x="352" y="452">INDIANA</text>
+            <text x="576" y="470">OHIO</text><text x="800" y="470">PENNSYLVANIA</text>
+            <text x="852" y="392">NEW YORK</text><text x="392" y="300">MICHIGAN</text>
+            <text x="58" y="250">WISCONSIN</text>
+          </g>
+
+          <!-- the lakes -->
+          <g fill="url(#water)" stroke="#5C9BFF" stroke-opacity=".65" stroke-width="1.6" stroke-linejoin="round">
+            <!-- Superior: jagged north shore, pointed east end -->
+            <path d="M46 98 L74 74 L112 60 L148 68 L184 46 L224 54 L262 36 L306 44 L342 60 L384 62 L420 82 L456 98 L434 112 L396 106 L362 120 L318 110 L276 122 L232 110 L190 120 L146 108 L104 116 L68 108 Z"/>
+            <!-- Michigan: long and narrow, Green Bay inlet -->
+            <path d="M248 124 L264 106 L286 112 L298 134 L290 160 L302 192 L296 234 L290 278 L282 318 L268 346 L250 352 L236 334 L230 298 L228 256 L232 212 L238 168 Z"/>
+            <path d="M298 130 L324 144 L320 172 L300 162 L292 146 Z"/>
+            <!-- Huron: Georgian Bay shoulder, Saginaw bite -->
+            <path d="M488 106 L524 84 L564 80 L598 94 L626 84 L650 106 L630 126 L646 152 L628 188 L604 222 L572 244 L538 246 L512 224 L498 198 L514 182 L492 164 L474 140 Z"/>
+            <ellipse cx="588" cy="298" rx="22" ry="16" transform="rotate(-24 588 298)"/>
+            <!-- Erie: long thin crescent -->
+            <path d="M540 364 L566 338 L608 322 L654 312 L708 304 L762 300 L814 298 L864 290 L902 276 L920 288 L898 306 L848 318 L792 324 L736 330 L680 338 L624 350 L578 364 L552 376 Z"/>
+            <!-- Ontario -->
+            <path d="M826 222 L856 200 L898 194 L940 198 L976 210 L990 228 L962 246 L920 254 L876 252 L844 240 Z"/>
+          </g>
+          <!-- islands -->
+          <g fill="#0A1834" opacity=".9">
+            <ellipse cx="210" cy="86" rx="16" ry="5" transform="rotate(-14 210 86)"/>
+            <ellipse cx="282" cy="196" rx="7" ry="12"/>
+            <ellipse cx="560" cy="150" rx="12" ry="6" transform="rotate(20 560 150)"/>
+            <ellipse cx="640" cy="330" rx="10" ry="4"/>
+          </g>
+          <g fill="none" stroke="#5C9BFF" stroke-opacity=".16" stroke-width="7" filter="url(#soft)">
+            <path d="M248 124 L264 106 L286 112 L298 134 L290 160 L302 192 L296 234 L290 278 L282 318 L268 346 L250 352 L236 334 L230 298 L228 256 L232 212 L238 168 Z"/>
+            <path d="M540 364 L566 338 L608 322 L654 312 L708 304 L762 300 L814 298 L864 290 L902 276 L920 288 L898 306 L848 318 L792 324 L736 330 L680 338 L624 350 L578 364 L552 376 Z"/>
+          </g>
+          <g fill="#CFE0FF" opacity=".8" font-family="Inter,system-ui,sans-serif" font-weight="500" font-size="17">
+            <text x="268" y="92">Lake Superior</text>
+            <text x="252" y="262" transform="rotate(-84 252 262)" font-size="15">Lake Michigan</text>
+            <text x="528" y="172">Lake Huron</text>
+            <text x="664" y="337" transform="rotate(-6 664 337)" font-size="15">Lake Erie</text>
+            <text x="868" y="230" font-size="15">Lake Ontario</text>
+          </g>
+
+          <!-- other interstates, faint -->
+          <g fill="none" stroke="#EAF1FC" stroke-opacity=".22" stroke-width="2">
+            <path d="M228 352 C214 300 206 252 204 208"/>
+            <path d="M228 352 C300 400 356 446 392 492"/>
+            <path d="M592 318 C576 356 560 420 556 486 C552 520 546 544 540 566"/>
+            <path d="M700 364 C690 404 678 442 668 478 C650 518 592 548 540 566"/>
+            <path d="M812 346 C806 386 802 420 798 452"/>
+            <path d="M812 346 C850 330 880 318 905 308 C940 300 972 296 1000 296"/>
+            <path d="M548 384 C500 392 420 396 340 392"/>
+          </g>
+          <g fill="#0A1834" stroke="#EAF1FC" stroke-opacity=".55" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="11" text-anchor="middle">
+            <g><rect x="176" y="262" width="34" height="17" rx="4"/><text x="193" y="275" fill="#EAF1FC" stroke="none">I-94</text></g>
+            <g><rect x="300" y="428" width="34" height="17" rx="4"/><text x="317" y="441" fill="#EAF1FC" stroke="none">I-65</text></g>
+            <g><rect x="548" y="428" width="34" height="17" rx="4"/><text x="565" y="441" fill="#EAF1FC" stroke="none">I-75</text></g>
+            <g><rect x="664" y="416" width="34" height="17" rx="4"/><text x="681" y="429" fill="#EAF1FC" stroke="none">I-71</text></g>
+            <g><rect x="816" y="398" width="34" height="17" rx="4"/><text x="833" y="411" fill="#EAF1FC" stroke="none">I-79</text></g>
+          </g>
+
+          <!-- city glow + lights (dots added by script) -->
+          <g opacity=".55">
+            <circle cx="228" cy="352" r="58" fill="url(#cityGlow)"/>
+            <circle cx="592" cy="318" r="52" fill="url(#cityGlow)" opacity=".8"/>
+            <circle cx="700" cy="364" r="48" fill="url(#cityGlow)" opacity=".8"/>
+            <circle cx="812" cy="346" r="42" fill="url(#cityGlow)"/>
+            <circle cx="548" cy="384" r="38" fill="url(#cityGlow)" opacity=".7"/>
+            <circle cx="392" cy="492" r="44" fill="url(#cityGlow)" opacity=".55"/>
+            <circle cx="668" cy="478" r="44" fill="url(#cityGlow)" opacity=".55"/>
+            <circle cx="798" cy="452" r="46" fill="url(#cityGlow)" opacity=".6"/>
+          </g>
+          <g id="cityLights" fill="#FFD27A"></g>
+
+          <!-- I-90 route -->
+          <path id="routeBase" d="M228 352 C300 368 420 380 548 384 C620 382 662 371 700 364 C748 355 784 350 812 346" fill="none" stroke="#ffb000" stroke-opacity=".28" stroke-width="9" stroke-linecap="round" filter="url(#soft)"/>
+          <path id="routePath" d="M228 352 C300 368 420 380 548 384 C620 382 662 371 700 364 C748 355 784 350 812 346" fill="none" stroke="#ffb000" stroke-width="4" stroke-linecap="round" filter="url(#routeGlow)"/>
+          <path class="route-flow" d="M228 352 C300 368 420 380 548 384 C620 382 662 371 700 364 C748 355 784 350 812 346" fill="none" stroke="#fff7e0" stroke-width="2" stroke-dasharray="3 23" stroke-linecap="round"/>
+          <g><rect x="408" y="344" width="40" height="19" rx="4" fill="#ffb000"/><text x="428" y="358" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12" font-weight="600" fill="#2A1A00">I-90</text></g>
+
+          <!-- cities -->
+          <g font-family="ui-monospace,Menlo,Consolas,monospace" fill="#EAF1FC">
+            <g font-size="14" opacity=".85">
+              <circle cx="204" cy="208" r="3.5" fill="#EAF1FC"/><text x="150" y="202">MILWAUKEE</text>
+              <circle cx="330" cy="254" r="3.5" fill="#EAF1FC"/><text x="322" y="240">GRAND RAPIDS</text>
+              <circle cx="592" cy="318" r="4" fill="#EAF1FC"/><text x="606" y="312">DETROIT</text>
+              <circle cx="905" cy="308" r="4" fill="#EAF1FC"/><text x="886" y="336">BUFFALO</text>
+              <circle cx="798" cy="452" r="4" fill="#EAF1FC"/><text x="744" y="482">PITTSBURGH</text>
+              <circle cx="668" cy="478" r="4" fill="#EAF1FC"/><text x="626" y="508">COLUMBUS</text>
+              <circle cx="392" cy="492" r="4" fill="#EAF1FC"/><text x="330" y="522">INDIANAPOLIS</text>
+              <circle cx="322" cy="372" r="3" fill="#EAF1FC"/><text x="300" y="398" font-size="12">SOUTH BEND</text>
+            </g>
+            <g font-size="18" font-weight="600" letter-spacing="1">
+              <circle cx="228" cy="352" r="7" fill="#ffb000" stroke="#2A1A00" stroke-width="2"/>
+              <text x="228" y="330" text-anchor="middle">CHICAGO</text>
+              <circle cx="548" cy="384" r="6" fill="#ffb000" stroke="#2A1A00" stroke-width="2"/>
+              <text x="548" y="416" text-anchor="middle">TOLEDO</text>
+              <circle cx="700" cy="364" r="6" fill="#ffb000" stroke="#2A1A00" stroke-width="2"/>
+              <text x="700" y="396" text-anchor="middle">CLEVELAND</text>
+              <circle cx="812" cy="346" r="8" fill="#5C9BFF" stroke="#081430" stroke-width="2"/>
+              <circle cx="812" cy="346" r="16" fill="none" stroke="#5C9BFF" stroke-opacity=".6"/>
+              <text x="812" y="322" text-anchor="middle" fill="#CFE0FF">ERIE, PA</text>
+            </g>
+          </g>
+
+          <!-- the truck, driven by script -->
+          <g id="truckMarker">
+            <circle r="34" fill="url(#truckGlow)"/>
+            <g id="truckBody">
+              <rect x="-30" y="-11" width="38" height="19" rx="3" fill="#EAF1FC" stroke="#2A1A00" stroke-width="1.6"/>
+              <path d="M8 -6 L20 -6 L29 3 L29 8 L8 8 Z" fill="#ffb000" stroke="#2A1A00" stroke-width="1.6"/>
+              <circle cx="-18" cy="10" r="4.5" fill="#0A1834" stroke="#EAF1FC" stroke-width="1.6"/>
+              <circle cx="18" cy="10" r="4.5" fill="#0A1834" stroke="#EAF1FC" stroke-width="1.6"/>
+            </g>
+            <g transform="translate(0,-34)">
+              <rect x="-42" y="-13" width="84" height="22" rx="11" fill="#081430" stroke="#ffb000"/>
+              <text y="3" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" font-weight="600" letter-spacing="1" fill="#ffb000">LD-2048</text>
+            </g>
+          </g>
+
+          <!-- compass + scale + title -->
+          <g font-family="ui-monospace,Menlo,Consolas,monospace" fill="#CFE0FF">
+            <text x="24" y="52" font-size="15" letter-spacing="3" fill="#EAF1FC">I-90 CORRIDOR</text>
+            <text x="24" y="74" font-size="12" letter-spacing="2" opacity=".75">CHICAGO → ERIE · 439 MI</text>
+            <g transform="translate(952,64)">
+              <circle r="24" fill="none" stroke="#6F86B3" stroke-opacity=".6"/>
+              <path d="M0 -20 L6 6 L0 0 L-6 6 Z" fill="#ffb000"/>
+              <text y="-30" text-anchor="middle" font-size="14" fill="#EAF1FC">N</text>
+            </g>
+            <g transform="translate(24,576)" font-size="11" letter-spacing="1">
+              <rect width="72" height="5" fill="#EAF1FC"/><rect x="72" width="72" height="5" fill="none" stroke="#EAF1FC"/>
+              <text y="22">0</text><text x="60" y="22">100 MI</text><text x="128" y="22">200</text>
+            </g>
+          </g>
+        </svg>
+        <div class="hud" aria-hidden="true"><span><b id="hudMiles">439</b> mi to Erie</span><span>ETA <b id="hudEta">--:--</b></span><span><b id="hudSpeed">61</b> mph</span></div>
+      </div>
+      <p class="note">Sample load LD-2048 · Chicago → Toledo → Cleveland → Erie on I-90, 439 miles.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 DRIVER APP ============ -->
+<section class="sec dark" id="driver" style="background:#081430">
+  <div class="wrap row2">
+    <div data-rv>
+      <span class="num">03 · Driver app</span> <span class="badge pilot">In pilot</span>
+      <h2 class="big">Three taps, gloves on.</h2>
+      <p class="lead">Built for glare, gloves and one thumb. The driver sees the load, the route and the paperwork, and the office sees it the moment it’s done. Go ahead, deliver this one.</p>
+      <div class="steps3">
+        <div><b>1</b><span>Open the load</span></div>
+        <div><b>2</b><span>Snap the paperwork</span></div>
+        <div><b>3</b><span>Confirm delivery</span></div>
+      </div>
+    </div>
+    <div class="phone-wrap" data-rv>
+      <div class="phone" id="phone"><div class="screen">
+        <div class="notch"></div>
+        <div class="stamp" aria-hidden="true">DELIVERED</div>
+        <div class="lbl">Driver app · Load LD-8841</div>
+        <div class="dest">Erie, PA</div>
+        <div class="sub">Dock 7 · 214 mi remaining · ETA 21:40</div>
+        <div class="prog"><i id="progBar"></i></div>
+        <div class="doc"><span>Rate con</span><span class="ok">Signed ✓</span></div>
+        <div class="doc"><span>BOL photo</span><span class="ok">Uploaded ✓</span></div>
+        <div class="doc"><span>POD</span><span class="wait" id="podState" aria-live="polite">Waiting</span></div>
+        <button class="pod" id="podBtn" type="button">Confirm delivery</button>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04–06 ALSO BUILD ============ -->
+<section class="sec light" id="also">
+  <div class="wrap">
+    <div data-rv>
+      <span class="kick">Beyond the freight desk</span>
+      <h2 class="big">The same team builds for stores, front desks and the web.</h2>
+      <p class="lead" style="color:var(--muted)">Freight comes first. The same fixed price, the same 1–2 week demo and the same rule apply here too: you own what we build.</p>
+    </div>
+    <div class="cards">
+      <article class="card" id="websites" data-rv>
+        <div class="viz" aria-hidden="true"><div class="mini-site"><div class="bar"><i></i><i></i><i></i></div><div class="hd">Built <em>differently.</em></div><div class="ln"></div><div class="ln s"></div><span class="bt">Get a quote</span></div></div>
+        <div class="body"><div class="top"><span class="num">04 · Websites</span><span class="badge open">Taking projects</span></div>
+        <h3>Websites that get you calls</h3><p>Clear, fast sites with one strong idea a visitor remembers tomorrow, and a clear way to reach you.</p></div>
+      </article>
+      <article class="card" id="stores" data-rv>
+        <div class="viz" aria-hidden="true"><div class="mini-panel"><div class="r h"><span>Station 04 · Tonight</span><span>Open</span></div><div class="r"><span>Night shift</span><span class="g">Covered</span></div><div class="r"><span>Fuel dip · Tank 2</span><span>01:12</span></div><div class="r"><span>Cash-up variance</span><span class="g">$0.00</span></div><div class="r"><span>Delivery 05:30</span><span class="a">En route</span></div></div></div>
+        <div class="body"><div class="top"><span class="num">05 · Gas stations</span><span class="badge">Live</span></div>
+        <h3>Shift close-outs without paper</h3><p>Running for a multi-location operator: shifts, stock, cash-up and incidents in one portal. Six paper forms, gone.</p></div>
+      </article>
+      <article class="card" id="receptionist" data-rv>
+        <div class="viz" aria-hidden="true"><div class="bubbles"><p class="in">Need a truck Erie → Buffalo tomorrow, 7 a.m.</p><p class="out">Got it. I’ve logged your request and a dispatcher will confirm the truck and rate in the morning.</p><span class="sys">Waiting for a person to confirm</span></div></div>
+        <div class="body"><div class="top"><span class="num">06 · AI receptionist</span><span class="badge open">Available</span></div>
+        <h3>After-hours calls, taken down and logged</h3><p>The AI takes the request and logs it. A person on your team confirms it. AI drafts, people decide.</p></div>
+      </article>
+    </div>
+    <div class="more" data-rv>
+      <div>
+        <h3>Find your industry</h3>
+        <div class="links">
+          <a class="lnk" href="/trucking-dispatch-software.html">Trucking &amp; freight &rarr;</a>
+          <a class="lnk" href="/gas-station-shift-reporting.html">Gas stations &amp; stores &rarr;</a>
+          <a class="lnk" href="/restaurant-cafe-automation.html">Restaurants &amp; cafés &rarr;</a>
+          <a class="lnk" href="/dental-clinic-front-desk-automation.html">Dental &amp; clinic offices &rarr;</a>
+          <a class="lnk" href="/property-management-automation.html">Property managers &rarr;</a>
+          <a class="lnk" href="/trades.html">Trades &amp; contractors &rarr;</a>
+          <a class="lnk" href="/small-business-workflow-automation.html">Any small business &rarr;</a>
+        </div>
+      </div>
+      <div>
+        <h3>Sourcing, by request</h3>
+        <p>Need a product made or found? Tell us what it is and we’ll say honestly whether we can help. Nothing is ordered or paid for without your written approval.</p>
+        <div class="links"><a class="lnk" href="/services.html#sourcing">How sourcing works &rarr;</a><a class="lnk" href="/services.html">All services &rarr;</a></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- WORK -->
-<section class="sec" id="work">
+<!-- ============ PROOF ============ -->
+<section class="proof" id="proof">
   <div class="wrap">
-    <div class="head" data-rv><h2>Built for real businesses, running today.</h2><p class="sub">Different industries, same idea: replace the mess with one simple tool.</p></div>
-    <div class="wgrid">
-      <article class="case" data-rv>
-        <figure><img src="/img/concept-dispatch.webp" alt="Concept design of a dispatch dashboard with loads list and route map" loading="lazy" width="1280" height="720"><figcaption>Illustration</figcaption></figure>
-        <div class="tx"><p class="st"><span class="live"></span>Logistics · Live since May 2026</p><h3>Know where every load is.</h3><p>Loads were tracked in spreadsheets and texts. Now a dispatch portal with text alerts, driver location and delivery paperwork, plus a driver app and a daily reports dashboard.</p><a class="more" href="/dispatch-portal-case-study.html">Read the case study <span>&rarr;</span></a></div>
-      </article>
-      <article class="case" data-rv>
-        <figure><img src="/img/concept-fuelhub.webp" alt="Concept design of a store dashboard with sales, fuel and cash" loading="lazy" width="1280" height="720"><figcaption>Illustration</figcaption></figure>
-        <div class="tx"><p class="st"><span class="live"></span>Stores · Live</p><h3>Close the shift without paper.</h3><p>A multi-location station operator did close-outs on six paper forms. One portal now handles close-outs, cash and lottery counts, and owner reports.</p><a class="more" href="/gas-station-shift-reporting.html">See the stores work <span>&rarr;</span></a></div>
-      </article>
-      <article class="case" data-rv>
-        <figure><img src="/img/concept-crewhub.webp" alt="Concept design of a staff mobile app with schedule and expense scanning" loading="lazy" width="1280" height="853"><figcaption>Illustration</figcaption></figure>
-        <div class="tx"><p class="st"><span class="bld"></span>Teams · In testing</p><h3>Put the whole team in one app.</h3><p>About 100 people with no single place for announcements, time off and receipts. One app for all of it, with receipts scanned by AI and checked by a person.</p><a class="more" href="/work.html#pulse">See the team app <span>&rarr;</span></a></div>
-      </article>
+    <span class="kick" style="color:#D6E4FF!important">Shipped, not pitched</span>
+    <div class="stats" style="margin-top:28px" data-rv>
+      <div><b>3</b><span>Freight systems: dispatch board, live tracking and a driver app</span></div>
+      <div><b>2026</b><span>Dispatch portal in daily use by a freight team since May</span></div>
+      <div><b>1–2<small>wks</small></b><span>Typical time to a working demo you can click</span></div>
+      <div><b>14<small>days</small></b><span>Free trial of the dispatch portal</span></div>
     </div>
+    <!-- PLACEHOLDER: one real client quote. Use their real name, role and company only with their written OK. Delete this block if you don't have one yet. -->
+    <figure class="quote" data-rv>
+      <span class="ph">Placeholder · client quote</span>
+      <blockquote>“One real sentence from a real client goes here: what changed for them after the system went live.”</blockquote>
+      <figcaption><cite>Name, role · Company (with their written OK)</cite></figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- INDUSTRIES -->
-<section class="sec" style="padding-top:0" id="industries">
-  <div class="wrap"><div class="head c" data-rv><h2>Made for businesses that run on the floor, not at a desk.</h2></div></div>
-  <div class="mq" data-rv><div class="mq-t">
-    <a href="/trucking-dispatch-software.html"><i class="ib"><svg class="si" aria-hidden="true"><use href="/ui/icons.svg#truck"/></svg></i>Trucking and freight</a><a href="/gas-station-shift-reporting.html"><i class="ib"><svg class="si" aria-hidden="true"><use href="/ui/icons.svg#fuel"/></svg></i>Gas stations and stores</a><a href="/restaurant-cafe-automation.html"><i class="ib"><svg class="si" aria-hidden="true"><use href="/ui/icons.svg#dining"/></svg></i>Restaurants and cafes</a><a href="/dental-clinic-front-desk-automation.html"><i class="ib"><svg class="si" aria-hidden="true"><use href="/ui/icons.svg#tooth"/></svg></i>Dental and clinic offices</a><a href="/property-management-automation.html"><i class="ib"><svg class="si" aria-hidden="true"><use href="/ui/icons.svg#building"/></svg></i>Property managers</a><a href="/trades.html"><i class="ib"><svg class="si" aria-hidden="true"><use href="/ui/icons.svg#wrench"/></svg></i>Trades and contractors</a><a href="/small-business-workflow-automation.html"><i class="ib"><svg class="si" aria-hidden="true"><use href="/ui/icons.svg#briefcase"/></svg></i>Any small business</a>
-    <a href="/trucking-dispatch-software.html" aria-hidden="true" tabindex="-1"><i class="ib"><svg class="si" aria-hidden="true"><use href="/ui/icons.svg#truck"/></svg></i>Trucking and freight</a><a href="/gas-station-shift-reporting.html" aria-hidden="true" tabindex="-1"><i class="ib"><svg class="si" aria-hidden="true"><use href="/ui/icons.svg#fuel"/></svg></i>Gas stations and stores</a><a href="/restaurant-cafe-automation.html" aria-hidden="true" tabindex="-1"><i class="ib"><svg class="si" aria-hidden="true"><use href="/ui/icons.svg#dining"/></svg></i>Restaurants and cafes</a><a href="/dental-clinic-front-desk-automation.html" aria-hidden="true" tabindex="-1"><i class="ib"><svg class="si" aria-hidden="true"><use href="/ui/icons.svg#tooth"/></svg></i>Dental and clinic offices</a><a href="/property-management-automation.html" aria-hidden="true" tabindex="-1"><i class="ib"><svg class="si" aria-hidden="true"><use href="/ui/icons.svg#building"/></svg></i>Property managers</a><a href="/trades.html" aria-hidden="true" tabindex="-1"><i class="ib"><svg class="si" aria-hidden="true"><use href="/ui/icons.svg#wrench"/></svg></i>Trades and contractors</a><a href="/small-business-workflow-automation.html" aria-hidden="true" tabindex="-1"><i class="ib"><svg class="si" aria-hidden="true"><use href="/ui/icons.svg#briefcase"/></svg></i>Any small business</a>
-  </div></div>
-</section>
-
-<!-- HOW -->
-<section class="sec" id="how" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+<!-- ============ CALCULATOR ============ -->
+<section class="sec light" id="calc">
   <div class="wrap">
-    <div class="head" data-rv><h2>Problem on Monday. Working demo in about two weeks.</h2></div>
-    <ol class="steps" id="steps">
-      <li><b>1</b><small>Day 1</small><h3>Tell us the problem</h3><p>A free 15-minute call. One or two sentences is enough to start.</p></li>
-      <li><b>2</b><small>Within days</small><h3>Get a clear plan</h3><p>A written scope and a fixed price before any work starts.</p></li>
-      <li><b>3</b><small>1&ndash;2 weeks</small><h3>Click a working demo</h3><p>You see something real, not slides, and tell us what to change.</p></li>
-      <li><b>4</b><small>After launch</small><h3>Use it and grow</h3><p>We fix what is off and add the next piece when you are ready.</p></li>
-    </ol>
-    <p class="ainote" data-rv><span>ABOUT AI</span>We use AI tools to build faster. A person designs, tests and takes responsibility for everything we deliver.</p>
-  </div>
-</section>
-
-<!-- CALCULATOR -->
-<section class="sec" id="calc">
-  <div class="wrap">
+    <div data-rv>
+      <span class="kick">The cost of doing it by hand</span>
+      <h2 class="big">What is manual work costing you?</h2>
+    </div>
     <div class="calc" data-rv>
-      <div class="calc-in">
-        <h2>What is manual work costing you?</h2><p>Move the sliders to match your team. A rough estimate, just to make the problem visible.</p>
-        <div class="sl"><label for="c-ppl">People who do this work <span class="out" id="o-ppl">3</span></label><input id="c-ppl" type="range" min="1" max="20" value="3"></div>
-        <div class="sl"><label for="c-hrs">Hours each, per week, on spreadsheets, texts and paperwork <span class="out" id="o-hrs">5</span></label><input id="c-hrs" type="range" min="1" max="20" value="5"></div>
-        <div class="sl"><label for="c-rate">What an hour of their time costs you <span class="out" id="o-rate">$25</span></label><input id="c-rate" type="range" min="15" max="80" value="25"></div>
+      <div class="calc-in" id="calcForm">
+        <div class="ctl"><label for="cPeople">People doing the work</label><span class="field"><input type="range" id="cPeopleR" min="1" max="30" step="1" value="3" aria-label="People doing the work, slider"><input type="number" id="cPeople" name="cPeople" min="0" max="500" step="1" value="3" inputmode="numeric"></span></div>
+        <div class="ctl"><label for="cHours">Hours each per week</label><span class="field"><input type="range" id="cHoursR" min="1" max="40" step="1" value="5" aria-label="Hours each per week, slider"><input type="number" id="cHours" name="cHours" min="0" max="80" step="0.5" value="5" inputmode="decimal"></span></div>
+        <div class="ctl"><label for="cRate">Hourly cost ($)</label><span class="field"><input type="range" id="cRateR" min="10" max="100" step="1" value="25" aria-label="Hourly cost in dollars, slider"><input type="number" id="cRate" name="cRate" min="0" max="500" step="1" value="25" inputmode="decimal"></span></div>
       </div>
       <div class="calc-out" aria-live="polite">
-        <small>Roughly, per year</small><strong id="co-cost">$19,500</strong><p class="hrs"><span id="co-hrs">780</span> hours of manual work</p>
-        <p class="half">If a simple tool cut that in half, you would get back about <b id="co-half-h">390 hours</b> and <b id="co-half-c">$9,750</b> a year.</p>
-        <a class="sl-btn light" href="#contact" id="calc-cta">Send us this estimate <span class="ar">&rarr;</span></a>
-        <p class="fine">An estimate, not a promise. Your real numbers will differ.</p>
+        <div class="lbl">Manual work a year</div>
+        <div class="big" id="cYear">$19,500</div>
+        <p><b id="cHrs">780</b> hours spent on work a tool could handle.</p>
+        <div class="half"><p>If a tool cut that in half: about <b id="cHalfH">390</b> hours and <b id="cHalf">$9,750</b> back each year.</p>
+        <p class="fine">An estimate, not a promise. Real numbers will differ.</p></div>
+        <a class="sl-btn light" href="#contact" id="cSend">Send us this estimate <span class="ar">&rarr;</span></a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ABOUT -->
-<section class="sec" id="about" style="padding-top:20px">
-  <div class="wrap ab">
-    <div class="ab-ph" data-rv><img src="/img/sony.webp" alt="Sony Simon, founder of Sonai Logix" width="640" height="640" loading="lazy"><span class="badge2"><img src="/logo/sonai-logix-mark-color.svg" alt="" width="28" height="28"><span><b>Sony Simon</b><br><small>Founder</small></span></span></div>
-    <div class="ab-tx" data-rv>
-      
-      <h2>Hi, I'm Sony. I build the tools I wish every business had.</h2>
-      <p>I work in logistics technology at a freight company, where I build and run the tools the dispatch team uses every day: a dispatch portal, a driver app and daily reports.</p>
-      <p>I hold an MBA in business analytics, so I care about the numbers behind the software, not just the screens. Sonai Logix brings that same approach to technology, logistics, sourcing, commerce and automation.</p>
-      <p>When you reach out, you talk to the person who builds it.</p>
-      <a class="sl-btn ghost" href="/about.html" style="margin-top:8px">More about us <span class="ar">&rarr;</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- TOOLS -->
-<section class="sec" style="padding-top:20px">
+<!-- ============ PROCESS ============ -->
+<section class="sec dark" id="process">
   <div class="wrap">
-    <div class="head" data-rv><h2>Useful today, no signup needed.</h2></div>
-    <div class="tgrid">
-      <a class="tc" href="/what-to-automate-first.html" data-rv><b>What should you automate first?</b><span>A one-minute quiz with a short list of what to fix first.</span><em>Quiz</em></a>
-      <a class="tc" href="/missed-call-cost-calculator.html" data-rv><b>What do missed calls cost?</b><span>See the yearly cost of calls nobody answers.</span><em>Calculator</em></a>
-      <a class="tc" href="/load-profit-calculator.html" data-rv><b>Load profit calculator</b><span>Profit per load and per mile, plus a free load tracker.</span><em>Trucking</em></a>
-      <a class="tc" href="/tools.html" data-rv><b>All free tools</b><span>Calculators, generators and checklists for small businesses.</span><em>19 tools</em></a>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="sec" id="faq" style="padding-top:20px">
-  <div class="wrap faq">
-    <div class="head" data-rv><h2>Things people usually ask.</h2><p class="sub">Something else? <a href="/ask.html" style="color:var(--blue)">Ask the assistant</a> or write to us.</p></div>
     <div data-rv>
-      <details><summary>How much does it cost?</summary><p>We quote a fixed price after we talk, before any work starts.</p></details>
-      <details><summary>How long does it take?</summary><p>You usually see a working demo in one to two weeks.</p></details>
-      <details><summary>Do I own what you build?</summary><p>You own your data and the finished work, including the code we write for you. Hosting, domain and other accounts are opened in your name, so you are never locked in. Third-party tools stay under their own licenses. The details go in a short written agreement before work starts.</p></details>
-      <details><summary>How does sourcing work?</summary><p>Sourcing is open by request while we build it out. Tell us what you need, how many and by when, and we will tell you honestly if we can help. Nothing is ordered or paid for without your written OK.</p></details>
-      <details><summary>What happens after launch?</summary><p>Software needs bug fixes and updates over time. Support after launch is optional and agreed in writing before work starts, so you know what is covered and what it costs.</p></details>
-      <details><summary>Is my data safe?</summary><p>Your data stays in your own accounts. We never ask you to send passwords in chat or email.</p></details>
-      <details><summary>What does the AI actually do?</summary><p>It handles routine work, like drafting a first reply. A person reads every message and reviews everything we build before you see it.</p></details>
+      <span class="kick">How it works</span>
+      <h2 class="big">Problem on Monday. Demo in two weeks.</h2>
+    </div>
+    <div class="proc" data-rv>
+      <div><span class="when">Day 1</span><h3>Tell us the problem</h3><p>A free 15-minute call. One or two sentences is enough to start, and you talk to the person who builds it.</p></div>
+      <div><span class="when">Within days</span><h3>Get a clear plan</h3><p>A written scope and a fixed price before any work starts. No surprises, no hourly meter running.</p></div>
+      <div><span class="when">1–2 weeks</span><h3>Click a working demo</h3><p>Something real, not slides, and you tell us what to change. We use AI tools to build faster; a person designs, tests and takes responsibility.</p></div>
+      <div><span class="when">After launch</span><h3>Use it and grow</h3><p>You own the code and data, with accounts in your name. We fix what’s off and add the next piece when you’re ready.</p></div>
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
+<!-- ============ FOUNDER ============ -->
+<section class="sec light" id="founder">
+  <div class="wrap founder">
+    <div class="portrait" data-rv><img src="/img/sony.webp" alt="Sony Simon, founder of Sonai Logix" width="640" height="640" loading="lazy" decoding="async"></div>
+    <div data-rv>
+      <span class="kick">The person who builds it</span>
+      <blockquote>“Hi, I’m Sony. I build the tools I wish every business had.”</blockquote>
+      <p>I build logistics software at a freight company: a dispatch portal, a driver app and daily reports. I also hold an MBA in business analytics, so I care about the numbers behind the software, not just the screens.</p>
+      <p>When you reach out, you talk to me. No sales team, no hand-offs.</p>
+      <div class="sig">Sony Simon<span>Founder, Sonai Logix · Erie, Pennsylvania</span></div>
+      <div class="links"><a class="lnk" href="/about.html">More about us &rarr;</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FREE TOOLS ============ -->
+<section class="sec dark" id="tools" style="background:#081430">
+  <div class="wrap">
+    <div data-rv>
+      <span class="kick">Free tools · no sign-up</span>
+      <h2 class="big">Try the numbers before you call.</h2>
+    </div>
+    <div class="tools" data-rv>
+      <a class="tool" href="/load-profit-calculator.html"><span class="k">Trucking · calculator</span><span class="n">Load profit calculator</span><span class="go">Open &rarr;</span></a>
+      <a class="tool" href="/missed-call-cost-calculator.html"><span class="k">Calculator</span><span class="n">What do missed calls cost?</span><span class="go">Open &rarr;</span></a>
+      <a class="tool" href="/what-to-automate-first.html"><span class="k">Quiz</span><span class="n">What should you automate first?</span><span class="go">Open &rarr;</span></a>
+      <a class="tool" href="/automation-roi-calculator.html"><span class="k">Calculator</span><span class="n">Automation ROI</span><span class="go">Open &rarr;</span></a>
+      <a class="tool" href="/audit.html"><span class="k">Check</span><span class="n">Website check</span><span class="go">Open &rarr;</span></a>
+      <a class="tool all" href="/tools.html"><span class="k">Library</span><span class="n">All 19 free tools</span><span class="go">Browse &rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec light" id="faq">
+  <div class="wrap">
+    <div data-rv>
+      <span class="kick">Before you call</span>
+      <h2 class="big">Straight answers.</h2>
+    </div>
+    <div class="faq">
+      <details><summary>How much does it cost?</summary><p>A fixed price, quoted after a short conversation and before any work starts. No hourly meter running.</p></details>
+      <details><summary>How long does it take?</summary><p>A working demo you can click usually takes one to two weeks.</p></details>
+      <details><summary>Do I own what you build?</summary><p>Yes. You own your data and the finished work, including the code written for you, and the accounts are in your name. Third-party tools keep their own licenses. A short written agreement sets out the details.</p></details>
+      <details><summary>How does sourcing work?</summary><p>It’s open by request. Tell us the product and we’ll say whether we can help. Nothing is ordered or paid for without your written approval.</p></details>
+      <details><summary>What happens after launch?</summary><p>Support is optional, and anything ongoing is agreed in writing in advance.</p></details>
+      <details><summary>Is my data safe?</summary><p>Your data stays in your own accounts. We never ask for passwords by chat or email.</p></details>
+      <details><summary>What does the AI actually do?</summary><p>It handles routine work, like drafting a first reply or logging an after-hours request. A person reviews every message and everything we deliver.</p></details>
+    </div>
+    <p class="faq-more">Something else on your mind? <a href="/ask.html">Ask a question &rarr;</a></p>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
 <section class="sec contact" id="contact">
-  <div class="wrap ct">
-    <div class="ct-l" data-rv>
-      <h2>What is slowing your business down?</h2>
-      <p>Tell us in a sentence or two. We reply by email, usually within a day.</p>
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Free 15-minute call, no pressure</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Fixed price in writing before work starts</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>You own the data and the finished work</li>
+  <div class="wrap row2">
+    <div data-rv>
+      <span class="kick">Start here</span>
+      <h2 class="big">What is slowing your business down?</h2>
+      <ul class="promise">
+        <li>Free 15-minute call, no pressure</li>
+        <li>Fixed price in writing before work starts</li>
+        <li>You own the data and the finished work</li>
       </ul>
       <a class="sl-btn light" href="/book.html">Book a free call <span class="ar">&rarr;</span></a>
-      <p style="margin-top:18px;font-size:15px">Or email <a href="mailto:sonysimon.business@gmail.com">sonysimon.business@gmail.com</a></p>
+      <!-- PLACEHOLDER: set a real starting price, or delete this line -->
+      <p class="price"><span class="ph">Placeholder · price</span> Projects from $_____ · fixed price, agreed before work starts</p>
+      <p class="mail">Or email <a href="mailto:sonysimon.business@gmail.com">sonysimon.business@gmail.com</a></p>
     </div>
     <form class="form" id="form" novalidate data-rv>
       <p class="lbl">Tap what sounds like you:</p>
@@ -598,8 +804,8 @@
         <button type="button" data-t="Sourcing a product" aria-pressed="false">Sourcing a product</button>
         <button type="button" data-t="Something else" aria-pressed="false">Something else</button>
       </div>
-      <div class="two"><label>Your name<input name="name" type="text" autocomplete="name" required></label><label>Your email<input name="email" type="email" autocomplete="email" required></label></div>
-      <label>Tell us in a sentence or two<textarea name="goal" required></textarea></label>
+      <div class="two"><label>Your name<input id="fName" name="name" type="text" autocomplete="name" required></label><label>Your email<input id="fEmail" name="email" type="email" autocomplete="email" required></label></div>
+      <label>Tell us in a sentence or two<textarea id="fMsg" name="goal" required></textarea></label>
       <label class="hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
       <div class="f-act"><button class="sl-btn" type="submit">Send <span class="ar">&rarr;</span></button><p id="status" role="status"></p></div>
       <p class="fine2">We only use your email to reply to you. No newsletters, no sharing. <a href="/privacy.html">Privacy</a></p>
@@ -608,6 +814,7 @@
 </section>
 
 </main>
+
 <!--sl:footer--><footer class="sl-ftr"><div class="sl-fin"><div class="sl-fgrid">
 <div><img src="/logo/sonai-logix-horizontal-reverse.svg" alt="Sonai Logix" width="170" height="34"><p class="sl-tag">Build. Source. Automate. Scale.</p>
 <p>Software, logistics tools, sourcing and automation for small and growing businesses.</p>
@@ -618,42 +825,83 @@
 </div><div class="sl-fbot"><span>&copy; 2026 Sonai Logix. All rights reserved.</span><span><a href="/privacy.html">Privacy</a> &middot; <a href="/sitemap.xml">Sitemap</a></span></div></div></footer><!--/sl:footer-->
 <script>
 (function(){
+"use strict";
+var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
-/* one-off reveals for the animated blocks */
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.3});['#fixg','#steps'].forEach(function(s){var el=$(s);el&&io.observe(el)})}else{['#fixg','#steps'].forEach(function(s){$(s).classList.add('in')})}
-/* contact chips */
-var form=$('#form'),ta=form.querySelector('textarea[name=goal]'),last='';
-var S={'Spreadsheets and texts':'We run things from spreadsheets and texts, and it is getting hard to keep track. ','Too much paperwork':'We still do a lot of paperwork by hand and I want it to be simpler. ','I need a website':'I need a clear website that gets customers to contact me. ','Sourcing a product':'I need help finding a supplier for a product. ','Something else':''};
-$$('.chips button').forEach(function(c){c.addEventListener('click',function(){var txt=S[c.getAttribute('data-t')];
- $$('.chips button').forEach(function(o){o.setAttribute('aria-pressed',o===c?'true':'false')});
- var v=ta.value;if(!v.trim()||v===last){ta.value=txt;last=txt}else if(txt&&v.indexOf(txt.trim())<0){ta.value=v.replace(/\s*$/,'')+' '+txt;last=''}
- ta.focus()})});
-/* contact form -> /api/inquiry */
-var t0=Date.now(),st=$('#status'),btn=form.querySelector('button[type=submit]');
-var say=function(m){st.textContent=m};
-var fail=function(){btn.disabled=false;say('That did not send. Please email sonysimon.business@gmail.com instead.')};
-form.addEventListener('submit',function(e){e.preventDefault();var f=new FormData(form),name=(f.get('name')||'').trim(),email=(f.get('email')||'').trim(),goal=(f.get('goal')||'').trim();
- if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!goal){say('Please add your name, a valid email and a sentence about the problem.');return}
- btn.disabled=true;say('Sending…');var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort()},12000);
- fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,email:email,goal:goal,page:document.title,website:f.get('website')||'',t:Date.now()-t0}),signal:ctl?ctl.signal:undefined})
- .then(function(r){clearTimeout(tm);return r.json().then(function(j){return r.ok&&j&&j.ok},function(){return false})})
- .then(function(ok){if(ok){say('Thanks, '+name.split(' ')[0]+'. We will reply by email soon.');form.reset();btn.disabled=false}else fail()})
- .catch(function(){clearTimeout(tm);fail()})});
-/* calculator */
-var P=$('#c-ppl'),H=$('#c-hrs'),R=$('#c-rate');
-var fmt=function(n){return '$'+Math.round(n).toLocaleString('en-US')},num=function(n){return Math.round(n).toLocaleString('en-US')};
-var calc=function(){var h=+P.value*+H.value*52,c=h*+R.value;
- [[P,'o-ppl',P.value],[H,'o-hrs',H.value],[R,'o-rate','$'+R.value]].forEach(function(x){$('#'+x[1]).textContent=x[2];x[0].style.setProperty('--p',((x[0].value-x[0].min)/(x[0].max-x[0].min)*100)+'%')});
- $('#co-cost').textContent=fmt(c);$('#co-hrs').textContent=num(h);$('#co-half-h').textContent=num(h/2)+' hours';$('#co-half-c').textContent=fmt(c/2)};
-[P,H,R].forEach(function(i){i.addEventListener('input',calc)});calc();
-$('#calc-cta').addEventListener('click',function(){if(!ta.value.trim())ta.value='My rough estimate: '+P.value+' people, '+H.value+' hours a week each, about '+$('#co-cost').textContent+' a year on manual work. ';});
+
+/* clocks */
+function fmt(){return new Intl.DateTimeFormat("en-US",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/New_York"}).format(new Date())+" ET";}
+function clocks(){var a=$("#boardClock"),b=$("#clockHero");if(a)a.textContent=fmt();if(b)b.textContent="Live · "+fmt();}
+clocks();setInterval(clocks,15000);
+
+/* boards: sample statuses move along, only with motion on */
+var ST=[["Loading","s-ld"],["Dispatched","s-ds"],["In transit","s-tr"],["At dock","s-dk"],["POD signed","s-ok"]];
+function tickBoard(sel){var tb=$(sel);if(!tb)return;var cells=tb.querySelectorAll(".st");
+  var c=cells[Math.floor(Math.random()*cells.length)],cur=-1;
+  ST.forEach(function(s,i){if(c.textContent===s[0])cur=i});
+  var n=ST[(cur+1)%ST.length];c.textContent=n[0];c.className="st "+n[1];}
+if(!reduced){setInterval(function(){tickBoard("#board")},2800);setInterval(function(){tickBoard("#heroBoard")},3600);}
+
+/* map: truck runs the I-90 path while the map is on screen */
+(function(){
+  var path=$("#routePath"),marker=$("#truckMarker"),body=$("#truckBody"),hm=$("#hudMiles"),he=$("#hudEta"),hs=$("#hudSpeed");
+  if(!path||!marker)return;
+  var lights=$("#cityLights"),seed=42;function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+  var metros=[[228,352,46,60],[592,318,38,44],[700,364,36,44],[812,346,30,36],[548,384,28,34],[392,492,34,36],[668,478,34,36],[798,452,34,38],[204,208,26,28],[905,308,26,30]];
+  var NS="http://www.w3.org/2000/svg";
+  metros.forEach(function(m){for(var i=0;i<m[3];i++){var a=rnd()*Math.PI*2,r=Math.pow(rnd(),.6)*m[2],c=document.createElementNS(NS,"circle");
+    c.setAttribute("cx",(m[0]+Math.cos(a)*r*1.35).toFixed(1));c.setAttribute("cy",(m[1]+Math.sin(a)*r*.72).toFixed(1));
+    c.setAttribute("r",(.7+rnd()*1.2).toFixed(2));c.setAttribute("opacity",(.15+rnd()*.45).toFixed(2));lights.appendChild(c);}});
+  var len=path.getTotalLength(),TRIP=30000,t0=performance.now(),visible=false;
+  function place(p,now){var pt=path.getPointAtLength(p*len),ah=path.getPointAtLength(Math.min(len,p*len+2));
+    marker.setAttribute("transform","translate("+pt.x.toFixed(1)+","+pt.y.toFixed(1)+")");
+    if(body)body.setAttribute("transform","rotate("+(Math.atan2(ah.y-pt.y,ah.x-pt.x)*180/Math.PI).toFixed(1)+")");
+    var mi=Math.max(0,Math.round(439*(1-p)));hm.textContent=mi;hs.textContent=58+Math.round(6*Math.sin(now/1400));
+    he.textContent=new Date(Date.now()+Math.round(mi/61*60)*60000).toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit",hour12:false});}
+  place(.55,0);
+  if(reduced||!("IntersectionObserver" in window))return;
+  var mapObs=new IntersectionObserver(function(es){visible=es[0].isIntersecting;},{threshold:0});
+  mapObs.observe(path.ownerSVGElement);
+  function tick(now){if(visible)place(((now-t0)%TRIP)/TRIP,now);requestAnimationFrame(tick);}
+  requestAnimationFrame(tick);
 })();
 
-/* live dashboard rows + automation flow */
-(function(){var rows=[["#2049","Detroit, MI &rarr; Toledo, OH","cb","In transit"],["#2050","Store 1 shift close-out","cg","Done"],["#2051","Supplier quote: 1,200 units","ca","Waiting"],["#2052","New web order synced","cg","Done"],["#2053","Driver check-in, 6:42 AM","cg","On time"],["#2054","Erie, PA &rarr; Columbus, OH","cb","In transit"]],k=0,tb=document.getElementById('livetbl');
-if(tb&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(function(){var r=rows[k++%rows.length],first=tb.querySelector('.tr'),n=document.createElement('div');n.className='tr flash';n.innerHTML='<span>'+r[0]+'</span><span>'+r[1]+'</span><span class="chipx '+r[2]+'">'+r[3]+'</span>';tb.insertBefore(n,first);var all=tb.querySelectorAll('.tr');var keep=matchMedia('(max-width:760px)').matches?3:4;if(all.length>keep)tb.removeChild(all[all.length-1]);},2600);
-var th=document.querySelector('.th');if(th&&'IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){th.classList.add('in');o.disconnect()}},{threshold:.4}).observe(th)}
-var bl=document.querySelector('.b-log');if(bl&&'IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){bl.classList.add('in');o.disconnect()}},{threshold:.4}).observe(bl)}})();
+/* driver app: confirm delivery */
+var phone=$("#phone"),pod=$("#podBtn");
+if(pod)pod.addEventListener("click",function(){if(phone.classList.contains("done"))return;phone.classList.add("done");
+  var s=$("#podState");s.textContent="Signed ✓";s.className="ok";$("#progBar").style.width="100%";pod.textContent="Delivered. Nice work.";});
+
+/* calculator: people x hours x rate x 52 weeks (same math as before) */
+var pairs=[["#cPeople","#cPeopleR"],["#cHours","#cHoursR"],["#cRate","#cRateR"]],calc={};
+var money=function(n){return "$"+Math.round(n).toLocaleString("en-US")};
+var val=function(s){var v=parseFloat($(s).value);return isFinite(v)&&v>0?v:0};
+function run(){calc.h=val("#cPeople")*val("#cHours")*52;calc.c=calc.h*val("#cRate");
+  $("#cYear").textContent=money(calc.c);$("#cHrs").textContent=Math.round(calc.h).toLocaleString("en-US");
+  $("#cHalfH").textContent=Math.round(calc.h/2).toLocaleString("en-US");$("#cHalf").textContent=money(calc.c/2);}
+pairs.forEach(function(p){var n=$(p[0]),r=$(p[1]);
+  n.addEventListener("input",function(){r.value=n.value;run()});r.addEventListener("input",function(){n.value=r.value;run()});});
+run();
+$("#cSend").addEventListener("click",function(){var m=$("#fMsg");
+  if(!m.value.trim())m.value="Our estimate: "+val("#cPeople")+" people × "+val("#cHours")+" hrs a week × $"+val("#cRate")+" an hour = about "+money(calc.c)+" a year of manual work. ";});
+
+/* contact form -> /api/inquiry (same handler and honeypot as the live site) */
+var form=$("#form"),ta=form.querySelector("textarea[name=goal]"),last="";
+var S={"Spreadsheets and texts":"We run things from spreadsheets and texts, and it is getting hard to keep track. ","Too much paperwork":"We still do a lot of paperwork by hand and I want it to be simpler. ","I need a website":"I need a clear website that gets customers to contact me. ","Sourcing a product":"I need help finding a supplier for a product. ","Something else":""};
+$$(".chips button").forEach(function(c){c.addEventListener("click",function(){var txt=S[c.getAttribute("data-t")];
+  $$(".chips button").forEach(function(o){o.setAttribute("aria-pressed",o===c?"true":"false")});
+  var v=ta.value;if(!v.trim()||v===last){ta.value=txt;last=txt}else if(txt&&v.indexOf(txt.trim())<0){ta.value=v.replace(/\s*$/,"")+" "+txt;last=""}
+  ta.focus();});});
+var t0=Date.now(),st=$("#status"),btn=form.querySelector("button[type=submit]");
+var say=function(m){st.textContent=m};
+var fail=function(){btn.disabled=false;say("That did not send. Please email sonysimon.business@gmail.com instead.")};
+form.addEventListener("submit",function(e){e.preventDefault();var f=new FormData(form),name=(f.get("name")||"").trim(),email=(f.get("email")||"").trim(),goal=(f.get("goal")||"").trim();
+  if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!goal){say("Please add your name, a valid email and a sentence about the problem.");return}
+  btn.disabled=true;say("Sending…");var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort()},12000);
+  fetch("/api/inquiry",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:name,email:email,goal:goal,page:document.title,website:f.get("website")||"",t:Date.now()-t0}),signal:ctl?ctl.signal:undefined})
+  .then(function(r){clearTimeout(tm);return r.json().then(function(j){return r.ok&&j&&j.ok},function(){return false})})
+  .then(function(ok){if(ok){say("Thanks, "+name.split(" ")[0]+". We will reply by email soon.");form.reset();btn.disabled=false}else fail()})
+  .catch(function(){clearTimeout(tm);fail()});});
+})();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/chat-widget.js" defer></script>
