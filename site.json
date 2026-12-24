@@ -6,7 +6,7 @@
     "Sonai"
   ],
   "slogan": "Build. Source. Automate. Scale.",
-  "description": "Sonai Logix is a US technology, logistics, sourcing and automation company for small and growing businesses. It builds and runs custom software (a trucking dispatch portal and driver app, gas station shift reporting portals, custom business portals and dashboards), connects and automates the tools a business already uses, and helps find and compare suppliers on request.",
+  "description": "Sonai Logix is a US technology, logistics, sourcing and automation company for small and growing businesses. It builds and runs custom software (a trucking dispatch portal and driver app, custom business portals and dashboards), connects and automates the tools a business already uses, and helps find and compare suppliers on request.",
   "email": "sonysimon.business@gmail.com",
   "logo": "/logo/app-icon-512.png",
   "image": "/og-image.jpg",
@@ -41,7 +41,7 @@
       "id": "logistics",
       "name": "Logistics: dispatch and freight software",
       "serviceType": "Logistics software",
-      "description": "Dispatch portals with live load status and text alerts, driver apps with location, check-ins and proof of delivery, daily load and on-time reports, and carrier and customer tracking pages. 14-day free trial of the dispatch portal."
+      "description": "Dispatch portals with live load status and text alerts, driver apps with location, check-ins and proof of delivery, daily load and on-time reports, and carrier and customer tracking pages. Book a short call and our team sets up your 14-day free dispatch trial."
     },
     {
       "id": "technology",
@@ -186,7 +186,7 @@
       "Free tools"
     ]
   },
-  "llmsSummary": "Sonai Logix is a US technology, logistics, sourcing and automation company for small and growing businesses, founded by Sony Simon. It builds and runs custom software such as a trucking dispatch portal and driver app and gas station shift reporting portals, builds custom business portals and connected websites, automates work between the tools a business already uses, and helps find suppliers on request.",
+  "llmsSummary": "Sonai Logix is a US technology, logistics, sourcing and automation company for small and growing businesses, founded by Sony Simon. It builds and runs custom software such as a trucking dispatch portal and driver app and develops Canopy, a gas station shift reporting demo with sample data. It builds custom business portals and connected websites, automates work between the tools a business already uses, and helps find suppliers on request.",
   "llmsFacts": [
     "Key facts:",
     "",
@@ -194,8 +194,8 @@
     "- Founder: Sony Simon, who works in logistics technology at a freight company and holds an MBA in business analytics. Clients talk directly to the person who builds the software.",
     "- Five services: Logistics (dispatch portal, driver app and load tracking), Technology (custom portals, apps, dashboards and connected websites), Sourcing (supplier search by request), Commerce (shift close-outs, stock and sales dashboards for stores) and Automation (workflows built into the tools a business already uses).",
     "- Who it serves: small trucking companies and owner-operators, gas stations and convenience stores, restaurants and cafes, dental and clinic front desks, small property managers, contractors and trades, and other small businesses in the United States.",
-    "- Proof: a custom dispatch portal and driver app in daily use at a freight company since May 2026, and a live shift reporting portal for a gas station operator.",
-    "- How it works: a free 15-minute call, then a fixed written price before any work starts; a clickable demo usually within one to two weeks. Clients own their data, accounts and the code written for them. The dispatch portal has a 14-day free trial.",
+    "- Proof: a custom dispatch portal and driver app in daily use at a freight company since May 2026. Canopy is an in-development gas station shift reporting demo with sample data.",
+    "- How it works: a free 15-minute call, then a fixed written price before any work starts; a clickable demo usually within one to two weeks. Clients own their data, accounts and the code written for them. Book a short call and our team sets up your 14-day free dispatch trial.",
     "- Contact: sonysimon.business@gmail.com or the booking page below."
   ],
   "llmsSections": {
