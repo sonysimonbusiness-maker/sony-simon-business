@@ -1,6 +1,6 @@
 # Sonai Logix
 
-> Sonai Logix is a US technology, logistics, sourcing and automation company for small and growing businesses, founded by Sony Simon. It builds and runs custom software such as a trucking dispatch portal and driver app and gas station shift reporting portals, builds custom business portals and connected websites, automates work between the tools a business already uses, and helps find suppliers on request.
+> Sonai Logix is a US technology, logistics, sourcing and automation company for small and growing businesses, founded by Sony Simon. It builds and runs custom software such as a trucking dispatch portal and driver app and develops Canopy, a gas station shift reporting demo with sample data. It builds custom business portals and connected websites, automates work between the tools a business already uses, and helps find suppliers on request.
 
 Key facts:
 
@@ -8,8 +8,8 @@ Key facts:
 - Founder: Sony Simon, who works in logistics technology at a freight company and holds an MBA in business analytics. Clients talk directly to the person who builds the software.
 - Five services: Logistics (dispatch portal, driver app and load tracking), Technology (custom portals, apps, dashboards and connected websites), Sourcing (supplier search by request), Commerce (shift close-outs, stock and sales dashboards for stores) and Automation (workflows built into the tools a business already uses).
 - Who it serves: small trucking companies and owner-operators, gas stations and convenience stores, restaurants and cafes, dental and clinic front desks, small property managers, contractors and trades, and other small businesses in the United States.
-- Proof: a custom dispatch portal and driver app in daily use at a freight company since May 2026, and a live shift reporting portal for a gas station operator.
-- How it works: a free 15-minute call, then a fixed written price before any work starts; a clickable demo usually within one to two weeks. Clients own their data, accounts and the code written for them. The dispatch portal has a 14-day free trial.
+- Proof: a custom dispatch portal and driver app in daily use at a freight company since May 2026. Canopy is an in-development gas station shift reporting demo with sample data.
+- How it works: a free 15-minute call, then a fixed written price before any work starts; a clickable demo usually within one to two weeks. Clients own their data, accounts and the code written for them. Book a short call and our team sets up your 14-day free dispatch trial.
 - Contact: sonysimon.business@gmail.com or the booking page below.
 
 ## Company
@@ -24,7 +24,7 @@ Key facts:
 ## Industries and solutions
 
 - [Dispatch Software for Small Trucking Companies](https://sonailogix.com/trucking-dispatch-software.html): Custom dispatch software for small trucking companies: one shared board for loads, drivers, text alerts, driver location and delivery paperwork.
-- [Shift Reporting Software for Gas Stations and C-Stores](https://sonailogix.com/gas-station-shift-reporting.html): Custom shift reporting for gas stations and convenience stores: shift close-out, cash and lottery counts, and reports for the owner, replacing paper forms.
+- [Shift Reporting Software for Gas Stations and C-Stores](https://sonailogix.com/gas-station-shift-reporting.html): A Canopy demo in development showing shift close-out, cash and lottery counts, and reports for gas stations and convenience stores using sample data.
 - [Simple Automation for Restaurants and Cafes](https://sonailogix.com/restaurant-cafe-automation.html): Simple automation for restaurants and cafes: missed-call text-back, catering inquiry forms, review requests and a weekly summary.
 - [Front Desk Automation for Dental and Clinic Offices](https://sonailogix.com/dental-clinic-front-desk-automation.html): Simple front desk automation for small dental and clinic offices: missed-call text-back, appointment reminders and review requests, without handling medical records.
 - [Workflow Automation for Small Property Managers](https://sonailogix.com/property-management-automation.html): Workflow automation for small property managers: tenant repair requests, rent reminders, move-in checklists and owner updates in one place.
