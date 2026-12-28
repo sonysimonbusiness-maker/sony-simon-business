@@ -101,6 +101,11 @@ test('starter kit downloads are separate from optional email signup', async () =
       links.map((link) => link.getAttribute('href')));
     assert.equal(downloads.length, 4);
     assert.ok(downloads.every((path) => path.startsWith('/templates/') && path.endsWith('.xlsx')));
+    for (const path of downloads) {
+      const file = await tab.request.get(base + path);
+      assert.equal(file.status(), 200, path);
+      assert.equal((await file.body()).subarray(0, 2).toString(), 'PK', `${path} is a real workbook`);
+    }
     assert.equal(await tab.locator('#kit-opt-in').isChecked(), false);
     await tab.locator('#kit-email').fill('example@example.test');
     await tab.getByRole('button', { name: 'Join the email list' }).click();
