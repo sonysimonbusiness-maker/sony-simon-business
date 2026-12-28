@@ -20,7 +20,7 @@ import html, json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CFG_PATH = ROOT / "site.json"
-CFG = json.loads(CFG_PATH.read_text())
+CFG = json.loads(CFG_PATH.read_text(encoding="utf-8"))
 
 # ---------- 1. domain swap ----------
 if "--domain" in sys.argv:
@@ -29,9 +29,9 @@ if "--domain" in sys.argv:
     if new != old:
         for p in list(ROOT.glob("*.html")) + list(ROOT.glob("api/*.js")) + [ROOT / "robots.txt", ROOT / "sitemap.xml", ROOT / "llms.txt"]:
             if p.exists():
-                p.write_text(p.read_text().replace(old, new))
+                p.write_text(p.read_text(encoding="utf-8").replace(old, new), encoding="utf-8", newline="\n")
         CFG["url"] = new
-        CFG_PATH.write_text(json.dumps(CFG, indent=2, ensure_ascii=False) + "\n")
+        CFG_PATH.write_text(json.dumps(CFG, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
         print(f"Domain: {old} -> {new}")
 
 BASE = CFG["url"].rstrip("/")
@@ -177,7 +177,7 @@ LD = re.compile(r'<script type="application/ld\+json"( id="sl-graph")?>(.*?)</sc
 
 pages = sorted(p for p in ROOT.glob("*.html"))
 for p in pages:
-    s = p.read_text()
+    s = p.read_text(encoding="utf-8")
     if p.name in SKIP:
         continue
 
@@ -193,7 +193,7 @@ for p in pages:
     block = ('<script type="application/ld+json" id="sl-graph">'
              + json.dumps(graph_for(p.name, s), ensure_ascii=False, separators=(",", ":")) + "</script>\n")
     s = s.replace("</head>", block + "</head>", 1)
-    p.write_text(s)
+    p.write_text(s, encoding="utf-8", newline="\n")
 
 # ---------- 3. sitemap ----------
 prio = {"index.html": "1.0", "services.html": "0.9", "about.html": "0.8", "work.html": "0.8",
@@ -208,7 +208,7 @@ for p in pages:
 rows.sort(key=lambda r: (r.find("<loc>" + BASE + "/<") < 0, r))
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                  + "\n".join(rows) + "\n</urlset>\n")
+                                  + "\n".join(rows) + "\n</urlset>\n", encoding="utf-8", newline="\n")
 
 # ---------- 4. robots.txt ----------
 bots = ["Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "GPTBot", "PerplexityBot",
@@ -219,10 +219,10 @@ robots = ["# Sonai Logix welcomes search engines and AI assistants.",
 for b in bots:
     robots += [f"User-agent: {b}", "Allow: /", "Disallow: /api/", ""]
 robots += ["User-agent: *", "Allow: /", "Disallow: /api/", "", f"Sitemap: {BASE}/sitemap.xml", ""]
-(ROOT / "robots.txt").write_text("\n".join(robots))
+(ROOT / "robots.txt").write_text("\n".join(robots), encoding="utf-8", newline="\n")
 
 # ---------- 5. llms.txt ----------
-info = {p.name: (short_title(p.read_text()), desc_of(p.read_text())) for p in pages if p.name not in SKIP}
+info = {p.name: (short_title(p.read_text(encoding="utf-8")), desc_of(p.read_text(encoding="utf-8"))) for p in pages if p.name not in SKIP}
 L = [f"# {CFG['name']}", "", f"> {CFG['llmsSummary']}", ""]
 L += CFG["llmsFacts"] + [""]
 listed = {n for ns in CFG["llmsSections"].values() for n in ns} | {"privacy.html"}
@@ -235,6 +235,6 @@ for i, (section, names) in enumerate(sections):
             L.append(f"- [{info[n][0]}]({page_url(n)}): {info[n][1]}")
     L.append("")
 L += ["## Optional", "", f"- [Privacy notice]({page_url('privacy.html')}): {info['privacy.html'][1]}", ""]
-(ROOT / "llms.txt").write_text("\n".join(L))
+(ROOT / "llms.txt").write_text("\n".join(L), encoding="utf-8", newline="\n")
 
 print(f"Updated {len(pages) - len(SKIP)} pages, sitemap.xml, robots.txt and llms.txt for {BASE}")
