@@ -1,0 +1,64 @@
+/* Home page opening: the 3D island. Words in index.html, behaviour in home-island.js, scene in scripts/island. */
+@font-face{font-family:Overpass;font-weight:800;font-display:swap;src:url(/fonts/overpass-800.woff2) format("woff2")}
+@font-face{font-family:Overpass;font-weight:900;font-display:swap;src:url(/fonts/overpass-900.woff2) format("woff2")}
+.on-isl .sl-hdr{position:fixed;left:0;right:0;margin:0}
+.on-isl .sl-hdr:not(.scrolled):not(.open){background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.isl{position:relative;height:min(100vh,940px);min-height:780px;overflow:hidden;background:#79ABE6;color:#0B1F44;isolation:isolate}
+.isl-pic,.isl-pic img,.isl canvas{position:absolute;inset:0;width:100%;height:100%}
+.isl-pic img{object-fit:cover;object-position:50% 60%}
+.isl canvas{opacity:0;transition:opacity .7s;outline-offset:-4px}.isl.on canvas{opacity:1}
+.isl-scrim{position:absolute;inset:0 0 auto;height:150px;opacity:0;transition:opacity .5s;pointer-events:none}
+.isl-top{position:relative;z-index:2;padding-top:94px;pointer-events:none;transition:opacity .35s}
+.isl-top a{pointer-events:auto}
+.isl h1{margin:0;font:900 clamp(36px,4.5vw,64px)/1 Overpass,var(--fh)!important;letter-spacing:-.03em!important;color:#0B1F44}
+.isl h1 span{display:block}
+.isl-lede{margin:14px 0 0;font-size:clamp(16px,1.3vw,18.5px);font-weight:500;color:#0B1F44;line-height:1.5}
+.isl-cta{position:absolute;right:24px;top:calc(100px + clamp(36px,4.5vw,64px));display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.isl-cta a:not(.sl-btn){color:#0B1F44;font-weight:600;font-size:15.5px;text-underline-offset:4px;padding:6px 0}
+.isl-signs{position:absolute;inset:0;z-index:3;pointer-events:none;transition:opacity .3s}
+.isl-sign{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:auto;text-decoration:none;font:800 17px/1 Overpass,var(--fh);white-space:nowrap;color:var(--on,#fff)}
+.isl-sign span{background:var(--c);padding:3px;border-radius:9px;box-shadow:0 6px 14px rgba(11,31,68,.28);transition:transform .2s var(--ease),box-shadow .2s}
+.isl-sign span>b{display:block;border:2px solid currentColor;border-radius:7px;padding:10px 13px 8px;font-weight:800}
+.isl-sign::after{content:"";width:4px;height:26px;background:#5B6885}
+.isl-sign:hover{z-index:3}.isl-sign:hover span{transform:translateY(-3px);box-shadow:0 12px 22px rgba(11,31,68,.34)}
+.isl-sign:focus-visible,.isl button:focus-visible{outline:3px solid #0B1F44;outline-offset:3px;border-radius:10px}
+.isl-in .isl-top,.isl-in .isl-signs{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}.isl-in .isl-scrim{opacity:1}
+.isl-panel{position:absolute;z-index:4;left:max(24px,calc(50% - 576px));top:54%;transform:translateY(-50%);width:432px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px -16px rgba(6,14,40,.55);animation:islIn .5s .55s var(--ease) backwards}
+@keyframes islIn{from{opacity:0;transform:translateY(calc(-50% + 18px))}}
+.isl-panel[hidden]{display:none}
+.isl-ph{display:flex;align-items:center;gap:14px;background:var(--c);color:var(--on,#fff);padding:10px 10px 10px 24px;font-family:Overpass,var(--fh)}
+.isl-ph h2{flex:1;margin:4px 0 0;font:900 26px/1.1 Overpass,var(--fh)!important;letter-spacing:-.02em!important;color:inherit}
+.isl-ph time{font-weight:800;font-size:16px;white-space:nowrap;padding-top:4px}
+.isl-x{width:44px;height:44px;border:0;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}
+.isl-pb{padding:18px 24px 18px;display:grid;gap:14px}
+.isl-pb p{margin:0;font-size:16px;line-height:1.5;color:#0B1F44}.isl-pb p.st{font-size:15px;color:#44526F}
+.isl-d{margin:0;background:#EFF4FC;border-radius:10px;padding:12px 16px 6px;font-size:14.5px;line-height:1.35;color:#0B1F44}
+.isl-d div{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px solid #D3DEF0}
+.isl-d div:first-child{border:0;padding-top:0;font-weight:600}.isl-d div:first-child dd{font-weight:500;color:#52607C}
+.isl-d dt{font-weight:inherit}.isl-d dd{margin:0;font-weight:600;text-align:right;flex:none;max-width:52%}
+.isl-pa{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.isl-pa .sl-btn{padding:13px 16px;font-size:15px!important;white-space:nowrap}
+.isl-next{border:0;background:none;min-height:44px;padding:0;color:#0B1F44;font:600 15px var(--fb);text-decoration:underline;text-underline-offset:4px;cursor:pointer;white-space:nowrap}
+
+/* what is running, what is still being built */
+.run h2{max-width:17ch}
+.run-l{list-style:none;margin:0;padding:0}
+.run-l li{display:grid;grid-template-columns:18px minmax(0,1fr) minmax(0,1.6fr) 130px 84px;gap:26px;align-items:center;padding:19px 0;border-top:1px solid var(--line)}
+.run-l li::before{content:"";width:18px;height:18px;border-radius:5px;background:var(--c)}
+.run-l h3{font-size:21px;margin:0}.run-l p{margin:0;color:var(--muted);font-size:16.5px}
+.run-l b{font-weight:600;font-size:15.5px;color:var(--ink)}
+.run-l a{color:var(--blue-d)!important;justify-self:end;font-weight:600;font-size:15.5px;color:var(--blue);text-underline-offset:4px;padding:10px 0}
+@media(min-width:941px){.isl-cta .sl-btn{display:none}.isl-cta a.isl-trial{background:#fff;border-radius:12px;padding:14px 20px;text-decoration:none;box-shadow:0 6px 18px rgba(11,31,68,.12)}.isl-cta a.isl-trial:hover{box-shadow:0 8px 22px rgba(11,31,68,.2)}}
+@media(max-width:1060px){.isl-cta{position:static;flex-direction:row;align-items:center;justify-content:flex-start;margin-top:14px;gap:20px}}
+@media(max-width:940px){.run-l li{grid-template-columns:18px minmax(0,1fr) auto;gap:4px 14px}.run-l h3{grid-column:2/4}.run-l p{grid-column:2/4}.run-l b{grid-column:2}.run-l a{padding:6px 0}}
+@media(max-width:819px){
+ .isl{height:100vh;height:100svh;min-height:760px;max-height:920px}
+ .isl-top{position:absolute;inset:0;padding-top:88px}.isl h1{font-size:clamp(28px,8.35vw,40px)!important}
+ .isl-cta{position:absolute;left:24px;right:auto;bottom:16px;top:auto;flex-direction:column;align-items:flex-start;gap:4px;margin:0}
+ .isl-sign{font-size:13.5px}.isl-sign span>b{padding:9px 10px 7px}
+ .isl-panel{left:12px;right:12px;width:auto;top:auto;bottom:12px;transform:none}
+ @keyframes islIn{from{opacity:0;transform:translateY(18px)}}
+ body.isl-open .cw-btn,body.isl-open .cw-tip{display:none}
+ .isl-pb{padding:14px 18px 14px;gap:11px}.isl-ph{padding-left:18px}.isl-ph h2{font-size:23px!important}
+}
+@media(prefers-reduced-motion:reduce){.isl *,.isl{transition:none!important;animation:none!important}}

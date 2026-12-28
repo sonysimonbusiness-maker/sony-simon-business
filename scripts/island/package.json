@@ -1,0 +1,6 @@
+{
+  "name": "island",
+  "private": true,
+  "scripts": { "build": "esbuild world.js --bundle --minify --format=iife --global-name=SonaiWorld --legal-comments=inline --outfile=../../ui/island-world.js" },
+  "devDependencies": { "esbuild": "0.28.2", "three": "0.188.0" }
+}
