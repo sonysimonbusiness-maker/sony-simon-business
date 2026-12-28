@@ -69,6 +69,7 @@
     }
   ],
   "parents": {
+    "new-carrier-starter-kit.html": ["tools.html", "Free Tools for Small Business and Logistics"],
     "trucking-dispatch-software.html": [
       "services.html",
       "Services"
@@ -223,6 +224,7 @@
     ],
     "Free tools": [
       "tools.html",
+      "new-carrier-starter-kit.html",
       "trades.html"
     ]
   }
