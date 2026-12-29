@@ -24,7 +24,7 @@
   host.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.classList.contains('isl-x')) go('');
-    if (b.classList.contains('isl-next')) go(b.getAttribute('data-go'));
+    if (b.hasAttribute('data-go')) go(b.getAttribute('data-go'));
   });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && at) go(''); });
   // the logo takes you back out when you are inside a place

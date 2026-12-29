@@ -1,6 +1,6 @@
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { toCreasedNormals, mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 // ---------- the hour and light of each place ----------
 const THEMES = {
@@ -134,6 +134,16 @@ export function mount(opts) {
     box(.03,.06,.09,G('#FFE9B0',2),.43,.2,.13,g,.01); box(.03,.06,.09,G('#FFE9B0',2),.43,.2,-.13,g,.01); return g; };
   movers.push({ g: car('#E5484D'), u: .45, v: -.014, off: -.36 }, { g: car('#F7C948'), u: .93, v: -.014, off: -.36 }, { g: car('#EAF1FC'), u: .52, v: .0105, off: .36 });
 
+  // ---------- small things that make a place feel used ----------
+  const man = (x, z, ry, coat, g, y = 0, hat = '#26324F') => { const m = new T.Group(); m.position.set(x, y, z); m.rotation.y = ry; g.add(m);
+    for (const s of [-.055, .055]) box(.08, .22, .09, '#26324F', s, 0, 0, m, .02); box(.24, .3, .16, coat, 0, .2, 0, m, .06); for (const s of [-.15, .15]) box(.07, .25, .09, coat, s, .23, .01, m, .03);
+    add(new T.SphereGeometry(.09, 14, 10), M('#D9A27E'), 0, .59, 0, m); add(new T.SphereGeometry(.098, 14, 8, 0, 6.3, 0, 1.5), M(hat), 0, .61, 0, m); return m; };
+  const lamp = (x, z, g = S, h = 1.75, ry = 0) => { const m = new T.Group(); m.position.set(x, 0, z); m.rotation.y = ry; g.add(m); cyl(.03, .045, h, '#33415F', 0, 0, 0, m, 8); box(.42, .05, .06, '#33415F', .17, h, 0, m, .02); box(.22, .05, .12, G('#FFE0A0', 2.6), .28, h - .05, 0, m, .02); box(.44, .03, .08, snowM, .17, h + .05, 0, m, .01); };
+  const crate = (x, z, y, g, c = '#C79A62', w = .42) => { box(w, .3, w, c, x, y + .08, z, g, .02); box(w + .06, .07, w + .06, '#8A6642', x, y, z, g, .01); };
+  const fence = (x0, z0, x1, z1, g, c = '#7A6A66', gap = .6) => { const d = Math.hypot(x1-x0, z1-z0), n = Math.round(d/gap), a = -Math.atan2(z1-z0, x1-x0); for (let i = 0; i <= n; i++) box(.07, .44, .07, c, x0 + (x1-x0)*i/n, 0, z0 + (z1-z0)*i/n, g, .01); for (const y of [.16, .32]) { const q = box(d, .05, .04, c, (x0+x1)/2, y, (z0+z1)/2, g, .01); q.rotation.y = a; } };
+  const lift_ = (x, z, ry, g) => { const m = new T.Group(); m.position.set(x, 0, z); m.rotation.y = ry; g.add(m); box(.6, .26, .4, '#F2B134', 0, .1, 0, m, .05); box(.2, .2, .36, '#26324F', -.24, .3, 0, m, .04); for (const a of [-.16, .2]) for (const b of [-.17, .17]) box(.03, .5, .03, '#26324F', a, .34, b, m, .005); box(.44, .04, .4, '#26324F', .02, .83, 0, m, .01);
+    for (const b of [-.13, .13]) { box(.04, .95, .04, '#26324F', .33, .06, b, m, .005); box(.42, .03, .06, '#5B6885', .55, .1, b, m, .005); } for (const a of [-.2, .2]) for (const b of [-.2, .2]) { const w = add(wheel, M('#1C2436'), a, .1, b, m); w.scale.set(.66,.66,.66); } crate(.58, 0, .13, m); };
+
   // ---------- 1 the yard ----------
   { const g = lift('dispatch', grp(-8.2, -5.4, .06)); pad(9.2, 3.5, -8.1, -3.9, .06);
     box(6.6, 1.75, 2.5, '#DCE6F8', 0, 0, -.3, g, .06); box(6.8, .16, 2.7, snowM, 0, 1.74, -.3, g, .07); box(6.62, .3, 2.52, COL.dispatch, 0, 1.36, -.3, g, .03);
@@ -148,6 +158,15 @@ export function mount(opts) {
     box(2.3, 1.36, .08, '#1A2747', .4, 2.05, .9, g, .03); const sc = new T.Mesh(new T.PlaneGeometry(2.16, 1.22), bm); sc.position.set(.4, 2.73, .95); g.add(sc);
     for (const x of [-.4, 1.2]) cyl(.04, .04, .4, '#26324F', x, 1.8, .86, g, 8);
     [[-2.55,'#0F6BFF'],[-1.43,'#35507F'],[-.31,'#0F6BFF']].forEach(([x, c]) => { const t = truck(c, c, g); t.rotation.y = -Math.PI/2; t.position.set(x, 0, 2.75); t.scale.setScalar(.8); });
+    // people, pallets, a forklift, roof units, dock numbers
+    man(1.35, 1.75, .5, '#F26A1B', g); man(1.72, 2.05, -2.2, '#0F6BFF', g); lift_(2.3, 2.9, 2.6, g);
+    [[2.95,1.25,0],[2.95,1.25,.38],[2.45,1.2,0]].forEach(([x,z,y]) => crate(x, z, y, g));
+    for (const x of [-2.2, -1.2]) { box(.6, .3, .6, '#A9B8D6', x, 1.9, -.7, g, .04); cyl(.18, .18, .06, '#5B6885', x, 2.2, -.7, g, 16); }
+    for (let i = 0; i < 5; i++) { const n = tex(64, 64, x => { x.fillStyle = '#fff'; x.fillRect(0,0,64,64); x.fillStyle = '#0B1F44'; x.font = '800 48px Overpass, Arial'; x.textAlign = 'center'; x.fillText(i + 1, 32, 50); }); const q = new T.Mesh(new T.PlaneGeometry(.2, .2), new T.MeshStandardMaterial({ map: n })); q.position.set(-2.55 + i*1.12 - .3, 1.5, .975); g.add(q); }
+    for (const x of [-3.1, -1.99, -.87, .25, 1.37]) box(.05, .012, 1.9, '#F3C44E', x, .034, 2.35, g, .005);
+    box(.5, .86, .05, '#26324F', 4.1 + .55, .0, .96, g, .02); box(.7, .06, .3, COL.dispatch, 4.65, .92, 1.1, g, .02);
+    cyl(.02, .02, 1.1, '#5B6885', 4.7, 2.6, -.5, g, 6); cyl(.2, .05, .12, '#DCE6F8', 4.2, 2.62, -.4, g, 16);
+    lamp(-3.7, 1.7, g, 2.0); lamp(3.05, 3.9, g, 1.8, 2.6);
     const L = new T.PointLight('#FFD08A', 0, 9, 1.6); L.position.set(.5, 1.4, 2.2); g.add(L); glow.push([L, 9]); }
 
   // ---------- 2 the station ----------
@@ -164,6 +183,16 @@ export function mount(opts) {
     const pt = tex(256, 320, (x) => { x.fillStyle = '#FFF'; x.fillRect(0,0,256,320); x.fillStyle = '#E8A200'; x.fillRect(0,0,256,92); x.fillStyle = '#1A2747'; x.font='800 46px Overpass, Arial'; x.textAlign='center'; x.fillText('Store 3',128,62); x.font='700 40px Overpass, Arial'; x.fillText('Open',128,160); x.fillText('24 hours',128,212); x.fillStyle='#35C78A'; x.beginPath(); x.arc(128,266,18,0,7); x.fill(); });
     box(1.14, 1.4, .16, '#26324F', -3.3, 2.3, 1.2, g, .05); const pm = new T.Mesh(new T.PlaneGeometry(1.04, 1.3), new T.MeshBasicMaterial({ map: pt })); pm.position.set(-3.3, 3.0, 1.29); g.add(pm);
     const c1 = car('#0F6BFF'); g.add(c1); c1.position.set(-1.5, 0, .72); const c2 = car('#E5484D'); g.add(c2); c2.position.set(1.4, 0, -.72); c2.rotation.y = Math.PI;
+    // someone filling up, the ice box, bollards, an air pump, the shop's sign and mat
+    man(-1.02, .36, -1.4, '#E5484D', g, .02); man(.95, 1.35, 2.4, '#0B8F88', g);
+    for (const x of [-2.1, -.9, .9, 2.1]) cyl(.05, .05, .36, '#F2B134', x, 0, .0, g, 10);
+    box(.6, .5, .36, '#DCEBFD', -1.02, .0, 1.05, st, .03); box(.62, .12, .38, '#0F6BFF', -1.02, .5, 1.05, st, .02); for (const x of [.1, .42]) { box(.26, .34, .26, x < .2 ? '#7BB661' : '#E98B7B', x, 0, 1.02, st, .03); }
+    box(.7, .02, .4, '#8C2F33', 1.02, .035, 1.12, st, .005); box(1.5, .34, .08, G('#FFF3D0', 1.6), -.3, 1.36, .84, st, .03);
+    const sg0 = tex(300, 64, x => { x.fillStyle = '#FFF6DF'; x.fillRect(0,0,300,64); x.fillStyle = '#1A2747'; x.font = '800 40px Overpass, Arial'; x.textAlign = 'center'; x.fillText('Coffee', 150, 47); }); const q0 = new T.Mesh(new T.PlaneGeometry(1.4, .3), new T.MeshBasicMaterial({ map: sg0 })); q0.position.set(-.3, 1.53, .885); st.add(q0);
+    for (const x of [-1.0, -.3, .4]) box(.04, .74, .07, '#FFFFFF', x, .2, .86, st, .01);
+    cyl(.09, .09, .6, '#E5484D', 2.9, 0, 1.4, g, 12); add(new T.SphereGeometry(.1, 12, 8), snowM, 2.9, .62, 1.4, g);
+    lamp(-2.9, -1.6, g, 2.1); lamp(3.2, -1.4, g, 2.1, 3.1);
+    for (const [x, z, k] of [[-3.0,2.0,.5],[2.6,2.2,.42]]) { const q = add(new T.SphereGeometry(k, 14, 8), snowM, x, 0, z, g); q.scale.y = .5; }
     const L = new T.PointLight('#FFE3A8', 0, 11, 1.5); L.position.set(0, 1.5, 0); g.add(L); glow.push([L, 16]); }
 
   // ---------- 3 the studio ----------
@@ -175,12 +204,20 @@ export function mount(opts) {
       x.fillStyle='#3A1717'; x.font='800 74px Overpass, Arial'; x.fillText('Soup is on.',44,200); x.font='500 32px Overpass, Arial'; x.fillText('Order by 11, pick up at noon.',46,256);
       x.fillStyle='#E5484D'; x.beginPath(); x.roundRect(44,300,230,74,14); x.fill(); x.fillStyle='#fff'; x.font='700 32px Overpass, Arial'; x.fillText('Start order',80,348);
       x.fillStyle='#F3C9A8'; x.beginPath(); x.arc(740,330,168,0,7); x.fill(); x.fillStyle='#fff'; x.beginPath(); x.arc(740,330,138,0,7); x.fill(); x.fillStyle='#E07B39'; x.beginPath(); x.arc(740,330,112,0,7); x.fill(); x.fillStyle='#5C8A3A'; for (let i=0;i<9;i++){ x.beginPath(); x.ellipse(740+Math.cos(i*2.4)*60*(i/9+.3),330+Math.sin(i*2.4)*60*(i/9+.3),13,6,i,0,7); x.fill(); } });
+    // striped awning, window bars, desks inside, planters, bench, bicycle rack light, a board on the path
+    for (let i = 0; i < 12; i++) { const q = box(.325, .05, .62, i % 2 ? '#FFF8F2' : COL.websites, -1.78 + i*.325, 1.66, 1.36, g, .01); q.rotation.x = .42; box(.325, .12, .03, i % 2 ? '#FFF8F2' : COL.websites, -1.78 + i*.325, 1.46, 1.645, g, .01); }
+    for (let i = 0; i < 4; i++) { const x = -1.42 + i*.95; if (i < 3) { box(.44, .3, .03, '#5A3A3A', x, .74, 1.13, g, .01); box(.38, .24, .035, G('#BFE0FF', 1.4), x, .77, 1.132, g, .01); box(.7, .05, .04, '#7A4A46', x, .6, 1.13, g, .01); cyl(.09, .07, .12, '#7A4A46', x + .27, .65, 1.15, g, 10); } box(.05, 1.36, .07, '#FFF8F2', x - .41, .3, 1.11, g, .01); box(.05, 1.36, .07, '#FFF8F2', x + .41, .3, 1.11, g, .01); box(.86, .05, .08, '#FFF8F2', x, 1.18, 1.11, g, .01); box(.9, .07, .12, '#FFF8F2', x, .25, 1.12, g, .01); }
+    box(.42, .5, .03, G('#FFE0C0', 1.4), 1.62, .6, 1.17, g, .02); add(new T.SphereGeometry(.035, 10, 8), M('#FFD166'), 1.42, .58, 1.19, g);
+    for (const x of [1.12, 2.02]) { cyl(.17, .13, .26, '#7A4A46', x, 0, 1.5, g, 14); add(new T.SphereGeometry(.2, 12, 9), M('#37786A'), x, .4, 1.5, g); add(new T.SphereGeometry(.17, 12, 8, 0, 6.3, 0, 1.2), snowM, x, .47, 1.5, g); }
+    box(1.0, .06, .3, '#B77B52', -.95, .26, 1.75, g, .02); box(1.0, .22, .05, '#B77B52', -.95, .36, 1.62, g, .02); for (const x of [-1.35, -.55]) box(.06, .26, .28, '#3A2A2A', x, 0, 1.75, g, .01);
+    { const b1 = box(.5, .62, .04, '#5A3A3A', .55, .02, 2.35, g, .02); b1.rotation.x = -.14; const mt = tex(200, 240, x => { x.fillStyle = '#FFF8F2'; x.fillRect(0,0,200,240); x.fillStyle = '#C9302C'; x.textAlign = 'center'; x.font = '800 44px Overpass, Arial'; x.fillText('Today', 100, 70); x.fillStyle = '#3A1717'; x.font = '700 34px Overpass, Arial'; x.fillText('Pumpkin', 100, 130); x.fillText('soup', 100, 172); }); const q = new T.Mesh(new T.PlaneGeometry(.42, .5), new T.MeshStandardMaterial({ map: mt })); q.position.set(.55, .34, 2.38); q.rotation.x = -.14; g.add(q); }
+    man(1.4, 2.5, 2.9, '#0F6BFF', g); man(-.75, 1.78, .3, '#F2B134', g, .1, '#8C2F33'); lamp(2.6, 2.4, g, 1.9, 2.8);
     for (const x of [-1.5, 1.5]) cyl(.06, .06, .5, '#7A4A46', x, 2.05, -.1, g, 8);
     box(4.5, 2.6, .16, '#8C2F33', 0, 2.42, -.05, g, .05); const b = new T.Mesh(new T.PlaneGeometry(4.3, 2.42), new T.MeshBasicMaterial({ map: wt })); b.position.set(0, 3.72, .04); g.add(b);
     pad(1.4, 3.0, 5.9, -5.8, -.04, '#C7B8BC'); }
 
   // ---------- 4 the lighthouse ----------
-  let beam;
+  let beam, boat;
   { const g = lift('replies', grp(14.2, -1.6));
     for (let i = 0; i < 9; i++) { const a = i*.7, r = 1.35 + rnd()*.4; const k = add(new T.DodecahedronGeometry(.4 + rnd()*.35, 0), M('#6F7C9C'), Math.cos(a)*r, .06, Math.sin(a)*r, g); k.rotation.set(rnd()*3, rnd()*3, 0); }
     cyl(1.3, 1.6, .4, snowM, 0, 0, 0, g, 28);
@@ -191,6 +228,14 @@ export function mount(opts) {
     box(.34, .62, .1, '#2A2350', 0, .42, .84, g, .03); for (const y of [1.7, 2.7, 3.6]) box(.16, .26, .1, G('#FFE0A0', 1.8), 0, y, .74 - y*.075, g, .02);
     const h = box(1.5, .8, 1.1, '#FBF6FF', -1.75, .1, 1.1, g, .05); h.rotation.y = .3; const roof = add(new T.ConeGeometry(1.12, .6, 4), snowM, -1.75, 1.18, 1.1, g); roof.rotation.y = .3 + Math.PI/4; roof.scale.set(1.05,1,.82);
     const wi = box(.4, .34, .05, G('#FFD27F', 1.9), -1.6, .34, 1.66, g, .02); wi.rotation.y = .3;
+    // railing, steps, a path, the keeper, a jetty with a boat
+    for (let i = 0; i < 14; i++) { const a = i*.4488; cyl(.012, .012, .26, '#2A2350', Math.cos(a)*.62, 4.62, Math.sin(a)*.62, g, 5); } { const q = add(new T.TorusGeometry(.62, .016, 6, 36).rotateX(Math.PI/2), M('#2A2350'), 0, 4.88, 0, g); }
+    for (let i = 0; i < 3; i++) box(.56 + i*.14, .13, .2, '#C9C3E0', 0, .27 - i*.13, 1.0 + i*.19, g, .02);
+    for (let i = 0; i < 5; i++) { const q = cyl(.2, .22, .05, '#A79FC6', -.25 - i*.34 + (i%2)*.12, .0, 1.78 + i*.24, g, 7); q.rotation.y = i; }
+    box(.3, .52, .05, '#5A34C0', -2.12, .1, 1.79, g, .02).rotation.y = .3; box(.16, .42, .16, '#8E5A50', -2.05, 1.3, .9, g, .02);
+    man(-.95, 2.35, 2.5, '#F2B134', g); fence(-3.0, 2.5, -1.75, 3.2, g, '#8D83B4'); lamp(-1.35, 2.75, g, 1.5, .6);
+    for (let i = 0; i < 11; i++) box(.2, .05, .74, '#8A6B5C', 3.5 + i*.24, -.36, .5, g, .01); for (const x of [4.1, 5.0, 5.8]) for (const z of [.18, .82]) cyl(.05, .05, 1.2, '#6B4B3E', x, -1.15, z, g, 8);
+    boat = new T.Group(); boat.position.set(5.3, -1.36, 1.5); boat.rotation.y = .12; g.add(boat); { const h0 = new T.Shape(); h0.moveTo(-.75,-.3); h0.lineTo(.4,-.3); h0.quadraticCurveTo(.8,-.2,1,0); h0.quadraticCurveTo(.8,.2,.4,.3); h0.lineTo(-.75,.3); h0.closePath(); for (const [d, y, c, k] of [[.24,0,'#E5484D',1],[.07,.24,'#FFFFFF',1.04]]) { const q = new T.ExtrudeGeometry(h0, { depth: d, bevelEnabled: false, curveSegments: 8 }); q.rotateX(-Math.PI/2); add(q, M(c), 0, y, 0, boat).scale.set(k, 1, k); } box(.4, .36, .36, '#FFFFFF', -.25, .3, 0, boat, .04); box(.42, .13, .38, G('#FFE0A0', 1.4), -.25, .44, 0, boat, .02); box(.5, .05, .44, '#5A34C0', -.25, .66, 0, boat, .02); cyl(.015, .015, .6, '#2A2350', -.3, .7, 0, boat, 6); }
     beam = new T.Group(); beam.position.set(0, 4.9, 0); g.add(beam);
     const bm = new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, uniforms: { k: { value: 0 } },
       vertexShader: 'varying float u; void main(){ u = uv.y; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'varying float u; uniform float k; void main(){ gl_FragColor = vec4(1.,.88,.6, pow(u,1.7)*.42*k); }' });
@@ -210,6 +255,10 @@ export function mount(opts) {
     for (const x of [1.35, 2.65]) { box(.12, .12, 1.8, k, x, 1.5, .1, g, .03); box(.14, .16, 6.0, k, x, 2.95, 1.6, g, .03); }
     for (const z of [-1.3, .1, 1.5, 2.9, 4.4]) box(1.4, .1, .1, k, 2.0, 2.99, z, g, .02);
     box(.6, .44, .6, '#F7FBFF', 2.0, 2.5, .5, g, .06);
+    // dock hands, bollards, lamps, crates, a stripe along the edge
+    man(-.2, 1.0, .4, '#F26A1B', g, .12, '#F2B134'); man(.2, 1.22, -2.4, '#0F6BFF', g, .12, '#F2B134'); { const q = new T.Group(); q.position.y = .12; g.add(q); lift_(-1.7, .95, .2, q); [[-2.75,.9,0],[-2.75,.9,.38],[-2.75,1.3,0]].forEach(([x,z,y]) => crate(x, z, y, q)); }
+    for (let i = 0; i < 6; i++) cyl(.06, .08, .2, '#26324F', -2.8 + i*1.1, .12, 1.32, g, 10); box(6.1, .012, .07, '#F3C44E', 0, .121, 1.14, g, .004);
+    lamp(-3.0, -1.2, g, 2.3); lamp(3.0, -1.25, g, 2.3, 3.1);
     hook = new T.Group(); hook.position.set(2.0, 0, 2.9); g.add(hook); box(1.2, .5, .54, '#F2B134', 0, 1.0, 0, hook, .03); for (const x of [-.4, .4]) box(.025, 1.4, .025, '#26324F', x, 1.5, 0, hook, .005);
     // ship
     ship = new T.Group(); ship.position.set(.3, -1.42, 3.5); g.add(ship);
@@ -235,6 +284,24 @@ export function mount(opts) {
     const wm = new T.LineBasicMaterial({ color: '#44506C' }); for (let i = 1; i < poles.length; i++) for (const o of [-.2, .2]) { const a = poles[i-1], b = poles[i], pts = []; for (let k = 0; k <= 10; k++) { const t = k/10; pts.push(new T.Vector3(a[0]+(b[0]-a[0])*t, 1.56 - Math.sin(t*Math.PI)*.14, a[2]+(b[2]-a[2])*t+o)); } S.add(new T.Line(new T.BufferGeometry().setFromPoints(pts), wm)); }
   }
 
+  // ---------- around the island ----------
+  { // street lamps on the outside of the road
+    for (let i = 0; i < 9; i++) { const u = .06 + i*.108, p = road.getPointAt(u), t = road.getTangentAt(u), x = p.x - t.z*1.12, z = p.z + t.x*1.12; if (Math.hypot(x + 8, z + 3.9) < 3.6 || Math.hypot(x - 5.9, z + 5.8) < 1.4) continue; lamp(x, z, S, 1.35, Math.atan2(t.x, t.z) + (0) + Math.PI/2 + Math.PI/2); }
+    // a frozen pond, skaters and a snowman
+    const px = 13.0, pz = 4.5; const ice = add(new T.CircleGeometry(1.35, 36).rotateX(-Math.PI/2), M('#BFE0FA', { roughness: .25 }), px, .03, pz, S, false); ice.scale.z = .74;
+    const rim = add(new T.TorusGeometry(1.4, .1, 8, 44).rotateX(-Math.PI/2), snowM, px, .02, pz); rim.scale.z = .75;
+    man(px - .45, pz - .1, .8, '#E5484D', S, .03, '#FFFFFF'); man(px + .35, pz + .25, -1.2, '#7A4FE0', S, .03, '#F2B134');
+    const sx = 11.1, sz = 5.0; [[.3,.24],[.21,.64],[.15,.93]].forEach(([q, y]) => add(new T.SphereGeometry(q, 18, 12), snowM, sx, y, sz)); const nose = add(new T.ConeGeometry(.035, .18, 8).rotateX(Math.PI/2), M('#F26A1B'), sx, .94, sz + .2); cyl(.13, .13, .18, '#26324F', sx, 1.04, sz, S, 14); cyl(.2, .2, .025, '#26324F', sx, 1.03, sz, S, 14); cyl(.17, .17, .06, '#E5484D', sx, .77, sz, S, 14); for (const y of [.58, .7]) add(new T.SphereGeometry(.022, 8, 6), M('#26324F'), sx, y, sz + .2); for (const x of [-.05, .05]) add(new T.SphereGeometry(.018, 8, 6), M('#26324F'), sx + x, .98, sz + .135);
+    // fences and a signpost by the houses, people out for a walk
+    fence(-2.3, 1.85, .1, 1.6, S, '#8E7B74'); fence(2.4, 1.95, 4.4, 1.8, S, '#8E7B74'); man(-.2, 1.25, .4, '#0B8F88', S); man(2.2, .9, -.6, '#F26A1B', S);
+    // boulders on the shore
+    for (let i = 0; i < 26; i++) { const a = i*.2417*1.0 + rnd()*.12, w = 1 + .045*Math.sin(a*3+1) + .035*Math.sin(a*5+2.2) + .02*Math.sin(a*9), x = Math.cos(a)*17.6*w*1.035, z = -Math.sin(a)*12.2*w*1.035; if (x < -5 && z > 5 || x > 14 && Math.abs(z) < 4) continue; const k = .22 + rnd()*.36, o = add(new T.DodecahedronGeometry(k, 0), M('#7F8CAA'), x, -1.25, z); o.rotation.set(rnd()*3, rnd()*3, 0); const c = add(new T.SphereGeometry(k*.8, 8, 5, 0, 6.3, 0, 1.3), snowM, x, -1.25 + k*.42, z); c.scale.y = .6; }
+  }
+  // buoys and slow clouds
+  const buoys = [[-15.5,12.6,'#E5484D'],[-3.8,14.6,'#0B8F88'],[19.6,6.4,'#E5484D']].map(([x, z, c], i) => { const g = new T.Group(); g.position.set(x, -1.36, z); S.add(g); cyl(.26, .3, .22, c, 0, -.06, 0, g, 16); cyl(.08, .2, .5, c, 0, .16, 0, g, 12); add(new T.SphereGeometry(.07, 10, 8), G('#FFE0A0', 3), 0, .72, 0, g); return g; });
+  const cloudM = new T.MeshStandardMaterial({ color: '#fff', roughness: 1, transparent: true, opacity: .82, fog: false });
+  const clouds = [[-26,13,-34,1.5],[-4,17,-44,2],[20,14,-38,1.6],[-40,12,-8,1.5],[-36,16,20,1.6],[40,15,-14,1.7]].map(([x, y, z, k]) => { const g = new T.Group(); g.position.set(x, y, z); S.add(g); [[0,0,0,1.7],[1.7,-.2,.2,1.25],[-1.7,-.25,.1,1.2],[.7,.7,-.2,1.2],[3,-.45,0,.75]].forEach(([a, b, c, q]) => { const o = add(new T.IcosahedronGeometry(q, 3), cloudM, a, b, c, g, false); o.scale.y = .62; o.receiveShadow = false; }); g.scale.setScalar(k); g.userData.x = x; return g; });
+
   // chimney smoke
   const PUFF = 6, smokeM = new T.MeshStandardMaterial({ color: '#fff', transparent: true, opacity: .42, roughness: 1, depthWrite: false });
   const smoke = new T.InstancedMesh(new T.IcosahedronGeometry(.17, 1), smokeM, stacks.length*PUFF); smoke.frustumCulled = false; S.add(smoke);
@@ -250,6 +317,12 @@ export function mount(opts) {
   const sg = new T.BufferGeometry(); sg.setAttribute('position', new T.BufferAttribute(sp, 3));
   const dot = tex(32, 32, x => { const g = x.createRadialGradient(16,16,0,16,16,16); g.addColorStop(0,'#fff'); g.addColorStop(.5,'rgba(255,255,255,.8)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0,0,32,32); });
   const flakes = new T.Points(sg, new T.PointsMaterial({ map: dot, size: .13, transparent: true, opacity: .9, depthWrite: false })); S.add(flakes);
+
+  // join everything that never moves, by material: far fewer draw calls for phones
+  { const own = new Set([...Object.values(lifts).flatMap(l => l.g), ...movers.map(m => m.g), hook, ship, boat, beam, ...buoys, ...clouds, ...gulls.map(b => b.g)]); const floe = new Set(floes.map(f => f[0]));
+    const join = root => { root.updateMatrixWorld(true); const inv = root.matrixWorld.clone().invert(), by = new Map(), walk = o => { for (const c of o.children) { if (own.has(c) || floe.has(c)) continue; if (c.isMesh && !c.isInstancedMesh && c.material.isMeshStandardMaterial && !c.material.map && !c.material.transparent && c.material !== waterM) { const k = c.material.uuid + c.castShadow + c.receiveShadow; (by.get(k) || by.set(k, []).get(k)).push(c); } walk(c); } }; walk(root);
+      for (const list of by.values()) { if (list.length < 2) continue; const gs = list.map(o => { const q = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); for (const n in q.attributes) if (n !== 'position' && n !== 'normal') q.deleteAttribute(n); return q.applyMatrix4(inv.clone().multiply(o.matrixWorld)); }); const big = new T.Mesh(mergeGeometries(gs), list[0].material); big.castShadow = list[0].castShadow; big.receiveShadow = list[0].receiveShadow; list.forEach(o => o.removeFromParent()); root.add(big); } };
+    for (const g of own) join(g); join(S); }
 
   // ---------- state ----------
   const C = {}; for (const k in THEMES) { const t = THEMES[k]; C[k] = { ...t, top: new T.Color(t.top), hor: new T.Color(t.hor), sun: new T.Color(t.sun), hs: new T.Color(t.hs), hg: new T.Color(t.hg), water: new T.Color(t.water), snow: new T.Color(t.snow), sp: new T.Vector3(...t.sp) }; }
@@ -282,7 +355,8 @@ export function mount(opts) {
   function place_(m) { const u = ((m.u % 1) + 1) % 1, p = road.getPointAt(u), t = road.getTangentAt(u), dir = m.v < 0 ? -1 : 1; m.g.position.set(p.x - t.z*m.off, .035, p.z + t.x*m.off); m.g.rotation.y = Math.atan2(-t.z*dir, t.x*dir); }
   function draw(dt, time = 0) {
     for (const m of movers) { m.u += m.v*dt; place_(m); }
-    beam.rotation.y = time*.55 + .6; ship.position.y = -1.42 + Math.sin(time*.9)*.035; ship.rotation.z = Math.sin(time*.7)*.006; hook.position.y = Math.sin(time*.5)*.28; hook.position.z = 2.5 + Math.sin(time*.23)*.95; uT.value = time; if ((smoke.visible = place === 'all')) puff(time);
+    beam.rotation.y = time*.55 + .6; ship.position.y = -1.42 + Math.sin(time*.9)*.035; ship.rotation.z = Math.sin(time*.7)*.006; hook.position.y = Math.sin(time*.5)*.28; hook.position.z = 2.5 + Math.sin(time*.23)*.95; boat.position.y = -1.36 + Math.sin(time*1.1 + 1)*.04; boat.rotation.x = Math.sin(time*.9)*.03; buoys.forEach((b, i) => { b.rotation.z = Math.sin(time*1.2 + i*2)*.12; b.position.y = -1.36 + Math.sin(time + i)*.04; }); for (const c of clouds) c.visible = place !== 'all', c.position.x = c.userData.x + Math.sin(time*.03 + c.userData.x)*5; cloudM.color.copy(cur.hor).lerp(cur.snow, .55);
+    uT.value = time; if ((smoke.visible = place === 'all')) puff(time);
     for (const b of gulls) { const a = time*.42 + b.o; b.g.position.set(b.x + Math.cos(a)*b.r0, b.y + Math.sin(a*1.7)*.3, b.z + Math.sin(a)*b.r0*.7); b.g.rotation.set(0, -a, -.28); const f = Math.sin(time*7 + b.o)*(.18 + .3*Math.max(0, Math.sin(time*.6 + b.o))); b.a.rotation.z = -f - .12; b.b.rotation.z = f + .12; }
     for (const id in lifts) { const l = lifts[id]; l.v += ((hot === id && place === 'all' ? 1 : 0) - l.v)*(dt ? 1 - Math.exp(-dt*11) : 1); for (const g of l.g) g.scale.setScalar(1 + l.v*.09); }
     { const s = 1 + (hot === 'driver' && place === 'all' ? .22 : 0); movers[0].g.scale.setScalar(movers[0].g.scale.x + (s - movers[0].g.scale.x)*(dt ? 1 - Math.exp(-dt*11) : 1)); }
