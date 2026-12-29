@@ -3,7 +3,7 @@
 @font-face{font-family:Overpass;font-weight:900;font-display:swap;src:url(/fonts/overpass-900.woff2) format("woff2")}
 .on-isl .sl-hdr{position:fixed;left:0;right:0;margin:0}
 .on-isl .sl-hdr:not(.scrolled):not(.open){background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
-.isl{position:relative;height:min(100vh,940px);min-height:780px;overflow:hidden;background:#79ABE6;color:#0B1F44;isolation:isolate}
+.isl{position:relative;height:min(100vh,1080px);min-height:780px;overflow:hidden;background:#79ABE6;color:#0B1F44;isolation:isolate}
 .isl-pic,.isl-pic img,.isl canvas{position:absolute;inset:0;width:100%;height:100%}
 .isl-pic img{object-fit:cover;object-position:50% 60%}
 .isl canvas{opacity:0;transition:opacity .7s;outline-offset:-4px}.isl.on canvas{opacity:1}
@@ -19,7 +19,7 @@
 .isl-sign{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:auto;text-decoration:none;font:800 17px/1 Overpass,var(--fh);white-space:nowrap;color:var(--on,#fff)}
 .isl-sign span{background:var(--c);padding:3px;border-radius:9px;box-shadow:0 6px 14px rgba(11,31,68,.28);transition:transform .2s var(--ease),box-shadow .2s}
 .isl-sign span>b{display:block;border:2px solid currentColor;border-radius:7px;padding:10px 13px 8px;font-weight:800}
-.isl-sign::after{content:"";width:4px;height:26px;background:#5B6885}
+.isl-sign::after{content:"";width:4px;height:var(--pole,26px);background:#5B6885}
 .isl-sign:hover{z-index:3}.isl-sign:hover span{transform:translateY(-3px);box-shadow:0 12px 22px rgba(11,31,68,.34)}
 .isl-sign:focus-visible,.isl button:focus-visible{outline:3px solid #0B1F44;outline-offset:3px;border-radius:10px}
 .isl-in .isl-top,.isl-in .isl-signs{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}.isl-in .isl-scrim{opacity:1}
@@ -61,6 +61,15 @@
 .isl-dots{display:flex;gap:6px;margin-right:auto}.isl-dots i{width:7px;height:7px;border-radius:7px;background:#CBD5E6}.isl-dots .on{width:20px;background:var(--c)}
 .isl-next{display:flex;align-items:center;gap:9px;min-height:44px;border-radius:22px;padding:0 14px 0 18px;font:600 15px/1 var(--fb);white-space:nowrap}
 
+/* bottom controls: what you can do here, and a way to stop the movement */
+.isl-ctl{position:absolute;z-index:3;left:max(24px,calc(50% - 576px));bottom:22px;display:none;align-items:center;gap:12px;color:#0B1F44;font-weight:500;font-size:15px}.isl.on .isl-ctl{display:flex}
+.isl-ctl button{width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#0B1F44;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(11,31,68,.18);transition:background .2s}.isl-ctl button:hover{background:#E6EFFA}
+.isl-ctl .pl{display:none}.isl-ctl [aria-pressed=true] .pl{display:block}.isl-ctl [aria-pressed=true] .pa{display:none}
+.isl-ctl span{background:rgba(255,255,255,.88);border-radius:22px;padding:11px 16px}
+.isl-in .isl-ctl{opacity:0;visibility:hidden}.isl.held .isl-ctl button{display:none}
+@media(max-width:819px){.isl-ctl{left:auto;right:16px;bottom:86px}.isl-ctl span{display:none}}
+@media(prefers-reduced-motion:reduce){.isl-ctl button{display:none}}
+
 /* what is running, what is still being built */
 .run h2{max-width:17ch}
 .run.sec,#how.sec{padding:84px 0}.run .head,#how .head{margin-bottom:32px}
@@ -83,7 +92,7 @@
  .isl{height:100vh;height:100svh;min-height:660px;max-height:920px}
  .isl-top{position:absolute;inset:0;padding-top:88px}.isl h1{font-size:clamp(28px,8.35vw,40px)!important}
  .isl-cta{position:absolute;left:24px;right:auto;bottom:16px;top:auto;flex-direction:column;align-items:flex-start;gap:4px;margin:0}
- .isl:not(.on) [data-place=websites]{left:38%!important;top:45%!important}.isl:not(.on) [data-place=replies]{left:81%!important;top:41%!important}.isl:not(.on) [data-place=dispatch]{left:18%!important;top:61%!important}.isl:not(.on) [data-place=station]{left:82%!important;top:60.5%!important}.isl:not(.on) [data-place=sourcing]{left:50%!important;top:74%!important}.isl:not(.on) [data-place=driver]{left:57%!important;top:83%!important}
+ .isl:not(.on) [data-place=websites]{left:34.7%!important;top:43.4%!important}.isl:not(.on) [data-place=replies]{left:82%!important;top:38.7%!important}.isl:not(.on) [data-place=dispatch]{left:18%!important;top:60.2%!important}.isl:not(.on) [data-place=station]{left:83%!important;top:60.5%!important}.isl:not(.on) [data-place=sourcing]{left:49.7%!important;top:76.1%!important}.isl:not(.on) [data-place=driver]{left:63%!important;top:67.3%!important}
  .isl-sign{font-size:13.5px}.isl-sign span>b{padding:9px 10px 7px}
  .isl-panel{left:12px;right:12px;width:auto;top:auto;bottom:12px;transform:none}
  @keyframes islIn{from{opacity:0;transform:translateY(18px)}}
