@@ -8,3 +8,5 @@ v1-index-backup.html
 hero-systems-v2.*
 industry-operations.*
 assets/
+scripts/island/node_modules
+node_modules
