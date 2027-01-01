@@ -86,3 +86,37 @@ test('images are not too big for phones', async () => {
   }
   assert.deepEqual(big, [], `images over ${MAX_IMAGE_MB} MB`);
 });
+
+test('starter kit downloads are separate from optional email signup', async () => {
+  const ctx = await browser.newContext({ viewport: sizes.phone, isMobile: true, hasTouch: true });
+  try {
+    const tab = await ctx.newPage();
+    const requests = [];
+    await tab.route('**/api/subscribe', async (route) => {
+      requests.push(route.request().postDataJSON());
+      await route.fulfill({ json: { ok: true } });
+    });
+    await tab.goto(`${base}/new-carrier-starter-kit.html`);
+    const downloads = await tab.locator('main a[download]').evaluateAll((links) =>
+      links.map((link) => link.getAttribute('href')));
+    assert.equal(downloads.length, 4);
+    assert.ok(downloads.every((path) => path.startsWith('/templates/') && path.endsWith('.xlsx')));
+    for (const path of downloads) {
+      const file = await tab.request.get(base + path);
+      assert.equal(file.status(), 200, path);
+      assert.equal((await file.body()).subarray(0, 2).toString(), 'PK', `${path} is a real workbook`);
+    }
+    assert.equal(await tab.locator('#kit-opt-in').isChecked(), false);
+    await tab.locator('#kit-email').fill('example@example.test');
+    await tab.getByRole('button', { name: 'Join the email list' }).click();
+    assert.equal(requests.length, 0);
+    await tab.locator('#kit-opt-in').check();
+    await tab.getByRole('button', { name: 'Join the email list' }).click();
+    await tab.getByRole('status').getByText('You’re on the list.').waitFor();
+    assert.equal(requests.length, 1);
+    assert.equal(requests[0].resource, 'new-carrier-starter-kit');
+    assert.match(requests[0].consent, /occasional emails/);
+  } finally {
+    await ctx.close();
+  }
+});

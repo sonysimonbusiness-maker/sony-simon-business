@@ -40,6 +40,7 @@ Key facts:
 ## Free tools
 
 - [Free Tools for Small Business and Logistics](https://sonailogix.com/tools.html): Free calculators and templates for logistics and small business: load profit, truck size, freight class, fuel cost, detention, invoices and more.
+- [Free New-Carrier Starter Kit](https://sonailogix.com/new-carrier-starter-kit.html): Free calculators, checklists, and Excel templates for new and small trucking carriers. Download the workbooks without an email address.
 - [Free Tools for Contractors and Trades](https://sonailogix.com/trades.html): Free tools for contractors and home-service businesses: missed call cost, job pricing, estimate and invoice generators, and a free job tracker.
 - [Free Website Check](https://sonailogix.com/audit.html): Free website check: see in seconds what your home page does well and what to fix, including phone setup, search title, description and contact options.
 - [Automation ROI Calculator: What Would You Save?](https://sonailogix.com/automation-roi-calculator.html): Free calculator that shows how much time and money you could save by automating a repeated task. Enter hours, hourly cost and share automated.
