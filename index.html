@@ -44,7 +44,7 @@
 .ab{display:grid;grid-template-columns:340px 1fr;gap:64px;align-items:center}
 .ab-ph{position:relative}
 .ab-ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px;display:block;box-shadow:var(--shadow-h)}
-.ab-ph::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border-radius:28px;background:var(--blue-l);z-index:-1}
+.ph-cap{margin:14px 0 0;color:var(--muted);font-size:15px}.ph-cap a{color:var(--blue-d);font-weight:600;text-underline-offset:3px}
 .ab-tx h2{margin:10px 0 18px}
 .ab-tx p{color:var(--muted);font-size:18px;margin-bottom:14px;max-width:620px}
 .faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
@@ -84,7 +84,7 @@
 .steps{grid-template-columns:1fr 1fr}
 .steps::before,.steps::after{display:none}
 .ab{gap:36px}
-.ab-ph{max-width:300px}
+.ab-ph{max-width:420px}
 .sec{padding:76px 0}
 }
 @media(max-width:600px){.steps,.two{grid-template-columns:1fr}
@@ -193,7 +193,7 @@
       <li style="--c:#0F6BFF"><h3>Dispatch portal</h3><p>Every load, driver and document on one shared board. In daily use since May 2026.</p><b>Live</b><a href="/dispatch-portal-case-study.html" aria-label="See it: Dispatch portal">See it</a></li>
       <li style="--c:#B8440A"><h3>Driver app</h3><p>Check in, share location and send paperwork from the cab.</p><b>Live</b><a href="/work.html#driver" aria-label="See it: Driver app">See it</a></li>
       <li style="--c:#0B1F44"><h3>Team app</h3><p>Announcements, time off and receipts for a company of about 100 people.</p><b>In testing</b><a href="/work.html#pulse" aria-label="See it: Team app">See it</a></li>
-      <li style="--c:#C9302C"><h3>Exporter website</h3><p>A product website for a friend’s exporting company.</p><b>Being built</b></li>
+      <li style="--c:#C9302C"><h3>Spietics website</h3><p>More than 70 food products from Kerala, India, easy to search and quote.</p><b>Live</b><a href="/work.html#spietics" aria-label="See it: Spietics website">See it</a></li>
       <li style="--c:#F2B21B"><h3>Gas station portal</h3><p>Close a shift without paper, and see every store in the morning.</p><b>Demo</b><a href="/gas-station-shift-reporting.html" aria-label="See it: Gas station portal">See it</a></li>
       <li style="--c:#6A3FD0"><h3>Missed-call replies</h3><p>A missed call gets a text back while the customer still cares.</p><b>Demo</b><a href="/missed-call-text-back-demo.html" aria-label="See it: Missed-call replies">See it</a></li>
       <li style="--c:#08766F"><h3>Sourcing</h3><p>Tell us the product, and we help find and compare suppliers.</p><b>By request</b><a href="/services.html#sourcing" aria-label="See it: Sourcing">See it</a></li>
@@ -227,7 +227,7 @@
 <!-- ABOUT -->
 <section class="sec" id="about" style="padding-top:20px">
   <div class="wrap ab">
-    <div class="ab-ph" data-rv><img src="/img/island-yard.webp" alt="The dispatch yard on the island before sunrise, with trucks at the dock" width="720" height="720" loading="lazy"></div>
+    <div class="ab-ph" data-rv><img src="/img/spietics-home.webp" alt="The Spietics website on a computer and a phone" width="840" height="840" loading="lazy"><p class="ph-cap">The <a href="/work.html#spietics">Spietics website</a>, which I built for a food exporter.</p></div>
     <div class="ab-tx" data-rv>
       
       <h2>Hi, I'm Sony Simon. I build the tools I wish every business had.</h2>
